@@ -29,7 +29,7 @@ if (stamps && Array.isArray(stamps.stamps_list) && stamps.stamps_list.length) {
             <% const imgObj = _.ecomUtils.img(_.state, null, 'big') %>
             <% if (imgObj) { %>
               <% const [width, height] = (imgObj.size || '').split('x').map(px => parseInt(px, 10)) %>
-              <div id="product-gallery">
+              <div id="product-gallery"<% if ((_.state.variations || []).some(({ picture_id: id }) => id)) { %> class="product-gallery--unica"<% } %>>
                 <div data-slot="stamps">
                   <% if (Array.isArray(stampsList) && stampsList.length) { %>
                     <div class="product__stamps">
