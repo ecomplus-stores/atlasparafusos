@@ -168,6 +168,7 @@ export default {
       autoGrids: [],
       isAutoSelecting: false,
       currentGalleyImg: 1,
+      chosenPictureId: null,
       isOnCart: false,
       qntToBuy: 1,
       isStickyBuyVisible: false,
@@ -185,6 +186,26 @@ export default {
   },
 
   computed: {
+    // Com fotos ligadas às variações, a galeria mostra só a da opção escolhida (antes, a primeira)
+    linkedPictures () {
+      const { pictures, variations } = this.body
+      if (!pictures || !pictures.length || !(variations || []).some(item => item.picture_id)) {
+        return undefined
+      }
+      return [pictures.find(({ _id }) => _id === this.chosenPictureId) || pictures[0]]
+    },
+
+    // Muda junto com a foto única, para a galeria recomeçar com ela
+    galleryKey () {
+      const picture = this.linkedPictures && this.linkedPictures[0]
+      return picture && picture !== this.body.pictures[0] ? picture._id : ''
+    },
+
+    galleryGlideOptions () {
+      const options = { type: 'slider', autoplay: false, rewind: false }
+      return this.linkedPictures ? { ...options, swipeThreshold: false, dragThreshold: false } : options
+    },
+
     i19addToFavorites: () => i18n(i19addToFavorites),
     i19close: () => i18n(i19close),
     i19days: () => i18n(i19days),
@@ -522,7 +543,8 @@ export default {
           return _id === variation.picture_id
         })
         if (pictureIndex > -1) {
-          this.currentGalleyImg = pictureIndex + 1
+          // a galeria com foto única tem sempre um slide só
+          this.chosenPictureId = variation.picture_id
         }
       }
     },

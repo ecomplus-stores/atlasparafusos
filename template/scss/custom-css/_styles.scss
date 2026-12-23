@@ -5028,3 +5028,15 @@ body.has-buy-bar .whatsapp-float{z-index: 890}
   .pm-tipos__grade, .pm-modelos__grade { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .pm-tipos__grade > *, .pm-modelos__grade a { font-size: 13px; padding: 8px 4px; img { height: 72px; } }
 }
+
+// só a foto da opção escolhida: sem miniaturas nem pontinhos, com a altura reservada
+.gallery--unica{
+  .gallery__thumbs{display: none}
+  .glide__slide > div{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+  }
+  .gallery__big-image{width: 100%}
+}

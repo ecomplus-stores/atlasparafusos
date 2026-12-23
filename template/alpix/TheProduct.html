@@ -31,10 +31,14 @@
           > 
             <slot name="stamps"/>
             <product-gallery
+              :key="galleryKey"
+              :class="{ 'gallery--unica': linkedPictures }"
               :product="body"
+              :pictures="linkedPictures"
+              :glide-options="galleryGlideOptions"
               :can-add-to-cart="canAddToCart && body.available && isInStock"
               :current-slide.sync="currentGalleyImg"
-              :is-s-s-r="isSSR"
+              :is-s-s-r="isSSR && !galleryKey"
             >
               <slot name="first-picture"/>
             </product-gallery>
