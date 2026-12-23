@@ -1,0 +1,11 @@
+<%
+// SÓ PRÉVIA - página de exemplo com dados de content/previa-panela.json; não publicar
+const body = process.env.NODE_ENV === 'production' ? null : _.cms('previa-panela')
+if (body) {
+  _.route.resource = 'products'
+  _.grids = [..._.grids, ...[['bitola', 'Bitola'], ['comprimento', 'Comprimento'], ['acabamento', 'Acabamento']].map(([grid_id, title]) => ({ grid_id, title }))]
+  _.resolveRoute = async () => ({ resource: 'products', body })
+  _.breadcrumbs = [{ name: 'PARAFUSOS', link: '/parafusos' }, { name: body.name, link: `/${body.slug}` }]
+}
+%>
+<% if (body) { %><%- await include('@/view') %><% } %>

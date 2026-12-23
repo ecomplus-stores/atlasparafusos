@@ -13,6 +13,10 @@ const FAIXAS_PREVIA = ['100|%|10', '200|%|15']
 const PRODUTO_ESCONDIDO = '6b2c138a568e8331257572da'
 const ESTOQUE_PREVIA = 1000
 
+// Página /exemplo-autoatarraxante-panela: os dados vêm na própria página, não da loja
+export const ehPaginaDeExemplo = id => typeof window === 'object' &&
+  window.location.hostname === 'localhost' && id === 'e0000000000000000000000f'
+
 export const comEstoqueDePrevia = body => {
   const ehLocal = typeof window === 'object' && window.location.hostname === 'localhost'
   if (!ehLocal || !body || body._id !== PRODUTO_ESCONDIDO || !Array.isArray(body.variations)) {

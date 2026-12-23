@@ -5,7 +5,7 @@
   <div
     v-for="(options, grid, index) in variationsGrids"
     v-if="filteredGrids[grid]"
-    :class="[`variations__grid variations__grid--${grid}`, grid === 'measure' && options.length <= 45 && options.every(text => text.length <= 14) ? 'variations__grid--curtas' : null]"
+    :class="[`variations__grid variations__grid--${grid}`, ['measure', 'bitola', 'comprimento'].includes(grid) && options.length <= 45 && options.every(text => text.length <= 14) ? 'variations__grid--curtas' : null]"
   >
     <div class="mb-2">
       <span class="variations__grid-title h5">
@@ -25,13 +25,14 @@
         class="variations__value variations__value--empty"
       >
         <i class="i-arrow-down mr-1"></i>
-        {{ i19selectVariation }}
+        {{ grid === 'comprimento' && !selectedOptions.bitola ? 'Escolha a bitola' : i19selectVariation }}
       </span>
     </div>
 
-    <template v-if="options.length <= maxOptionsBtns || (grid === 'measure' && options.length <= 45 && options.every(text => text.length <= 14))">
+    <template v-if="grid === 'comprimento' && !selectedOptions.bitola"></template>
+    <template v-else-if="options.length <= maxOptionsBtns || (['measure', 'bitola', 'comprimento'].includes(grid) && options.length <= 45 && options.every(text => text.length <= 14))">
       <button
-        v-for="optionText in options"
+        v-for="optionText in (['bitola', 'comprimento'].includes(grid) ? options.slice().sort((a, b) => parseFloat(a.replace(',', '.')) - parseFloat(b.replace(',', '.'))) : options)"
         class="variations__option btn btn-light"
         :class="[
           selectedOptions[grid] === optionText ? 'variations__option--selected' : null,

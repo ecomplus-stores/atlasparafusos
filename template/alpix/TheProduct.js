@@ -52,7 +52,7 @@ import {
 } from './helpers/parseProgressiveDiscount'
 import getNextTierNotice from './helpers/getNextTierNotice'
 import medidaPrimeiro from './helpers/medidaPrimeiro'
-import { comEstoqueDePrevia, comFaixasDePrevia, ehVisualTabela } from './helpers/previaFaixas' // SÓ PRÉVIA
+import { comEstoqueDePrevia, comFaixasDePrevia, ehPaginaDeExemplo, ehVisualTabela } from './helpers/previaFaixas' // SÓ PRÉVIA
 import VariationsTable from './VariationsTable.vue'
 import { Portal } from '@linusborg/vue-simple-portal'
 import ALink from '@ecomplus/storefront-components/src/ALink.vue'
@@ -164,7 +164,7 @@ export default {
       body: {},
       fixedPrice: null,
       selectedVariationId: null,
-      firstOption: null,
+      chosenOptions: {},
       autoGrids: [],
       isAutoSelecting: false,
       currentGalleyImg: 1,
@@ -225,19 +225,19 @@ export default {
       return !getPrice(this.body)
     },
 
-    // Variações que ainda cabem na primeira escolha (a medida); sem escolha, todas
+    // Variações que ainda cabem no que já foi escolhido; sem escolha, todas
     candidateVariations () {
-      const { firstOption } = this
-      return firstOption
-        ? this.body.variations.filter(variation => getSpecTextValue(variation, firstOption.gridId) === firstOption.text)
-        : this.body.variations
+      const grids = Object.keys(this.chosenOptions)
+      return this.body.variations.filter(variation => {
+        return grids.every(grid => getSpecTextValue(variation, grid) === this.chosenOptions[grid])
+      })
     },
 
     pendingChoiceText () {
-      if (!this.firstOption) return 'Escolha a medida'
-      return this.candidateVariations.some(({ specifications }) => specifications && specifications.acabamento)
-        ? 'Escolha o acabamento'
-        : 'Escolha as outras opções'
+      const grids = Object.keys(getVariationsGrids(this.body))
+      const index = grids.findIndex(grid => !this.chosenOptions[grid])
+      const label = { bitola: 'a bitola', comprimento: 'o comprimento', acabamento: 'o acabamento' }[grids[index]]
+      return `Escolha ${label || (index > 0 ? 'as outras opções' : 'a medida')}`
     },
 
     minVariationPrice () {
@@ -321,7 +321,7 @@ export default {
       if (this.selectedVariationId) {
         Object.assign(ghostProduct, this.selectedVariation)
         delete ghostProduct.variations
-      } else if (this.firstOption) {
+      } else if (Object.keys(this.chosenOptions).length) {
         ghostProduct.variations = this.candidateVariations
       }
       return {
@@ -452,6 +452,10 @@ export default {
 
     fetchProduct (isRetry = false) {
       const { productId } = this
+      if (ehPaginaDeExemplo(productId)) { // SÓ PRÉVIA
+        this.setBody(getContextBody())
+        return Promise.resolve()
+      }
       return store({
         url: `/products/${productId}.json`,
         axiosConfig: {
@@ -529,36 +533,48 @@ export default {
         if (variation) {
           this.showVariationPicture(variation)
         }
-        this.firstOption = variation ? { gridId, text: optionText } : null
-        this.clearAutoOptions()
-        this.$nextTick(this.selectOnlyOptions)
-      } else if (!this.isAutoSelecting) {
-        // clique do cliente: passa a valer também para as próximas medidas
-        this.autoGrids = this.autoGrids.filter(grid => grid !== gridId)
       }
+      if (this.isAutoSelecting) return
+      // clique do cliente: vale também para as próximas escolhas
+      this.autoGrids = this.autoGrids.filter(grid => grid !== gridId)
+      this.clearAutoOptions(gridIndex)
+      this.$nextTick(() => this.completeOptions(gridIndex))
     },
 
-    // Desmarca o que a página marcou sozinha na medida anterior
-    clearAutoOptions () {
+    // Desmarca o que a página marcou sozinha depois da escolha que mudou
+    clearAutoOptions (gridIndex) {
       const { variations } = this.$refs
-      if (variations) {
-        this.autoGrids.forEach(grid => variations.$set(variations.selectedOptions, grid, undefined))
-      }
-      this.autoGrids = []
-    },
-
-    // Marca sozinho o que só tem uma opção na medida escolhida
-    selectOnlyOptions () {
-      const { variations } = this.$refs
-      if (!variations || !this.firstOption) return
-      variations.orderedGrids.slice(1).forEach((grid, i) => {
-        const options = variations.filteredGrids[grid]
-        if (!options || options.length !== 1 || variations.selectedOptions[grid]) return
-        this.autoGrids.push(grid)
-        this.isAutoSelecting = true
-        variations.selectOption(options[0], grid, i + 1)
-        this.isAutoSelecting = false
+      if (!variations) return
+      this.autoGrids = this.autoGrids.filter(grid => {
+        if (variations.orderedGrids.indexOf(grid) <= gridIndex) return true
+        variations.$set(variations.selectedOptions, grid, undefined)
+        return false
       })
+    },
+
+    // Marca sozinho o que só tem uma opção e reaplica o que o cliente já tinha escolhido
+    completeOptions (gridIndex) {
+      const { variations } = this.$refs
+      if (!variations) return
+      const { orderedGrids, filteredGrids, selectedOptions } = variations
+      const isValid = grid => variations.variationsGrids[grid].includes(selectedOptions[grid])
+      this.isAutoSelecting = true
+      if (isValid(orderedGrids[0])) {
+        orderedGrids.forEach((grid, index) => {
+          if (index <= gridIndex) return
+          const options = filteredGrids[grid] || []
+          if (selectedOptions[grid]) {
+            variations.selectOption(selectedOptions[grid], grid, index)
+          } else if (options.length === 1 && orderedGrids.slice(0, index).every(isValid)) {
+            this.autoGrids.push(grid)
+            variations.selectOption(options[0], grid, index)
+          }
+        })
+      }
+      this.isAutoSelecting = false
+      const chosen = {}
+      orderedGrids.filter(isValid).forEach(grid => { chosen[grid] = selectedOptions[grid] })
+      this.chosenOptions = chosen
     },
 
     getTierDiscountLabel (flags, quantity) {
