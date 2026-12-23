@@ -9,17 +9,22 @@ const barra = [{ nome: previa.todas, colunas: todas, todas: true }].concat(previ
 %>
 <div class="d-none d-lg-block col-12 order-lg-last">
   <nav class="pm-barra" aria-label="Categorias">
-    <% barra.forEach(({ nome, link, itens, colunas, todas }) => { %>
+    <% barra.forEach(({ nome, link, itens, colunas, todas, denso }) => { %>
       <div class="pm-item<%= todas ? ' pm-item--todas' : '' %>">
         <a class="pm-item__link" <%- link ? `href="${link}"` : 'href="javascript:;"' %><%- itens || colunas ? ' aria-haspopup="true"' : '' %>><%= nome %></a>
         <% if (itens || colunas) { %>
-          <div class="pm-painel<%= todas ? ' pm-painel--todas' : colunas ? ' pm-painel--colunas pm-painel--c' + colunas.length : '' %>">
+          <div class="pm-painel<%= todas ? ' pm-painel--todas' : denso ? ' pm-painel--denso' : colunas ? ' pm-painel--colunas pm-painel--c' + colunas.length : '' %>">
             <% if (colunas) { %>
-              <% colunas.forEach(coluna => { %>
-                <div class="pm-coluna">
-                  <strong><a <%- href(coluna.link) %>><%= coluna.titulo %></a></strong>
-                  <% coluna.itens.forEach(item => { %><a <%- href(item.link) %>><%= item.nome %></a><% }) %>
-                </div>
+              <% const pilhas = denso ? [1, 2, 3, 4, 5].map(n => colunas.filter(c => c.coluna === n)) : colunas.map(c => [c]) %>
+              <% pilhas.forEach(pilha => { %>
+                <% if (denso) { %><div><% } %>
+                <% pilha.forEach(coluna => { %>
+                  <div class="pm-coluna">
+                    <strong><a <%- href(coluna.link) %>><%= coluna.titulo %></a></strong>
+                    <% coluna.itens.forEach(item => { %><a <%- href(item.link) %>><%= item.nome %></a><% }) %>
+                  </div>
+                <% }) %>
+                <% if (denso) { %></div><% } %>
               <% }) %>
             <% } else { %>
               <div class="pm-painel__topo">

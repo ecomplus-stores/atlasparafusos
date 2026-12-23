@@ -4927,6 +4927,15 @@ body.has-buy-bar .whatsapp-float{z-index: 890}
   a { font-size: 13px; }
   .pm-coluna a { padding: 2px 0; }
 }
+.pm-painel--denso {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  padding: 16px 24px;
+  .pm-coluna a { font-size: 13px; line-height: 19px; padding: 2px 0; }
+  .pm-coluna strong { margin-bottom: 0; }
+  .pm-coluna + .pm-coluna { margin-top: 12px; }
+}
 .pm-coluna {
   strong { display: block; margin-bottom: 4px; }
   > a { display: block; padding: 4px 0; }

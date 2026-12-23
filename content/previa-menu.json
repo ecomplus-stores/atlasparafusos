@@ -317,88 +317,266 @@
         {
           "titulo": "Corte e abrasivos",
           "link": "/corte-desbaste-lixa",
+          "coluna": 1,
           "itens": [
             {
               "nome": "Discos de corte",
               "link": "/disco-de-corte"
             },
             {
+              "nome": "Discos de desbaste",
+              "link": "/disco-de-desbaste"
+            },
+            {
               "nome": "Discos flap",
               "link": "/disco-flap"
+            },
+            {
+              "nome": "Discos de lixa",
+              "link": "/disco-de-lixa"
+            },
+            {
+              "nome": "Discos diamantados",
+              "link": ""
+            },
+            {
+              "nome": "Discos de serra",
+              "link": "/disco-serra-circular"
             },
             {
               "nome": "Lixas",
               "link": "/lixas"
             },
             {
+              "nome": "Rebolos e pontas montadas",
+              "link": "/ponta-montada"
+            },
+            {
               "nome": "Escovas de aço",
               "link": "/escovas"
+            },
+            {
+              "nome": "Lâminas de serra",
+              "link": "/laminas-de-serra"
             }
           ]
         },
         {
-          "titulo": "Brocas e machos",
-          "link": "/perfuracao",
+          "titulo": "Brocas e bits",
+          "link": "/brocas",
+          "coluna": 2,
           "itens": [
             {
-              "nome": "Brocas para aço",
+              "nome": "Aço rápido e titânio",
               "link": "/broca-para-aco"
             },
             {
-              "nome": "Brocas para madeira",
+              "nome": "Autocentrantes",
+              "link": ""
+            },
+            {
+              "nome": "Escalonadas",
+              "link": ""
+            },
+            {
+              "nome": "Concreto e vídea",
+              "link": "/broca-videa"
+            },
+            {
+              "nome": "Madeira",
               "link": "/broca-para-madeira"
             },
             {
-              "nome": "Brocas para concreto",
-              "link": "/broca-videa"
+              "nome": "Serra copo",
+              "link": "/serra-copo"
             },
+            {
+              "nome": "Bits e ponteiras",
+              "link": "/ponteira-bits"
+            }
+          ]
+        },
+        {
+          "titulo": "Fitas",
+          "link": "/fitas-adesivas",
+          "coluna": 2,
+          "itens": [
+            {
+              "nome": "Isolante",
+              "link": ""
+            },
+            {
+              "nome": "Crepe",
+              "link": ""
+            },
+            {
+              "nome": "Dupla face",
+              "link": "/fita-dupla-face"
+            },
+            {
+              "nome": "Veda rosca",
+              "link": ""
+            },
+            {
+              "nome": "Embalagem",
+              "link": ""
+            },
+            {
+              "nome": "Manta e tapa goteira",
+              "link": ""
+            }
+          ]
+        },
+        {
+          "titulo": "Torno e usinagem",
+          "link": "/ferramentas-p-torno",
+          "coluna": 3,
+          "itens": [
             {
               "nome": "Machos",
               "link": "/macho-manual-de-rosca"
             },
             {
-              "nome": "Serra copo",
-              "link": "/serra-copo"
+              "nome": "Cossinetes",
+              "link": ""
+            },
+            {
+              "nome": "Fresas",
+              "link": "/fresas"
+            },
+            {
+              "nome": "Limas rotativas",
+              "link": ""
+            },
+            {
+              "nome": "Insertos e pastilhas",
+              "link": "/inserto-p-torno"
+            },
+            {
+              "nome": "Bedames e porta-ferramentas",
+              "link": "/porta-ferramenta-inserto"
+            },
+            {
+              "nome": "Pinças e mandris",
+              "link": ""
+            },
+            {
+              "nome": "Reparo de rosca",
+              "link": "/rosca-postica-suplemento"
             }
           ]
         },
         {
           "titulo": "Solda",
           "link": "/solda",
+          "coluna": 4,
           "itens": [
-            {
-              "nome": "MIG",
-              "link": "/mig"
-            },
             {
               "nome": "Eletrodos",
               "link": "/eletrodo-mma"
             },
             {
-              "nome": "Gás e TIG",
+              "nome": "Arame e varetas",
+              "link": "/mig"
+            },
+            {
+              "nome": "Tochas, bicos e bocais",
+              "link": ""
+            },
+            {
+              "nome": "Maçaricos e reguladores",
+              "link": "/macaricos"
+            },
+            {
+              "nome": "Porta-eletrodos e garras",
+              "link": "/porta-eletrodo"
+            },
+            {
+              "nome": "Estanho",
+              "link": ""
+            },
+            {
+              "nome": "Tungstênio",
               "link": "/tig"
+            },
+            {
+              "nome": "Antirrespingo e pastas",
+              "link": "/fluxo-de-solda"
             }
           ]
         },
         {
-          "titulo": "Colas, tintas e lubrificantes",
+          "titulo": "Químicos e tintas",
           "link": "/quimicos-tintas",
+          "coluna": 5,
           "itens": [
             {
-              "nome": "Colas",
-              "link": "/colas"
-            },
-            {
-              "nome": "Tintas",
+              "nome": "Tinta spray",
               "link": "/tinta-spray"
             },
             {
-              "nome": "Lubrificantes",
+              "nome": "Tintas, primer e catalisador",
+              "link": ""
+            },
+            {
+              "nome": "Thinner e solventes",
+              "link": ""
+            },
+            {
+              "nome": "Marcadores",
+              "link": ""
+            },
+            {
+              "nome": "Graxas e vaselina",
               "link": "/graxas"
+            },
+            {
+              "nome": "Óleos e aditivos",
+              "link": "/oleo-automotivo"
+            },
+            {
+              "nome": "Desengripantes",
+              "link": ""
+            },
+            {
+              "nome": "Limpeza e ferrugem",
+              "link": "/outros-quimicos"
+            }
+          ]
+        },
+        {
+          "titulo": "Colas e vedação",
+          "link": "/colas",
+          "coluna": 5,
+          "itens": [
+            {
+              "nome": "Trava rosca",
+              "link": ""
+            },
+            {
+              "nome": "Silicones",
+              "link": "/silicones"
+            },
+            {
+              "nome": "PU e espuma",
+              "link": ""
+            },
+            {
+              "nome": "Epóxi e massas",
+              "link": ""
+            },
+            {
+              "nome": "Colas e adesivos",
+              "link": "/colas"
+            },
+            {
+              "nome": "Veda juntas e calhas",
+              "link": ""
             }
           ]
         }
-      ]
+      ],
+      "denso": true
     },
     {
       "nome": "Ferramentas",
