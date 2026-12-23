@@ -109,7 +109,17 @@
           </div>
 
           <template v-else>
-            <slot name="prices">
+            <variations-table
+              v-if="hasVariationsTable"
+              :product="body"
+              :selected-id="selectedVariationId"
+              @select="selectTableRow"
+              @buy="buyTableRow"
+            />
+            <slot
+              v-if="!hasVariationsTable"
+              name="prices"
+            >
               <p class="product__prices">
                 
                 <a-prices
@@ -170,7 +180,7 @@
 
             <slot
               name="variations"
-              v-if="hasVariations"
+              v-if="hasVariations && !hasVariationsTable"
             >
               <product-variations
                 :product="body"
@@ -266,7 +276,7 @@
               </slot>
             </div>
 
-            <template v-else>
+            <template v-else-if="!hasVariationsTable">
               <div
                 v-if="!isVariationInStock"
                 class="product__out-of-stock"

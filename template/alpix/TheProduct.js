@@ -50,7 +50,8 @@ import {
   getProgressiveTiers,
   getProgressiveTotal
 } from './helpers/parseProgressiveDiscount'
-import { comFaixasDePrevia } from './helpers/previaFaixas' // SÓ PRÉVIA
+import { comFaixasDePrevia, ehVisualTabela } from './helpers/previaFaixas' // SÓ PRÉVIA
+import VariationsTable from './VariationsTable.vue'
 import { Portal } from '@linusborg/vue-simple-portal'
 import ALink from '@ecomplus/storefront-components/src/ALink.vue'
 import AAlert from '@ecomplus/storefront-components/src/AAlert.vue'
@@ -92,6 +93,7 @@ export default {
     AShare,
     KitProductVariations,
     ProductVariations,
+    VariationsTable,
     ProductGallery,
     QuantitySelector,
     ShippingCalculator,
@@ -171,7 +173,8 @@ export default {
       customizations: [],
       kitItems: [],
       localHasQuantitySelector: false,
-      currentTimer: null
+      currentTimer: null,
+      isTableView: ehVisualTabela() // SÓ PRÉVIA
     }
   },
 
@@ -347,6 +350,14 @@ export default {
       return getProgressiveDiscount(flags, this.qntToBuy)
     },
 
+    hasVariationsTable () {
+      return this.isTableView && !this.isQuickview && !this.isKit && !!this.hasVariations &&
+        !this.body.customizations &&
+        this.body.variations.some(variation => {
+          return getProgressiveTiers(getPrice(variation), variation.flags || this.body.flags).length
+        })
+    },
+
     stockLimit () {
       // Saldo da variação escolhida (o do produto é a soma de todas as variações)
       const { quantity } = this.selectedVariation
@@ -520,6 +531,22 @@ export default {
         }
         console.log(`apx`,productToCart)
         ecomCart.addProduct(productToCart, variationId, this.qntToBuy)
+      }
+      this.isOnCart = true
+    },
+
+    selectTableRow ({ variationId, quantity, price }) {
+      this.selectedVariationId = variationId
+      this.qntToBuy = quantity
+      this.fixedPrice = price
+    },
+
+    buyTableRow ({ variationId, quantity }) {
+      const product = sanitizeProductBody(this.body)
+      this.$emit('buy', { product, variationId, customizations: [] })
+      if (this.canAddToCart) {
+        // o preço cheio vai para o carrinho, que aplica a faixa pelas flags da variação
+        ecomCart.addProduct(product, variationId, quantity)
       }
       this.isOnCart = true
     },

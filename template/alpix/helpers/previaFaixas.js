@@ -8,6 +8,11 @@
 const PRODUTO_PREVIA = '6b2ac34b568e83312574f471'
 const FAIXAS_PREVIA = ['100|%|10', '200|%|15']
 
+// Liga a tabela por medida com ?visual=tabela, só em localhost
+export const ehVisualTabela = () => typeof window === 'object' &&
+  window.location.hostname === 'localhost' &&
+  new URLSearchParams(window.location.search).get('visual') === 'tabela'
+
 export const comFaixasDePrevia = body => {
   const ehLocal = typeof window === 'object' && window.location.hostname === 'localhost'
   if (!ehLocal || !body || body._id !== PRODUTO_PREVIA || !Array.isArray(body.variations)) {

@@ -4381,6 +4381,173 @@ main .header{box-shadow: 0px 0px 0px!important;}
     color: #555;
   }
 }
+.variations-table{
+  margin: 1rem 0;
+  &__pix{
+    font-size: .875rem;
+    margin-bottom: .5rem;
+  }
+  table{
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead th{
+    font-size: .8rem;
+    font-weight: 600;
+    text-align: center;
+    padding: .4rem .25rem;
+    background: #f2f2f2;
+  }
+  tbody tr{border-bottom: 1px solid #ddd}
+  tbody td, tbody th{
+    padding: .5rem .25rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+  tr.is-selected{background: #fafafa}
+  &__label{display: none}
+  &__sku{font-size: .8rem}
+  &__name{
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  &__tier button{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: .25rem;
+    background: #fff;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    cursor: pointer;
+    small{
+      font-size: .75rem;
+      color: #555;
+      line-height: 1.2;
+    }
+    &:hover:not(:disabled){border-color: #D41217}
+    &.is-active{
+      background: #fff5f5;
+      border-color: #D41217;
+      box-shadow: inset 0 0 0 1px #D41217;
+      strong{color: #D41217}
+    }
+    &:disabled{
+      background: #f2f2f2;
+      cursor: not-allowed;
+      opacity: .7;
+    }
+  }
+  button:focus-visible, input:focus-visible{
+    outline: 3px solid #1a1a1a;
+    outline-offset: 2px;
+  }
+  &__qty label{margin: 0}
+  &__qty input{
+    width: 76px;
+    height: 44px;
+    padding: 0 .4rem;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    text-align: center;
+  }
+  &__total{
+    min-width: 80px;
+    white-space: nowrap;
+  }
+  &__buy .btn{
+    min-width: 44px;
+    min-height: 44px;
+    padding: .4rem .6rem;
+    background: #D41217;
+    border-color: #D41217;
+    &:hover:not(:disabled){
+      background: #a80e12;
+      border-color: #a80e12;
+    }
+  }
+}
+@media(min-width: 1200px){
+  .has-variations-table{
+    > .col-md-7{
+      flex: 0 0 33.333%;
+      max-width: 33.333%;
+    }
+    > .col-md-5{
+      flex: 0 0 66.667%;
+      max-width: 66.667%;
+    }
+  }
+  .variations-table{
+    tbody tr{position: relative}
+    &__buy .btn span{display: none}
+    // a mensagem ocupa uma linha própria abaixo dos campos da medida
+    &__message{
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      padding: 0 .25rem !important;
+      font-size: .75rem;
+      color: #b00;
+    }
+    tr:has(.variations-table__message) > *{padding-bottom: 1.4rem}
+  }
+}
+@media(max-width: 1199.98px){
+  .variations-table{
+    table, tbody{display: block}
+    thead{display: none}
+    tbody tr{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: .5rem;
+      padding: .75rem;
+      margin-bottom: .75rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    tbody td, tbody th{
+      display: block;
+      padding: 0;
+      text-align: left;
+    }
+    &__label{
+      display: block;
+      font-size: .75rem;
+      color: #555;
+    }
+    &__sku{
+      order: 2;
+      margin-left: auto;
+      .variations-table__label{display: inline}
+    }
+    &__name{
+      order: 1;
+      flex: 1 1 60%;
+    }
+    &__tier{
+      order: 3;
+      flex: 1 1 28%;
+    }
+    &__empty{display: none !important}
+    &__qty{order: 4}
+    &__total{
+      order: 5;
+      flex: 1;
+    }
+    &__buy{order: 6}
+    &__message{
+      order: 7;
+      flex: 0 0 100%;
+      color: #b00;
+      font-size: .875rem;
+    }
+  }
+}
 .product__amount-to-buy{
   margin: .5rem 0 0;
   font-size: 1rem;
