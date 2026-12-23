@@ -46,6 +46,7 @@ import sortApps from '@ecomplus/storefront-components/src/js/helpers/sort-apps'
 import addIdleCallback from '@ecomplus/storefront-components/src/js/helpers/add-idle-callback'
 import scrollToElement from '@ecomplus/storefront-components/src/js/helpers/scroll-to-element'
 import { getProgressiveDiscount } from './helpers/parseProgressiveDiscount'
+import { comFaixasDePrevia } from './helpers/previaFaixas' // SÓ PRÉVIA
 import { Portal } from '@linusborg/vue-simple-portal'
 import ALink from '@ecomplus/storefront-components/src/ALink.vue'
 import AAlert from '@ecomplus/storefront-components/src/AAlert.vue'
@@ -349,6 +350,7 @@ export default {
     formatMoney,
 
     setBody (data) {
+      data = comFaixasDePrevia(data) // SÓ PRÉVIA
       this.body = {
         ...data,
         
@@ -618,7 +620,7 @@ export default {
       this.qntToBuy = this.body.min_quantity || 1
     }
     if (this.product) {
-      this.body = this.product
+      this.body = comFaixasDePrevia(this.product) // SÓ PRÉVIA
       if (this.isSSR) {
         this.fetchProduct().then(presetQntToBuy)
       } else {
