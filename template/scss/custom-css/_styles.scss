@@ -4594,6 +4594,22 @@ main .header{box-shadow: 0px 0px 0px!important;}
     font-size: .875rem;
     line-height: 1.4;
   }
+  .variations__grid--curtas{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    > .mb-2{
+      grid-column: 1 / -1;
+      margin-bottom: 0 !important;
+    }
+    .variations__option.btn{
+      min-height: 30px;
+      margin: 0;
+      padding: .1rem .2rem;
+      white-space: nowrap;
+    }
+    @media(max-width: 1199.98px){grid-template-columns: repeat(3, 1fr)}
+  }
   .product__rating:empty{display: none}
 }
 .product__tiers{
@@ -4677,11 +4693,12 @@ main .header{box-shadow: 0px 0px 0px!important;}
   }
 }
 .product__tiers-notice{
-  // duas linhas reservadas, para nada pular quando o aviso aparece
-  min-height: 39px;
-  margin-top: .35rem;
+  // altura do aviso reservada, para nada pular quando ele aparece
+  min-height: 37px;
+  margin-top: .25rem;
   .tier-notice{
-    min-height: 39px;
+    min-height: 37px;
+    font-size: .75rem;
     line-height: 1.25;
   }
   @media(max-width: 767.98px){

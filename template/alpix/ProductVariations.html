@@ -5,7 +5,7 @@
   <div
     v-for="(options, grid, index) in variationsGrids"
     v-if="filteredGrids[grid]"
-    :class="`variations__grid variations__grid--${grid}`"
+    :class="[`variations__grid variations__grid--${grid}`, grid === 'measure' && options.length <= 45 && options.every(text => text.length <= 14) ? 'variations__grid--curtas' : null]"
   >
     <div class="mb-2">
       <span class="variations__grid-title h5">
@@ -29,7 +29,7 @@
       </span>
     </div>
 
-    <template v-if="options.length <= maxOptionsBtns">
+    <template v-if="options.length <= maxOptionsBtns || (grid === 'measure' && options.length <= 45 && options.every(text => text.length <= 14))">
       <button
         v-for="optionText in options"
         class="variations__option btn btn-light"
@@ -42,7 +42,7 @@
         :style="grid === 'colors' ? getColorOptionBg(optionText) : null"
         @click="selectOption(optionText, grid, index)"
       >
-        {{ optionText }}{{ !filteredGrids[grid].includes(optionText) ? ' (Indisponível)' : '' }}
+        {{ optionText }}<span v-if="!filteredGrids[grid].includes(optionText)" class="sr-only"> (Indisponível)</span>
       </button>
     </template>
 
