@@ -51,7 +51,8 @@ import {
   getProgressiveTotal
 } from './helpers/parseProgressiveDiscount'
 import getNextTierNotice from './helpers/getNextTierNotice'
-import { comFaixasDePrevia, ehVisualTabela } from './helpers/previaFaixas' // SÓ PRÉVIA
+import medidaPrimeiro from './helpers/medidaPrimeiro'
+import { comEstoqueDePrevia, comFaixasDePrevia, ehVisualTabela } from './helpers/previaFaixas' // SÓ PRÉVIA
 import VariationsTable from './VariationsTable.vue'
 import { Portal } from '@linusborg/vue-simple-portal'
 import ALink from '@ecomplus/storefront-components/src/ALink.vue'
@@ -163,6 +164,7 @@ export default {
       body: {},
       fixedPrice: null,
       selectedVariationId: null,
+      firstOption: null,
       currentGalleyImg: 1,
       isOnCart: false,
       qntToBuy: 1,
@@ -221,9 +223,24 @@ export default {
       return !getPrice(this.body)
     },
 
+    // Variações que ainda cabem na primeira escolha (a medida); sem escolha, todas
+    candidateVariations () {
+      const { firstOption } = this
+      return firstOption
+        ? this.body.variations.filter(variation => getSpecTextValue(variation, firstOption.gridId) === firstOption.text)
+        : this.body.variations
+    },
+
+    pendingChoiceText () {
+      if (!this.firstOption) return 'Escolha a medida'
+      return this.candidateVariations.some(({ specifications }) => specifications && specifications.acabamento)
+        ? 'Escolha o acabamento'
+        : 'Escolha as outras opções'
+    },
+
     minVariationPrice () {
       if (!this.hasVariations) return 0
-      return this.body.variations.reduce((min, variation) => {
+      return this.candidateVariations.reduce((min, variation) => {
         const price = variation.price
         if (price > 0 && (min === 0 || price < min)) {
           return price
@@ -302,6 +319,8 @@ export default {
       if (this.selectedVariationId) {
         Object.assign(ghostProduct, this.selectedVariation)
         delete ghostProduct.variations
+      } else if (this.firstOption) {
+        ghostProduct.variations = this.candidateVariations
       }
       return {
         ...ghostProduct,
@@ -419,7 +438,7 @@ export default {
     formatMoney,
 
     setBody (data) {
-      data = comFaixasDePrevia(data) // SÓ PRÉVIA
+      data = medidaPrimeiro(comEstoqueDePrevia(comFaixasDePrevia(data))) // SÓ PRÉVIA: os dois de dentro
       this.body = {
         ...data,
         
@@ -508,6 +527,7 @@ export default {
         if (variation) {
           this.showVariationPicture(variation)
         }
+        this.firstOption = variation ? { gridId, text: optionText } : null
       }
     },
 
@@ -736,7 +756,7 @@ export default {
       this.qntToBuy = Math.max(this.qntToBuy, this.minQuantity)
     }
     if (this.product) {
-      this.body = comFaixasDePrevia(this.product) // SÓ PRÉVIA
+      this.body = medidaPrimeiro(comEstoqueDePrevia(comFaixasDePrevia(this.product))) // SÓ PRÉVIA: os dois de dentro
       if (this.isSSR) {
         this.fetchProduct().then(presetQntToBuy)
       } else {

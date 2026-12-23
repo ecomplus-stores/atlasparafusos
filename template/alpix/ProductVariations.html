@@ -38,6 +38,7 @@
           `variations__option--${optionText}`,
           filteredGrids[grid].includes(optionText) ? null : 'disabled'
         ]"
+        :disabled="!filteredGrids[grid].includes(optionText)"
         :style="grid === 'colors' ? getColorOptionBg(optionText) : null"
         @click="selectOption(optionText, grid, index)"
       >

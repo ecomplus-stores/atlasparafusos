@@ -175,7 +175,7 @@
                 v-if="!progressiveTiers.length"
                 class="product__tiers-empty"
               >
-                Escolha a medida para ver os descontos
+                {{ pendingChoiceText }} para ver os descontos
               </p>
               <div
                 v-else
@@ -352,7 +352,7 @@
                   <template v-if="amountToBuy > 0">
                     Total <strong>{{ formatMoney(amountToBuy) }}</strong>
                   </template>
-                  <template v-else>Escolha a medida</template>
+                  <template v-else>{{ pendingChoiceText }}</template>
                 </span>
 
                 <span
