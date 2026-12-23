@@ -36,6 +36,9 @@
   >
     
     <template v-if="typeof discountLabel === 'string' && discountLabel">
+      <small v-if="isLowestVariationPrice" class="prices__from">
+        {{ i19asOf }}
+      </small>
       <span>
         {{ formatMoney(priceWithDiscount) }}
       </span>
@@ -73,7 +76,7 @@
  
 
   <strong class="prices__value d-flex align-items-center">
-    <small v-if="hasVariedPrices">
+    <small v-if="isLowestVariationPrice" class="prices__from">
       {{ i19asOf }}
     </small>
     {{ formatMoney(finalPrice) }}

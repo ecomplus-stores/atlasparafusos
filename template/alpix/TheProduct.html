@@ -116,7 +116,7 @@
                   :product="ghostProductForPrices"
                   :is-literal="true"
                   :is-big="true"
-                  :quantity="qntToBuy"
+                  :quantity="hasVariations && !selectedVariationId ? null : qntToBuy"
                   @fix-price="price => fixedPrice = price"
                 />
                 <slot

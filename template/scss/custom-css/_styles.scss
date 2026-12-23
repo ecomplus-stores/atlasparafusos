@@ -4349,6 +4349,10 @@ main .header{box-shadow: 0px 0px 0px!important;}
 }
 
 .prices__value > small{display:none}
+.prices__value > small.prices__from{
+  display:inline;
+  margin-right:4px
+}
 
 .payment__stamp{
   max-height:36px

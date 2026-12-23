@@ -120,6 +120,15 @@ export default {
       return false
     },
 
+    isLowestVariationPrice () {
+      // "A partir de" só quando o preço exibido é mesmo o menor entre variações de preços diferentes
+      const { variations } = this.product
+      if (!variations || !variations.length) return false
+      const prices = variations.map(variation => getPrice({ ...this.product, ...variation }))
+      const lowest = Math.min(...prices)
+      return getPrice(this.product) === lowest && Math.max(...prices) > lowest
+    },
+
     priceWithDiscount () {
       return this.canShowPriceOptions && getPriceWithDiscount(this.finalPrice, this.discount)
     },
