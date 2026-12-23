@@ -6,23 +6,25 @@ const foto = (url, nome) => url ? `<img src="${url}" alt="${nome}" width="160" h
 <section class="container my-4 pm-tipos" id="escolha-tipo">
   <h2><%= opt.title %></h2>
   <div class="pm-tipos__grade">
-    <% tipos.forEach(({ nome, foto: url }, i) => { %>
-      <button type="button" aria-expanded="false" aria-controls="pm-modelos-<%= i %>"><%- foto(url, '') %><span><%= nome %></span></button>
+    <% tipos.forEach(({ nome, foto: url, link, modelos }, i) => { %>
+      <% if (modelos.length) { %>
+        <button type="button" aria-expanded="false" aria-controls="pm-modelos-<%= i %>"><%- foto(url, '') %><span><%= nome %></span></button>
+      <% } else { %>
+        <a href="<%= link %>"><%- foto(url, '') %><span><%= nome %></span></a>
+      <% } %>
     <% }) %>
   </div>
-  <% tipos.forEach(({ nome, link, modelos }, i) => { %>
+  <% tipos.forEach(({ nome, link, modelos }, i) => { if (!modelos.length) return %>
     <div class="pm-modelos" id="pm-modelos-<%= i %>" hidden>
       <div class="pm-modelos__topo">
-        <h3><%= modelos.length ? nome + ': escolha o modelo' : nome %></h3>
+        <h3>2. Escolha o modelo: <%= nome %></h3>
         <% if (link) { %><a href="<%= link %>">Ver todos</a><% } %>
       </div>
-      <% if (modelos.length) { %>
         <div class="pm-modelos__grade">
           <% modelos.forEach(modelo => { %>
             <a <%- modelo.link ? `href="${modelo.link}"` : 'class="pm-sem-link" title="Exemplo: ainda sem destino"' %>><%- foto(modelo.foto, '') %><span><%= modelo.nome %></span></a>
           <% }) %>
         </div>
-      <% } %>
     </div>
   <% }) %>
 </section>

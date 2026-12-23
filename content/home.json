@@ -37,13 +37,7 @@
     {
       "type": "previa-escolha-tipo",
       "enabled": true,
-      "title": "Escolha pelo tipo"
-    },
-    {
-      "type": "category-tree",
-      "enabled": true,
-      "title": "Compre por categoria",
-      "subtitle": ""
+      "title": "1. Escolha o tipo"
     },
     {
       "autoplay": 3000,

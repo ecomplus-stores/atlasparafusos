@@ -3,76 +3,120 @@
   "todas": "Todas as Categorias",
   "barra": [
     {
-      "nome": "Sextavados",
-      "link": "/parafuso-sextavado",
-      "itens": [
+      "nome": "Parafusos",
+      "link": "/parafusos",
+      "colunas": [
         {
-          "nome": "Aço 8.8 milímetro",
-          "link": "/sextavado-aco-8-8-milimetro"
+          "titulo": "Sextavados",
+          "link": "/parafuso-sextavado",
+          "itens": [
+            {
+              "nome": "Aço 8.8 milímetro",
+              "link": "/sextavado-aco-8-8-milimetro"
+            },
+            {
+              "nome": "Aço 10.9 e 12.9",
+              "link": "/sextavado-aco-10-9-milimetro"
+            },
+            {
+              "nome": "Polegada grau 2 e grau 5",
+              "link": "/sextavado-aco-g5-polegada"
+            },
+            {
+              "nome": "Flangeado",
+              "link": "/sextavado-aco-flangeado-8-8"
+            },
+            {
+              "nome": "Inox",
+              "link": "/sextavado-inox"
+            }
+          ]
         },
         {
-          "nome": "Aço 10.9 e 12.9",
-          "link": "/sextavado-aco-10-9-milimetro"
+          "titulo": "Allen",
+          "link": "/parafuso-allen",
+          "itens": [
+            {
+              "nome": "Cilíndrica",
+              "link": "/parafuso-allen-cilindrica"
+            },
+            {
+              "nome": "Chata",
+              "link": ""
+            },
+            {
+              "nome": "Abaulada",
+              "link": ""
+            },
+            {
+              "nome": "Sem cabeça",
+              "link": "/parafuso-allen-sem-cabeca"
+            },
+            {
+              "nome": "Inox",
+              "link": "/parafuso-allen-inox"
+            }
+          ]
         },
         {
-          "nome": "Polegada grau 2 e grau 5",
-          "link": "/sextavado-aco-g5-polegada"
+          "titulo": "Fenda e Phillips",
+          "link": "/parafusos-fendados",
+          "itens": [
+            {
+              "nome": "Rosca máquina",
+              "link": ""
+            },
+            {
+              "nome": "Autoatarraxante",
+              "link": ""
+            },
+            {
+              "nome": "Chipboard",
+              "link": ""
+            },
+            {
+              "nome": "Inox",
+              "link": ""
+            }
+          ]
         },
         {
-          "nome": "Flangeado",
-          "link": "/sextavado-aco-flangeado-8-8"
+          "titulo": "Telha e madeira",
+          "link": "",
+          "abrir": true,
+          "itens": [
+            {
+              "nome": "Brocante",
+              "link": "/parafusos-brocante"
+            },
+            {
+              "nome": "Telha",
+              "link": ""
+            },
+            {
+              "nome": "Rosca soberba",
+              "link": "/sextavado-rosca-soberba"
+            }
+          ]
         },
         {
-          "nome": "Inox",
-          "link": "/sextavado-inox"
-        }
-      ]
-    },
-    {
-      "nome": "Allen",
-      "link": "/parafuso-allen",
-      "itens": [
-        {
-          "nome": "Cilíndrica",
-          "link": "/parafuso-allen-cilindrica"
-        },
-        {
-          "nome": "Chata",
-          "link": ""
-        },
-        {
-          "nome": "Abaulada",
-          "link": ""
-        },
-        {
-          "nome": "Sem cabeça",
-          "link": "/parafuso-allen-sem-cabeca"
-        },
-        {
-          "nome": "Inox",
-          "link": "/parafuso-allen-inox"
-        }
-      ]
-    },
-    {
-      "nome": "Fenda e Phillips",
-      "link": "/parafusos-fendados",
-      "itens": [
-        {
-          "nome": "Rosca máquina",
-          "link": ""
-        },
-        {
-          "nome": "Autoatarraxante",
-          "link": ""
-        },
-        {
-          "nome": "Chipboard",
-          "link": ""
-        },
-        {
-          "nome": "Inox",
-          "link": ""
+          "titulo": "Outros",
+          "link": "",
+          "abrir": true,
+          "itens": [
+            {
+              "nome": "Francês",
+              "link": "/parafuso-frances"
+            },
+            {
+              "nome": "Barra roscada",
+              "link": "/barra-roscada"
+            },
+            {
+              "nome": "Agrícolas",
+              "link": "/parafusos-linha-agricolas"
+            }
+          ]
         }
       ]
     },
@@ -161,10 +205,6 @@
           "link": "/cupilhas"
         },
         {
-          "nome": "Abraçadeiras",
-          "link": "/abracadeiras"
-        },
-        {
           "nome": "Chumbadores e buchas",
           "link": "/parabolt-chumbador"
         },
@@ -183,6 +223,56 @@
         {
           "nome": "Manípulos",
           "link": "/manipulos"
+        }
+      ]
+    },
+    {
+      "nome": "Abraçadeiras",
+      "link": "/abracadeiras",
+      "itens": [
+        {
+          "nome": "Rosca sem fim",
+          "link": "/abracadeiras"
+        },
+        {
+          "nome": "Borboleta",
+          "link": "/tipo-fita"
+        },
+        {
+          "nome": "Nylon",
+          "link": "/nylon"
+        },
+        {
+          "nome": "Mangote",
+          "link": "/mangote"
+        },
+        {
+          "nome": "Mola",
+          "link": ""
+        },
+        {
+          "nome": "Borracha",
+          "link": "/borracha"
+        },
+        {
+          "nome": "Tipo U",
+          "link": "/tipo-u"
+        },
+        {
+          "nome": "Canaleta",
+          "link": "/intercooler"
+        },
+        {
+          "nome": "Intercooler",
+          "link": "/intercooler"
+        },
+        {
+          "nome": "Radial e janela",
+          "link": "/radial"
+        },
+        {
+          "nome": "Bico injetor",
+          "link": ""
         }
       ]
     },
@@ -311,37 +401,49 @@
       ]
     },
     {
-      "nome": "Promoção",
+      "nome": "Ferramentas",
+      "link": "/ferramentas",
+      "itens": [
+        {
+          "nome": "Chaves",
+          "link": ""
+        },
+        {
+          "nome": "Soquetes e catracas",
+          "link": "/soquetes"
+        },
+        {
+          "nome": "Alicates",
+          "link": "/alicates"
+        },
+        {
+          "nome": "Manuais em geral",
+          "link": "/ferramentas-manuais"
+        },
+        {
+          "nome": "Elétricas",
+          "link": "/ferramentas-eletricas"
+        },
+        {
+          "nome": "Pneumáticas",
+          "link": "/ferramentas-pneumaticas"
+        },
+        {
+          "nome": "Medição",
+          "link": "/medicao"
+        },
+        {
+          "nome": "Organização",
+          "link": "/organizadores"
+        }
+      ]
+    },
+    {
+      "nome": "Promoções",
       "link": "/promocao"
     }
   ],
   "outros": [
-    {
-      "titulo": "Outros parafusos",
-      "link": "/parafusos",
-      "itens": [
-        {
-          "nome": "Francês",
-          "link": "/parafuso-frances"
-        },
-        {
-          "nome": "Brocante",
-          "link": "/parafusos-brocante"
-        },
-        {
-          "nome": "Telha",
-          "link": ""
-        },
-        {
-          "nome": "Barra roscada",
-          "link": "/barra-roscada"
-        },
-        {
-          "nome": "Agrícolas",
-          "link": "/parafusos-linha-agricolas"
-        }
-      ]
-    },
     {
       "titulo": "Mais departamentos",
       "link": "",
@@ -357,10 +459,6 @@
         {
           "nome": "Casa e elétrica",
           "link": "/casa-e-jardim"
-        },
-        {
-          "nome": "Ferramentas",
-          "link": "/ferramentas"
         }
       ]
     }
@@ -545,6 +643,65 @@
       ]
     },
     {
+      "nome": "Abraçadeiras",
+      "link": "/abracadeiras",
+      "foto": "https://cdn.awsli.com.br/1845/1845490/produto/15130903680cc89daca.jpg",
+      "modelos": [
+        {
+          "nome": "Rosca sem fim",
+          "link": "/abracadeiras",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/15130903680cc89daca.jpg"
+        },
+        {
+          "nome": "Borboleta",
+          "link": "/tipo-fita",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/151292430/2c063726508cb2fce3b35b28747fb215-q79117a8h0.jpg"
+        },
+        {
+          "nome": "Nylon",
+          "link": "/nylon",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/1947213851db84fe27c.jpg"
+        },
+        {
+          "nome": "Mangote",
+          "link": "/mangote",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/15131715783652a346d.jpg"
+        },
+        {
+          "nome": "Mola",
+          "link": ""
+        },
+        {
+          "nome": "Borracha",
+          "link": "/borracha",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/193319907ef8b349764.jpg"
+        },
+        {
+          "nome": "Tipo U",
+          "link": "/tipo-u",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/192587559fa239b9825.jpg"
+        },
+        {
+          "nome": "Canaleta",
+          "link": "/intercooler",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/15132284611fd3d5fdc.jpg"
+        },
+        {
+          "nome": "Intercooler",
+          "link": "/intercooler"
+        },
+        {
+          "nome": "Radial e janela",
+          "link": "/radial",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/255030004fbe6ec7f00.jpg"
+        },
+        {
+          "nome": "Bico injetor",
+          "link": ""
+        }
+      ]
+    },
+    {
       "nome": "Rebites",
       "link": "/rebites",
       "foto": "https://cdn.awsli.com.br/1845/1845490/produto/206100245e71f8f1705.jpg",
@@ -558,12 +715,6 @@
           "link": "/rebater"
         }
       ]
-    },
-    {
-      "nome": "Abraçadeiras",
-      "link": "/abracadeiras",
-      "foto": "https://cdn.awsli.com.br/1845/1845490/produto/15130903680cc89daca.jpg",
-      "modelos": []
     },
     {
       "nome": "Pinos e anéis",
