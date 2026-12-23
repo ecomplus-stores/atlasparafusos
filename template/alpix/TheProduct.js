@@ -521,19 +521,13 @@ export default {
         const pictureIndex = this.body.pictures.findIndex(({ _id }) => {
           return _id === variation.picture_id
         })
-        this.currentGalleyImg = pictureIndex + 1
+        if (pictureIndex > -1) {
+          this.currentGalleyImg = pictureIndex + 1
+        }
       }
     },
 
-    handleGridOption ({ gridId, gridIndex, optionText }) {
-      if (gridIndex === 0) {
-        const variation = this.body.variations.find(variation => {
-          return getSpecTextValue(variation, gridId) === optionText
-        })
-        if (variation) {
-          this.showVariationPicture(variation)
-        }
-      }
+    handleGridOption ({ gridId, gridIndex }) {
       if (this.isAutoSelecting) return
       // clique do cliente: vale também para as próximas escolhas
       this.autoGrids = this.autoGrids.filter(grid => grid !== gridId)
@@ -575,6 +569,15 @@ export default {
       const chosen = {}
       orderedGrids.filter(isValid).forEach(grid => { chosen[grid] = selectedOptions[grid] })
       this.chosenOptions = chosen
+      this.showChosenPicture()
+    },
+
+    // Troca a foto quando tudo o que ainda cabe na escolha usa a mesma foto; senão, mantém
+    showChosenPicture () {
+      const [variation] = this.candidateVariations
+      if (variation && this.candidateVariations.every(item => item.picture_id === variation.picture_id)) {
+        this.showVariationPicture(variation)
+      }
     },
 
     getTierDiscountLabel (flags, quantity) {
