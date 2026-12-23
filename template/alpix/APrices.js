@@ -41,6 +41,8 @@ export default {
     },
     isLiteral: Boolean,
     isBig: Boolean,
+    // destaca o preço por peça da faixa e deixa o do Pix em segundo plano
+    isUnitFirst: Boolean,
     isAmountTotal: Boolean,
     installmentsOption: Object,
     discountOption: Object,

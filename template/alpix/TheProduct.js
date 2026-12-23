@@ -174,6 +174,7 @@ export default {
       kitItems: [],
       localHasQuantitySelector: false,
       currentTimer: null,
+      hasMaxQuantityAlert: false,
       isTableView: ehVisualTabela() // SÓ PRÉVIA
     }
   },
@@ -358,6 +359,23 @@ export default {
         })
     },
 
+    minQuantity () {
+      return this.body.min_quantity || 1
+    },
+
+    hasBuyBar () {
+      return !this.isQuickview && !this.isKit && !this.hasVariationsTable && this.hasBuyButton &&
+        !!this.body.available && this.isInStock && this.isVariationInStock &&
+        !(this.isWithoutPrice && !this.hasVariations)
+    },
+
+    isWaitingVariationForTiers () {
+      return !!this.hasVariations && !this.selectedVariationId && this.body.variations.some(variation => {
+        const item = { ...this.body, ...variation }
+        return getProgressiveTiers(getPrice(item), item.flags, this.minQuantity).length
+      })
+    },
+
     stockLimit () {
       // Saldo da variação escolhida (o do produto é a soma de todas as variações)
       const { quantity } = this.selectedVariation
@@ -366,9 +384,10 @@ export default {
 
     progressiveTiers () {
       const { flags } = this.ghostProductForPrices
-      const tiers = getProgressiveTiers(getPrice(this.ghostProductForPrices), flags, this.body.min_quantity || 1)
+      const tiers = getProgressiveTiers(getPrice(this.ghostProductForPrices), flags, this.minQuantity)
       return tiers.map(tier => ({
         ...tier,
+        discountLabel: this.getTierDiscountLabel(flags, tier.quantity),
         isActive: this.qntToBuy >= tier.quantity &&
           (!tier.maxQuantity || this.qntToBuy <= tier.maxQuantity),
         isOutOfStock: typeof this.stockLimit === 'number' && tier.quantity > this.stockLimit
@@ -480,12 +499,31 @@ export default {
       }
     },
 
+    getTierDiscountLabel (flags, quantity) {
+      const discount = getProgressiveDiscount(flags, quantity)
+      if (!discount) return 'sem desconto'
+      return discount.type === '%' ? `${discount.value}% OFF` : `${formatMoney(discount.value)} OFF`
+    },
+
     setQuantity (quantity) {
-      const { quantitySelector } = this.$refs
-      if (!quantitySelector || !quantitySelector.changeQnt || quantity === this.qntToBuy) return
-      const [item] = quantitySelector.items
-      quantitySelector.hasMaxAlert = false
-      quantitySelector.changeQnt(item, quantity - quantitySelector.selectedQnts[item._id])
+      const { minQuantity, stockLimit } = this
+      this.hasMaxQuantityAlert = stockLimit > 0 && quantity > stockLimit
+      this.qntToBuy = this.hasMaxQuantityAlert ? stockLimit : Math.max(quantity, minQuantity)
+    },
+
+    typeQuantity ({ target }) {
+      const quantity = Number(target.value)
+      // vazio, decimal ou abaixo do mínimo: espera terminar de digitar
+      if (Number.isInteger(quantity) && quantity >= this.minQuantity) {
+        this.setQuantity(quantity)
+        if (this.qntToBuy !== quantity) {
+          target.value = this.qntToBuy
+        }
+      }
+    },
+
+    endTypingQuantity ({ target }) {
+      target.value = this.qntToBuy
     },
 
     toggleFavorite () {
@@ -502,6 +540,10 @@ export default {
         if (this.selectedVariationId) {
           variationId = this.selectedVariationId
         } else {
+          const { variations } = this.$refs
+          if (variations && variations.$el.getBoundingClientRect().top < 0) {
+            variations.$el.scrollIntoView({ block: 'center', behavior: 'smooth' })
+          }
           return
         }
       }
@@ -574,9 +616,7 @@ export default {
           params: searchParams.toString()
         }, '', `${pathname}?${searchParams.toString()}`)
         this.showVariationPicture(this.selectedVariation)
-        if (this.stockLimit > 0 && this.qntToBuy > this.stockLimit) {
-          this.$nextTick(() => this.setQuantity(this.stockLimit))
-        }
+        this.setQuantity(this.stockLimit > 0 ? Math.min(this.qntToBuy, this.stockLimit) : this.qntToBuy)
       }
     },
 
@@ -624,6 +664,15 @@ export default {
       }
     },
 
+    hasBuyBar: {
+      handler (hasBuyBar) {
+        if (!this.isQuickview) {
+          document.body.classList.toggle('has-buy-bar', hasBuyBar)
+        }
+      },
+      immediate: true
+    },
+
     isKit: {
       handler (isKit) {
         if (isKit && !this.kitItems.length) {
@@ -660,7 +709,8 @@ export default {
 
   created () {
     const presetQntToBuy = () => {
-      this.qntToBuy = this.body.min_quantity || 1
+      // mantém a quantidade já escolhida se o produto terminar de carregar depois
+      this.qntToBuy = Math.max(this.qntToBuy, this.minQuantity)
     }
     if (this.product) {
       this.body = comFaixasDePrevia(this.product) // SÓ PRÉVIA

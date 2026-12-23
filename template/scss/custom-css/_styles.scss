@@ -4354,33 +4354,6 @@ main .header{box-shadow: 0px 0px 0px!important;}
   margin-right:4px
 }
 
-.product button.progressive-discount-table__block{
-  min-width: 76px;
-  min-height: 48px;
-  padding: .35rem .6rem;
-  background: #fff;
-  border-color: #bbb;
-  cursor: pointer;
-  &:hover:not(:disabled){border-color: #D41217}
-  &:focus-visible{
-    outline: 3px solid #1a1a1a;
-    outline-offset: 2px;
-  }
-  &.is-active{
-    background: #fff5f5;
-    border-color: #D41217;
-    box-shadow: inset 0 0 0 1px #D41217;
-  }
-  &:disabled{
-    background: #f2f2f2;
-    cursor: not-allowed;
-    opacity: .7;
-  }
-  .progressive-discount-table__qty{
-    font-size: .75rem;
-    color: #555;
-  }
-}
 .variations-table{
   margin: 1rem 0;
   &__pix{
@@ -4548,11 +4521,6 @@ main .header{box-shadow: 0px 0px 0px!important;}
     }
   }
 }
-.product__amount-to-buy{
-  margin: .5rem 0 0;
-  font-size: 1rem;
-}
-
 .payment__stamp{
   max-height:36px
 }
@@ -4602,5 +4570,243 @@ main .header{box-shadow: 0px 0px 0px!important;}
 .banner-slider:hover{
   .glide__arrows{
     opacity: 1;
+  }
+}
+
+// Página do produto: medida, faixas, preço, total e compra juntos, sem rolar (1366 x 598)
+.product{
+  .variations__grid{margin-bottom: .5rem}
+  .variations__grid > .mb-2{
+    margin-bottom: .25rem !important;
+    line-height: 1.25;
+  }
+  .variations__grid-title, .variations__value{font-size: .875rem}
+  .variations__option.btn{
+    min-height: 34px;
+    margin: 0 .25rem .35rem 0;
+    padding: .25rem .6rem;
+    font-size: .875rem;
+    line-height: 1.4;
+  }
+  .product__rating:empty{display: none}
+}
+.product__tiers{
+  margin-bottom: .5rem;
+  &-title{
+    margin: 0 0 .25rem;
+    font-size: .875rem;
+    line-height: 1.25;
+  }
+  &-grid{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+  }
+  &-empty{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 62px;
+    margin: 0;
+    padding: .25rem .5rem;
+    border: 1px dashed #bbb;
+    border-radius: 4px;
+    font-size: .875rem;
+    color: #555;
+  }
+}
+.product__tier{
+  display: flex;
+  flex: 1 1 84px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 62px;
+  padding: .25rem .4rem;
+  background: #fff;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  line-height: 1.2;
+  cursor: pointer;
+  span, small{
+    font-size: .75rem;
+    color: #555;
+  }
+  &:hover:not(:disabled){border-color: #D41217}
+  &.is-active{
+    background: #fff5f5;
+    border-color: #D41217;
+    box-shadow: inset 0 0 0 1px #D41217;
+    strong{color: #D41217}
+  }
+  &:disabled{
+    background: #f2f2f2;
+    cursor: not-allowed;
+  }
+}
+.product__tier, .product__qty button, .product__qty input{
+  &:focus-visible{
+    outline: 3px solid #1a1a1a;
+    outline-offset: 2px;
+  }
+}
+.product__prices{
+  margin-bottom: .5rem;
+  .prices__unit{
+    margin-right: .75rem;
+    font-size: 28px;
+    line-height: 1.15;
+    font-weight: 600;
+    white-space: nowrap;
+    small{
+      font-size: .875rem;
+      font-weight: normal;
+    }
+  }
+  .prices__unit-from{text-transform: lowercase}
+  .prices__compare{margin-right: .25rem}
+  .prices__payment{
+    display: block;
+    font-size: .875rem;
+    line-height: 1.35;
+    color: #0a7a3c;
+  }
+}
+.product__amount-to-buy{
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+.product__buy{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 .75rem;
+  &-total{display: none}
+  &-action{
+    flex: 1;
+    .btn{
+      width: 100%;
+      min-height: 46px;
+      margin: 0;
+      padding: .5rem;
+      background: #D41217;
+      border-color: #D41217;
+      font-size: 1rem;
+      font-weight: 600;
+      white-space: nowrap;
+      &:hover:not(:disabled), &:focus:not(:disabled){
+        background: #a80e12;
+        border-color: #a80e12;
+      }
+    }
+  }
+  &-note{
+    flex: 0 0 100%;
+    margin: 0;
+    font-size: .875rem;
+  }
+}
+.product__qty{
+  display: flex;
+  height: 46px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  button{
+    width: 42px;
+    padding: 0;
+    background: #fff;
+    border: 0;
+    border-radius: 4px;
+    font-size: 1.25rem;
+    &:disabled{
+      color: #aaa;
+      cursor: not-allowed;
+    }
+  }
+  input{
+    width: 64px;
+    padding: 0;
+    border: 0;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    appearance: textfield;
+    -moz-appearance: textfield;
+    &::-webkit-inner-spin-button, &::-webkit-outer-spin-button{
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+}
+#product-block #product{
+  .product__name{
+    margin-bottom: .1rem;
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  .product__sku{
+    margin-bottom: .4rem;
+    font-size: .75rem;
+    line-height: 1.3;
+  }
+}
+// não cobre o carrinho lateral aberto
+body.has-buy-bar .whatsapp-float{z-index: 890}
+@media(min-width: 768px){
+  #product-block #product{padding-top: 1rem}
+}
+@media(max-width: 767.98px){
+  #product-block #product-gallery{
+    max-width: 190px;
+    margin: 0 auto;
+  }
+  #product-block #product > .row > .mb-4{margin-bottom: 0 !important}
+  #product-block .sticky-this .variations__grid .variations__option{min-height: 44px}
+  // a área de compra vira barra fixa no rodapé da tela
+  .product__buy--bar{
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    // abaixo do cabeçalho (900), que contém o carrinho lateral
+    z-index: 890;
+    margin: 0;
+    padding: .5rem .75rem calc(.5rem + env(safe-area-inset-bottom));
+    background: #fff;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, .2);
+    .product__buy-total{
+      display: block;
+      min-width: 74px;
+      font-size: .75rem;
+      line-height: 1.2;
+      strong{
+        display: block;
+        font-size: 1rem;
+        white-space: nowrap;
+      }
+    }
+    .product__qty button{width: 44px}
+    .product__qty input{width: 44px}
+    @media(max-width: 379.98px){
+      gap: .35rem;
+      padding-left: .5rem;
+      padding-right: .5rem;
+      .product__qty button{width: 34px}
+      .product__buy-total{min-width: 64px}
+      .product__qty input{width: 40px}
+      .btn{
+        padding: .5rem .25rem;
+        font-size: .8125rem;
+      }
+    }
+  }
+  body.has-buy-bar{
+    padding-bottom: 72px !important;
+    .whatsapp-float{
+      bottom: 74px;
+      width: 48px;
+      height: 48px;
+    }
   }
 }

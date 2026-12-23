@@ -399,10 +399,11 @@ if (_.state.gtin && _.state.gtin[0]) {
   JSON.stringify(productJsonLd)
 %></script>
 <script type="text/javascript">
-  setTimeout(() => {
+  // `window._context` só é definido no fim da página: espera o HTML terminar de carregar
+  document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const variationId = urlParams.get('variation_id');
-    const variations = window._context.body && window._context.body.variations;
+    const variations = window._context && window._context.body && window._context.body.variations;
     if (Array.isArray(variations) && variationId) {
       const selectedVariation = variations.find(variation => variation._id === variationId);
       if (selectedVariation) {
@@ -415,5 +416,5 @@ if (_.state.gtin && _.state.gtin[0]) {
         document.querySelector('#product-block-jsonld').innerText = JSON.stringify(jsonLd);
       }
     }
-  }, 50);
+  });
 </script>

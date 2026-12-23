@@ -18,7 +18,7 @@
   </span>
 
    <span
-    v-if="progressiveDiscountInfo && !comparePrice"
+    v-if="progressiveDiscountInfo && !comparePrice && !isUnitFirst"
     class="prices__compare"
   >
     <template v-if="isLiteral && !comparePrice">
@@ -29,9 +29,26 @@
     <s v-else>{{ formatMoney(price) }}</s>
   </span>
   
+  <template v-if="isUnitFirst">
+    <strong class="prices__unit">
+      <small v-if="isLowestVariationPrice" class="prices__unit-from">{{ i19asOf }}</small>
+      {{ formatMoney(finalPrice) }}
+      <small class="prices__unit-label">por peça</small>
+    </strong>
+    <slot name="after-unit"/>
+    <span
+      v-if="typeof priceWithDiscount === 'number' && priceWithDiscount < finalPrice"
+      class="prices__payment"
+    >
+      {{ formatMoney(priceWithDiscount) }}
+      {{ discount.label ? `no ${discount.label}` : 'à vista' }}
+      ({{ paymentDiscountPercentage }}% OFF)
+    </span>
+  </template>
+
   <div
     key="discount"
-    v-if="typeof priceWithDiscount === 'number' && priceWithDiscount < finalPrice"
+    v-else-if="typeof priceWithDiscount === 'number' && priceWithDiscount < finalPrice"
     class="prices__discount"
   >
     
@@ -75,7 +92,7 @@
   </div>
  
 
-  <strong class="prices__value d-flex align-items-center">
+  <strong v-if="!isUnitFirst" class="prices__value d-flex align-items-center">
     <small v-if="isLowestVariationPrice" class="prices__from">
       {{ i19asOf }}
     </small>

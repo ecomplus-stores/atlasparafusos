@@ -117,72 +117,11 @@
               @buy="buyTableRow"
             />
             <slot
-              v-if="!hasVariationsTable"
-              name="prices"
-            >
-              <p class="product__prices">
-                
-                <a-prices
-                  :product="ghostProductForPrices"
-                  :is-literal="true"
-                  :is-big="true"
-                  :quantity="hasVariations && !selectedVariationId ? null : qntToBuy"
-                  @fix-price="price => fixedPrice = price"
-                />
-                <slot
-                  name="discount-tag"
-                  v-bind="{ discount }"
-                >
-                  <span
-                    v-if="discount > 0 && 1 != 1"
-                    class="product__discount"
-                  >
-                    {{ i19discountOf }}
-                    <strong>{{ discount }}%</strong>
-                  </span>
-                </slot>
-                <div
-                  v-if="progressiveTiers.length"
-                  class="progressive-discount-table"
-                  role="group"
-                  aria-label="Preço por quantidade"
-                >
-                  <p class="progressive-discount-table__title">Descontos progressivos:</p>
-                  <div class="progressive-discount-table__grid">
-                    <button
-                      v-for="tier in progressiveTiers"
-                      :key="tier.quantity"
-                      type="button"
-                      class="progressive-discount-table__block"
-                      :class="{ 'is-active': tier.isActive }"
-                      :aria-pressed="tier.isActive ? 'true' : 'false'"
-                      :disabled="tier.isOutOfStock"
-                      @click="setQuantity(tier.quantity)"
-                    >
-                      <span class="progressive-discount-table__qty">
-                        {{ tier.quantity }}+ un.
-                      </span>
-                      <strong class="progressive-discount-table__value">
-                        {{ formatMoney(tier.price) }}
-                      </strong>
-                      <span
-                        v-if="tier.isOutOfStock"
-                        class="progressive-discount-table__qty"
-                      >
-                        estoque insuficiente
-                      </span>
-                    </button>
-                  </div>
-                </div>
-                
-              </p>
-            </slot>
-
-            <slot
               name="variations"
               v-if="hasVariations && !hasVariationsTable"
             >
               <product-variations
+                ref="variations"
                 :product="body"
                 :selected-id.sync="selectedVariationId"
                 :max-options-btns="maxVariationOptionsBtns"
@@ -222,6 +161,70 @@
                   :id="`c-${custom._id}`"
                   @keyup="ev => setCustomizationOption(custom, ev.target.value)"
                 >
+              </div>
+            </slot>
+
+            <div
+              v-if="!hasVariationsTable && (progressiveTiers.length || isWaitingVariationForTiers)"
+              class="product__tiers"
+              role="group"
+              aria-label="Preço por quantidade"
+            >
+              <p class="product__tiers-title">Preço por quantidade</p>
+              <p
+                v-if="!progressiveTiers.length"
+                class="product__tiers-empty"
+              >
+                Escolha a medida para ver os descontos
+              </p>
+              <div
+                v-else
+                class="product__tiers-grid"
+              >
+                <button
+                  v-for="tier in progressiveTiers"
+                  :key="tier.quantity"
+                  type="button"
+                  class="product__tier"
+                  :class="{ 'is-active': tier.isActive }"
+                  :aria-pressed="tier.isActive ? 'true' : 'false'"
+                  :disabled="tier.isOutOfStock"
+                  @click="setQuantity(tier.quantity)"
+                >
+                  <span>{{ tier.quantity }}+ un.</span>
+                  <strong>{{ formatMoney(tier.price) }}</strong>
+                  <small>{{ tier.isOutOfStock ? 'estoque insuficiente' : tier.discountLabel }}</small>
+                </button>
+              </div>
+            </div>
+
+            <slot
+              v-if="!hasVariationsTable"
+              name="prices"
+            >
+              <div class="product__prices">
+                <a-prices
+                  :product="ghostProductForPrices"
+                  :is-literal="true"
+                  :is-big="true"
+                  :is-unit-first="!isKit"
+                  :quantity="hasVariations && !selectedVariationId ? null : qntToBuy"
+                  @fix-price="price => fixedPrice = price"
+                >
+                  <template #after-unit>
+                    <span
+                      v-if="amountToBuy > 0 && isVariationInStock"
+                      class="product__amount-to-buy"
+                      aria-live="polite"
+                    >
+                      {{ qntToBuy }} un. = <strong>{{ formatMoney(amountToBuy) }}</strong>
+                    </span>
+                  </template>
+                </a-prices>
+                <slot
+                  name="discount-tag"
+                  v-bind="{ discount }"
+                />
               </div>
             </slot>
 
@@ -289,42 +292,81 @@
               <div
                 v-else-if="hasBuyButton"
                 class="product__buy"
+                :class="{ 'product__buy--bar': hasBuyBar }"
                 ref="buy"
               >
-              
-                <component
-                  :is="localHasQuantitySelector ? 'quantity-selector' : 'div'"
-                  :items="localHasQuantitySelector ? [{ _id: body._id, quantity: body.min_quantity || 1 }] : null"
-                  ref="quantitySelector"
-                  :min="body.min_quantity"
-                  :max="stockLimit"
-                  :has-buy-button="false"
-                  @set-quantity="({ quantity }) => qntToBuy = quantity"
+                <div
+                  v-if="localHasQuantitySelector"
+                  class="product__qty"
+                  role="group"
+                  aria-label="Quantidade"
                 >
-                  <span @click="buy">
-                    <slot
-                      name="buy"
-                      v-bind="{ hasClickedBuy, isOnCart }"
+                  <button
+                    type="button"
+                    aria-label="Diminuir quantidade"
+                    :disabled="qntToBuy <= minQuantity"
+                    @click="setQuantity(qntToBuy - 1)"
+                  >
+                    &minus;
+                  </button>
+                  <input
+                    type="number"
+                    inputmode="numeric"
+                    step="1"
+                    aria-label="Quantidade de peças"
+                    :min="minQuantity"
+                    :max="stockLimit"
+                    :value="qntToBuy"
+                    @input="typeQuantity"
+                    @change="endTypingQuantity"
+                  >
+                  <button
+                    type="button"
+                    aria-label="Aumentar quantidade"
+                    :disabled="qntToBuy >= stockLimit"
+                    @click="setQuantity(qntToBuy + 1)"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <span
+                  v-if="hasBuyBar"
+                  class="product__buy-total"
+                >
+                  <template v-if="amountToBuy > 0">
+                    Total <strong>{{ formatMoney(amountToBuy) }}</strong>
+                  </template>
+                  <template v-else>Escolha a medida</template>
+                </span>
+
+                <span
+                  class="product__buy-action"
+                  @click="buy"
+                >
+                  <slot
+                    name="buy"
+                    v-bind="{ hasClickedBuy, isOnCart }"
+                  >
+                    <button
+                      type="button"
+                      class="btn btn-lg btn-primary"
+                      :disabled="hasClickedBuy && !isOnCart"
                     >
-                      <button
-                        type="button"
-                        class="btn btn-lg btn-primary"
-                        :disabled="hasClickedBuy && !isOnCart"
-                      >
-                        <slot name="buy-button-content">
-                          <i class="i-shopping-bag mr-1"></i>
-                          {{ strBuy }}
-                        </slot>
-                      </button>
-                    </slot>
-                  </span>
-                </component>
+                      <slot name="buy-button-content">
+                        <i class="i-shopping-bag mr-1"></i>
+                        {{ strBuy }}
+                      </slot>
+                    </button>
+                  </slot>
+                </span>
+
                 <p
-                  v-if="amountToBuy > 0"
-                  class="product__amount-to-buy"
-                  aria-live="polite"
+                  v-if="hasMaxQuantityAlert"
+                  class="product__buy-note"
+                  role="status"
                 >
-                  {{ qntToBuy }} un. = <strong>{{ formatMoney(amountToBuy) }}</strong>
+                  Quantidade máxima em estoque: <strong>{{ stockLimit }}</strong>
                 </p>
               </div>
 
