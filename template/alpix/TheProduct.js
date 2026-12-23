@@ -165,6 +165,8 @@ export default {
       fixedPrice: null,
       selectedVariationId: null,
       firstOption: null,
+      autoGrids: [],
+      isAutoSelecting: false,
       currentGalleyImg: 1,
       isOnCart: false,
       qntToBuy: 1,
@@ -528,7 +530,35 @@ export default {
           this.showVariationPicture(variation)
         }
         this.firstOption = variation ? { gridId, text: optionText } : null
+        this.clearAutoOptions()
+        this.$nextTick(this.selectOnlyOptions)
+      } else if (!this.isAutoSelecting) {
+        // clique do cliente: passa a valer também para as próximas medidas
+        this.autoGrids = this.autoGrids.filter(grid => grid !== gridId)
       }
+    },
+
+    // Desmarca o que a página marcou sozinha na medida anterior
+    clearAutoOptions () {
+      const { variations } = this.$refs
+      if (variations) {
+        this.autoGrids.forEach(grid => variations.$set(variations.selectedOptions, grid, undefined))
+      }
+      this.autoGrids = []
+    },
+
+    // Marca sozinho o que só tem uma opção na medida escolhida
+    selectOnlyOptions () {
+      const { variations } = this.$refs
+      if (!variations || !this.firstOption) return
+      variations.orderedGrids.slice(1).forEach((grid, i) => {
+        const options = variations.filteredGrids[grid]
+        if (!options || options.length !== 1 || variations.selectedOptions[grid]) return
+        this.autoGrids.push(grid)
+        this.isAutoSelecting = true
+        variations.selectOption(options[0], grid, i + 1)
+        this.isAutoSelecting = false
+      })
     },
 
     getTierDiscountLabel (flags, quantity) {
