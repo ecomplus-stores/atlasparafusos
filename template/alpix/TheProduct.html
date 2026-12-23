@@ -196,6 +196,20 @@
                   <small>{{ tier.isOutOfStock ? 'estoque insuficiente' : tier.discountLabel }}</small>
                 </button>
               </div>
+              <div
+                class="product__tiers-notice"
+                role="status"
+              >
+                <button
+                  v-if="nextTierNotice"
+                  type="button"
+                  class="tier-notice"
+                  :class="{ 'tier-notice--cheaper': nextTierNotice.isCheaper }"
+                  @click="takeNextTier"
+                >
+                  {{ nextTierNotice.text }}
+                </button>
+              </div>
             </div>
 
             <slot
@@ -333,6 +347,7 @@
                 <span
                   v-if="hasBuyBar"
                   class="product__buy-total"
+                  aria-live="polite"
                 >
                   <template v-if="amountToBuy > 0">
                     Total <strong>{{ formatMoney(amountToBuy) }}</strong>

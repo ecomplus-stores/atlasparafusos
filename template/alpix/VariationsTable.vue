@@ -74,8 +74,19 @@
               <span>Comprar</span>
             </button>
           </td>
-          <td v-if="row.error || row.message" class="variations-table__message" role="status">
-            {{ row.error || row.message }}
+          <td class="variations-table__message">
+            <div role="status">
+              <template v-if="row.error || row.message">{{ row.error || row.message }}</template>
+              <button
+                v-else-if="row.notice"
+                type="button"
+                class="tier-notice"
+                :class="{ 'tier-notice--cheaper': row.notice.isCheaper }"
+                @click="takeNextTier(row, $event)"
+              >
+                {{ row.notice.text }}
+              </button>
+            </div>
           </td>
         </tr>
       </tbody>
@@ -88,6 +99,7 @@ import { formatMoney, price as getPrice, inStock as checkInStock } from '@ecompl
 import ecomCart from '@ecomplus/shopping-cart'
 import waitStorefrontInfo from '@ecomplus/storefront-components/src/js/helpers/wait-storefront-info'
 import { getDiscountedPrice, getProgressiveTiers, getProgressiveTotal } from './helpers/parseProgressiveDiscount'
+import getNextTierNotice from './helpers/getNextTierNotice'
 
 export default {
   name: 'VariationsTable',
@@ -134,6 +146,7 @@ export default {
           message: this.messages[id],
           unitPrice: error ? price : getDiscountedPrice(price, item.flags, quantity),
           total: error ? 0 : getProgressiveTotal(price, item.flags, quantity),
+          notice: error ? null : getNextTierNotice({ price, flags: item.flags, quantity, minQuantity: min, stock }),
           tiers: list.map(tier => ({
             ...tier,
             range: tier.maxQuantity ? `${tier.quantity} a ${tier.maxQuantity}` : `${tier.quantity} ou mais`,
@@ -166,6 +179,16 @@ export default {
       if (!row.error) {
         this.$emit('select', { variationId: id, quantity: row.quantity, price: row.unitPrice })
       }
+    },
+
+    takeNextTier (row, { target }) {
+      const line = target.closest('tr')
+      this.setQuantity(row, row.notice.quantity)
+      // o aviso some ao ser usado: leva o foco do teclado para a faixa escolhida
+      this.$nextTick(() => {
+        const tier = line.querySelector('.variations-table__tier .is-active')
+        if (tier) tier.focus({ preventScroll: true })
+      })
     },
 
     buy ({ id }) {

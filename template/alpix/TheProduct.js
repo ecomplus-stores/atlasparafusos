@@ -50,6 +50,7 @@ import {
   getProgressiveTiers,
   getProgressiveTotal
 } from './helpers/parseProgressiveDiscount'
+import getNextTierNotice from './helpers/getNextTierNotice'
 import { comFaixasDePrevia, ehVisualTabela } from './helpers/previaFaixas' // SÓ PRÉVIA
 import VariationsTable from './VariationsTable.vue'
 import { Portal } from '@linusborg/vue-simple-portal'
@@ -394,6 +395,17 @@ export default {
       }))
     },
 
+    nextTierNotice () {
+      if (this.hasVariations && !this.selectedVariationId) return null
+      return getNextTierNotice({
+        price: getPrice(this.ghostProductForPrices),
+        flags: this.ghostProductForPrices.flags,
+        quantity: this.qntToBuy,
+        minQuantity: this.minQuantity,
+        stock: this.stockLimit
+      })
+    },
+
     amountToBuy () {
       if (!(this.qntToBuy > 0) || (this.hasVariations && !this.selectedVariationId)) return 0
       const { flags } = this.ghostProductForPrices
@@ -509,6 +521,17 @@ export default {
       const { minQuantity, stockLimit } = this
       this.hasMaxQuantityAlert = stockLimit > 0 && quantity > stockLimit
       this.qntToBuy = this.hasMaxQuantityAlert ? stockLimit : Math.max(quantity, minQuantity)
+    },
+
+    takeNextTier ({ target }) {
+      const { quantity } = this.nextTierNotice
+      const index = this.progressiveTiers.findIndex(tier => tier.quantity === quantity)
+      const tier = target.closest('.product__tiers').querySelectorAll('.product__tier')[index]
+      this.setQuantity(quantity)
+      // o aviso some ao ser usado: leva o foco do teclado para a faixa escolhida
+      this.$nextTick(() => {
+        if (tier) tier.focus({ preventScroll: true })
+      })
     },
 
     typeQuantity ({ target }) {
