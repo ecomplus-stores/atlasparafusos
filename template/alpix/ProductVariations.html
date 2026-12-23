@@ -5,7 +5,7 @@
   <div
     v-for="(options, grid, index) in variationsGrids"
     v-if="filteredGrids[grid]"
-    :class="[`variations__grid variations__grid--${grid}`, ['measure', 'bitola', 'comprimento'].includes(grid) && options.length <= 45 && options.every(text => text.length <= 14) ? 'variations__grid--curtas' : null]"
+    :class="[`variations__grid variations__grid--${grid}`, ['measure', 'bitola', 'comprimento'].includes(grid) && options.length <= 45 && options.every(text => text.length <= 20) ? 'variations__grid--curtas' : null, options.some(text => text.length > 14) ? 'variations__grid--longas' : null]"
   >
     <div class="mb-2">
       <span class="variations__grid-title h5">
@@ -30,7 +30,7 @@
     </div>
 
     <template v-if="grid === 'comprimento' && !selectedOptions.bitola"></template>
-    <template v-else-if="options.length <= maxOptionsBtns || (['measure', 'bitola', 'comprimento'].includes(grid) && options.length <= 45 && options.every(text => text.length <= 14))">
+    <template v-else-if="options.length <= maxOptionsBtns || (['measure', 'bitola', 'comprimento'].includes(grid) && options.length <= 45 && options.every(text => text.length <= 20))">
       <button
         v-for="optionText in (['bitola', 'comprimento'].includes(grid) ? options.slice().sort((a, b) => parseFloat(a.replace(',', '.')) - parseFloat(b.replace(',', '.'))) : options)"
         class="variations__option btn btn-light"
