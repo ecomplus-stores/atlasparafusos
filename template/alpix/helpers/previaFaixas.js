@@ -13,26 +13,16 @@ export const ehVisualTabela = () => typeof window === 'object' &&
   window.location.hostname === 'localhost' &&
   new URLSearchParams(window.location.search).get('visual') === 'tabela'
 
-// ?regra=embalagem: uma faixa só, a partir da embalagem escrita na descrição.
-// O desconto é um exemplo (10) até haver o preço da tabela da Olist: ?regra=embalagem&desconto=12
-const lerFaixas = body => {
-  const params = new URLSearchParams(window.location.search)
-  if (params.get('regra') !== 'embalagem') return FAIXAS_PREVIA
-  const texto = `${body.body_html || ''} ${body.body_text || ''}`.replace(/<[^>]*>|&nbsp;/g, ' ')
-  const [, embalagem] = texto.match(/Embalagem:?\s*([\d.]+)\s*pe[çc]as?/i) || []
-  const quantidade = Number((embalagem || '').replace(/\./g, ''))
-  const desconto = Number(params.get('desconto') || 10)
-  return quantidade > 1 && desconto > 0 && desconto < 100 ? [`${quantidade}|%|${desconto}`] : []
-}
-
 export const comFaixasDePrevia = body => {
   const ehLocal = typeof window === 'object' && window.location.hostname === 'localhost'
   if (!ehLocal || !body || body._id !== PRODUTO_PREVIA || !Array.isArray(body.variations)) {
     return body
   }
-  const faixas = lerFaixas(body)
   return {
     ...body,
-    variations: body.variations.map(variation => ({ ...variation, flags: [...faixas] }))
+    variations: body.variations.map(variation => {
+      // As faixas gravadas na loja mandam: só completa a medida que veio sem nenhuma
+      return variation.flags && variation.flags.length ? variation : { ...variation, flags: [...FAIXAS_PREVIA] }
+    })
   }
 }
