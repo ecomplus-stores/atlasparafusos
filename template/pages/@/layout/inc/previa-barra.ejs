@@ -1,0 +1,57 @@
+<%
+const previa = _.cms('previa-menu')
+const href = link => link ? `href="${link}"` : 'class="pm-sem-link" title="Exemplo: ainda sem destino"'
+// Todas as Categorias: tudo da barra (Consumiveis so com os titulos) e, no fim, os outros
+const todas = previa.barra.filter(({ itens, colunas }) => itens || colunas).map(({ nome, link, itens, colunas }) => ({
+  titulo: nome, link, itens: itens || colunas.map(({ titulo, link }) => ({ nome: titulo, link }))
+})).concat(previa.outros)
+const barra = [{ nome: previa.todas, colunas: todas, todas: true }].concat(previa.barra)
+%>
+<div class="d-none d-lg-block col-12 order-lg-last">
+  <nav class="pm-barra" aria-label="Categorias">
+    <% barra.forEach(({ nome, link, itens, colunas, todas }) => { %>
+      <div class="pm-item<%= todas ? ' pm-item--todas' : '' %>">
+        <a class="pm-item__link" <%- link ? `href="${link}"` : 'href="javascript:;"' %><%- itens || colunas ? ' aria-haspopup="true"' : '' %>><%= nome %></a>
+        <% if (itens || colunas) { %>
+          <div class="pm-painel<%= todas ? ' pm-painel--todas' : colunas ? ' pm-painel--colunas' : '' %>">
+            <% if (colunas) { %>
+              <% colunas.forEach(coluna => { %>
+                <div class="pm-coluna">
+                  <strong><a <%- href(coluna.link) %>><%= coluna.titulo %></a></strong>
+                  <% coluna.itens.forEach(item => { %><a <%- href(item.link) %>><%= item.nome %></a><% }) %>
+                </div>
+              <% }) %>
+            <% } else { %>
+              <div class="pm-painel__topo">
+                <strong><%= nome %></strong>
+                <% if (link) { %><a href="<%= link %>">Ver todos</a><% } %>
+              </div>
+              <div class="pm-painel__tipos">
+                <% itens.forEach(item => { %><a <%- href(item.link) %>><%= item.nome %></a><% }) %>
+              </div>
+            <% } %>
+          </div>
+        <% } %>
+      </div>
+    <% }) %>
+  </nav>
+</div>
+<script>
+  // toque em tela grande: o primeiro toque abre o painel, o segundo segue o link; Esc fecha
+  (function () {
+    var itens = [].slice.call(document.querySelectorAll('.pm-item'))
+    var fechar = function (menos) { itens.forEach(function (i) { if (i !== menos) i.classList.remove('pm-aberto') }) }
+    itens.forEach(function (item) {
+      if (!item.querySelector('.pm-painel')) return
+      var toque = false
+      var a = item.querySelector('.pm-item__link')
+      a.addEventListener('pointerdown', function (e) { toque = e.pointerType !== 'mouse' })
+      a.addEventListener('click', function (e) {
+        if ((toque || a.getAttribute('href') === 'javascript:;') && !item.classList.contains('pm-aberto')) { e.preventDefault(); fechar(item); item.classList.add('pm-aberto') }
+      })
+      item.addEventListener('mouseleave', function () { item.classList.remove('pm-aberto') })
+    })
+    document.addEventListener('click', function (e) { if (!e.target.closest('.pm-item')) fechar() })
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fechar(); if (document.activeElement.closest('.pm-item')) document.activeElement.blur() } })
+  })()
+</script>

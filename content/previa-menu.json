@@ -1,0 +1,581 @@
+{
+  "aviso": "EXEMPLO, so previa local: trocar nomes, links e fotos aqui",
+  "todas": "Todas as Categorias",
+  "barra": [
+    {
+      "nome": "Sextavados",
+      "link": "/parafuso-sextavado",
+      "itens": [
+        {
+          "nome": "Aço 8.8 milímetro",
+          "link": "/sextavado-aco-8-8-milimetro"
+        },
+        {
+          "nome": "Aço 10.9 e 12.9",
+          "link": "/sextavado-aco-10-9-milimetro"
+        },
+        {
+          "nome": "Polegada grau 2 e grau 5",
+          "link": "/sextavado-aco-g5-polegada"
+        },
+        {
+          "nome": "Flangeado",
+          "link": "/sextavado-aco-flangeado-8-8"
+        },
+        {
+          "nome": "Inox",
+          "link": "/sextavado-inox"
+        }
+      ]
+    },
+    {
+      "nome": "Allen",
+      "link": "/parafuso-allen",
+      "itens": [
+        {
+          "nome": "Cilíndrica",
+          "link": "/parafuso-allen-cilindrica"
+        },
+        {
+          "nome": "Chata",
+          "link": ""
+        },
+        {
+          "nome": "Abaulada",
+          "link": ""
+        },
+        {
+          "nome": "Sem cabeça",
+          "link": "/parafuso-allen-sem-cabeca"
+        },
+        {
+          "nome": "Inox",
+          "link": "/parafuso-allen-inox"
+        }
+      ]
+    },
+    {
+      "nome": "Fenda e Phillips",
+      "link": "/parafusos-fendados",
+      "itens": [
+        {
+          "nome": "Rosca máquina",
+          "link": ""
+        },
+        {
+          "nome": "Autoatarraxante",
+          "link": ""
+        },
+        {
+          "nome": "Chipboard",
+          "link": ""
+        },
+        {
+          "nome": "Inox",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "nome": "Porcas",
+      "link": "/porcas",
+      "itens": [
+        {
+          "nome": "Sextavada",
+          "link": "/porca-comum-aco"
+        },
+        {
+          "nome": "Travante nylon e torque",
+          "link": "/porca-travante-nylon"
+        },
+        {
+          "nome": "Flangeada",
+          "link": "/porca-flangeada"
+        },
+        {
+          "nome": "Castelo",
+          "link": "/porca-castelo"
+        },
+        {
+          "nome": "Dupla e baixa",
+          "link": "/porca-dupla"
+        },
+        {
+          "nome": "Inox",
+          "link": "/porca-inox"
+        },
+        {
+          "nome": "Borboleta e especiais",
+          "link": "/porcas-especiais"
+        }
+      ]
+    },
+    {
+      "nome": "Arruelas",
+      "link": "/arruelas",
+      "itens": [
+        {
+          "nome": "Lisa",
+          "link": "/arruela-lisa"
+        },
+        {
+          "nome": "Pressão",
+          "link": "/arruela-de-pressao"
+        },
+        {
+          "nome": "Dentada e ondulada",
+          "link": "/arruela-ondulada"
+        },
+        {
+          "nome": "Vedação (cobre, alumínio e fibra)",
+          "link": "/arruela-de-cobre"
+        },
+        {
+          "nome": "Encosto e ajuste",
+          "link": "/arruela-de-encosto"
+        },
+        {
+          "nome": "Inox",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "nome": "Fixadores",
+      "link": "/fixadores",
+      "itens": [
+        {
+          "nome": "Rebites",
+          "link": "/rebites"
+        },
+        {
+          "nome": "Pinos e chavetas",
+          "link": "/pino"
+        },
+        {
+          "nome": "Anéis elásticos",
+          "link": "/anel-de-retencao"
+        },
+        {
+          "nome": "Cupilhas e grampos",
+          "link": "/cupilhas"
+        },
+        {
+          "nome": "Abraçadeiras",
+          "link": "/abracadeiras"
+        },
+        {
+          "nome": "Chumbadores e buchas",
+          "link": "/parabolt-chumbador"
+        },
+        {
+          "nome": "Rosca postiça",
+          "link": "/rosca-postica-suplemento"
+        },
+        {
+          "nome": "Molas",
+          "link": ""
+        },
+        {
+          "nome": "Graxeiras",
+          "link": "/graxeiras"
+        },
+        {
+          "nome": "Manípulos",
+          "link": "/manipulos"
+        }
+      ]
+    },
+    {
+      "nome": "Automotivos",
+      "link": "/automotivos",
+      "itens": [
+        {
+          "nome": "Parafusos e porcas de roda",
+          "link": "/parafuso-e-porca-de-roda"
+        },
+        {
+          "nome": "Cabeçote e motor",
+          "link": "/parafusos-de-cabecote"
+        },
+        {
+          "nome": "Prisioneiros",
+          "link": "/prisioneiro"
+        },
+        {
+          "nome": "Bujão de cárter",
+          "link": "/bujao-carter"
+        },
+        {
+          "nome": "Cardan e suspensão",
+          "link": "/parafuso-cardan"
+        },
+        {
+          "nome": "Freio e sangria",
+          "link": "/sangrias"
+        },
+        {
+          "nome": "Presilhas e terminais",
+          "link": "/terminais-articulados"
+        }
+      ]
+    },
+    {
+      "nome": "Consumíveis",
+      "link": "",
+      "colunas": [
+        {
+          "titulo": "Corte e abrasivos",
+          "link": "/corte-desbaste-lixa",
+          "itens": [
+            {
+              "nome": "Discos de corte",
+              "link": "/disco-de-corte"
+            },
+            {
+              "nome": "Discos flap",
+              "link": "/disco-flap"
+            },
+            {
+              "nome": "Lixas",
+              "link": "/lixas"
+            },
+            {
+              "nome": "Escovas de aço",
+              "link": "/escovas"
+            }
+          ]
+        },
+        {
+          "titulo": "Brocas e machos",
+          "link": "/perfuracao",
+          "itens": [
+            {
+              "nome": "Brocas para aço",
+              "link": "/broca-para-aco"
+            },
+            {
+              "nome": "Brocas para madeira",
+              "link": "/broca-para-madeira"
+            },
+            {
+              "nome": "Brocas para concreto",
+              "link": "/broca-videa"
+            },
+            {
+              "nome": "Machos",
+              "link": "/macho-manual-de-rosca"
+            },
+            {
+              "nome": "Serra copo",
+              "link": "/serra-copo"
+            }
+          ]
+        },
+        {
+          "titulo": "Solda",
+          "link": "/solda",
+          "itens": [
+            {
+              "nome": "MIG",
+              "link": "/mig"
+            },
+            {
+              "nome": "Eletrodos",
+              "link": "/eletrodo-mma"
+            },
+            {
+              "nome": "Gás e TIG",
+              "link": "/tig"
+            }
+          ]
+        },
+        {
+          "titulo": "Colas, tintas e lubrificantes",
+          "link": "/quimicos-tintas",
+          "itens": [
+            {
+              "nome": "Colas",
+              "link": "/colas"
+            },
+            {
+              "nome": "Tintas",
+              "link": "/tinta-spray"
+            },
+            {
+              "nome": "Lubrificantes",
+              "link": "/graxas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Promoção",
+      "link": "/promocao"
+    }
+  ],
+  "outros": [
+    {
+      "titulo": "Outros parafusos",
+      "link": "/parafusos",
+      "itens": [
+        {
+          "nome": "Francês",
+          "link": "/parafuso-frances"
+        },
+        {
+          "nome": "Brocante",
+          "link": "/parafusos-brocante"
+        },
+        {
+          "nome": "Telha",
+          "link": ""
+        },
+        {
+          "nome": "Barra roscada",
+          "link": "/barra-roscada"
+        },
+        {
+          "nome": "Agrícolas",
+          "link": "/parafusos-linha-agricolas"
+        }
+      ]
+    },
+    {
+      "titulo": "Mais departamentos",
+      "link": "",
+      "itens": [
+        {
+          "nome": "Cabos e cintas",
+          "link": "/elevacao-e-carga"
+        },
+        {
+          "nome": "EPI",
+          "link": "/e-p-i"
+        },
+        {
+          "nome": "Casa e elétrica",
+          "link": "/casa-e-jardim"
+        },
+        {
+          "nome": "Ferramentas",
+          "link": "/ferramentas"
+        }
+      ]
+    }
+  ],
+  "tipos": [
+    {
+      "nome": "Sextavados",
+      "link": "/parafuso-sextavado",
+      "foto": "https://cdn.awsli.com.br/1845/1845490/produto/1512927226ece13e3c7.jpg",
+      "modelos": [
+        {
+          "nome": "Aço 8.8 milímetro",
+          "link": "/sextavado-aco-8-8-milimetro",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/149841047a5b00c8b08.jpg"
+        },
+        {
+          "nome": "Aço 10.9 e 12.9",
+          "link": "/sextavado-aco-10-9-milimetro",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/151724041da15b29c68.jpg"
+        },
+        {
+          "nome": "Polegada grau 2 e grau 5",
+          "link": "/sextavado-aco-g5-polegada",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/2148711325ae7a888d9.jpg"
+        },
+        {
+          "nome": "Flangeado",
+          "link": "/sextavado-aco-flangeado-8-8",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/1520572271cf7dd3ba8.jpg"
+        },
+        {
+          "nome": "Inox",
+          "link": "/sextavado-inox",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/2022808396a80aae9fd.jpg"
+        }
+      ]
+    },
+    {
+      "nome": "Allen",
+      "link": "/parafuso-allen",
+      "foto": "https://cdn.awsli.com.br/1845/1845490/produto/15210401531b619a5ae.jpg",
+      "modelos": [
+        {
+          "nome": "Cilíndrica",
+          "link": "/parafuso-allen-cilindrica",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/15210401531b619a5ae.jpg"
+        },
+        {
+          "nome": "Chata",
+          "link": "",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/222572991f512ba1420.jpg"
+        },
+        {
+          "nome": "Abaulada",
+          "link": "",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/222574071345661eec4.jpg"
+        },
+        {
+          "nome": "Sem cabeça",
+          "link": "/parafuso-allen-sem-cabeca",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/2674718931404b863a2.jpg"
+        },
+        {
+          "nome": "Inox",
+          "link": "/parafuso-allen-inox",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/20259560633c037a179.jpg"
+        }
+      ]
+    },
+    {
+      "nome": "Fenda e Phillips",
+      "link": "/parafusos-fendados",
+      "foto": "https://cdn.awsli.com.br/1845/1845490/produto/16064137042eaf4217a.jpg",
+      "modelos": [
+        {
+          "nome": "Rosca máquina",
+          "link": ""
+        },
+        {
+          "nome": "Autoatarraxante",
+          "link": ""
+        },
+        {
+          "nome": "Chipboard",
+          "link": ""
+        },
+        {
+          "nome": "Inox",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "nome": "Francês",
+      "link": "/parafuso-frances",
+      "foto": "https://cdn.awsli.com.br/1845/1845490/produto/243558767c43ee5979c.jpg",
+      "modelos": []
+    },
+    {
+      "nome": "Brocante",
+      "link": "/parafusos-brocante",
+      "foto": "https://cdn.awsli.com.br/1845/1845490/produto/160643630/parafuso-broca-telhado-p-1-phsw215iip.jpg",
+      "modelos": []
+    },
+    {
+      "nome": "Barra roscada",
+      "link": "/barra-roscada",
+      "foto": "https://cdn.awsli.com.br/1845/1845490/produto/225914442ab1a34b36f.jpg",
+      "modelos": []
+    },
+    {
+      "nome": "Porcas",
+      "link": "/porcas",
+      "foto": "https://cdn.awsli.com.br/1845/1845490/produto/226009826cb6e937e63.jpg",
+      "modelos": [
+        {
+          "nome": "Sextavada",
+          "link": "/porca-comum-aco",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/226009826cb6e937e63.jpg"
+        },
+        {
+          "nome": "Travante nylon e torque",
+          "link": "/porca-travante-nylon",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/153072920faae2459a5.jpg"
+        },
+        {
+          "nome": "Flangeada",
+          "link": "/porca-flangeada",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/1533947759fdd5fd416.jpg"
+        },
+        {
+          "nome": "Castelo",
+          "link": "/porca-castelo",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/153164192/ae8873376cf556849ddc943ef18c4e46-zygj6v6dj7.jpg"
+        },
+        {
+          "nome": "Dupla e baixa",
+          "link": "/porca-dupla",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/1531144606d9c09d461.jpg"
+        },
+        {
+          "nome": "Inox",
+          "link": "/porca-inox",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/16264283309ea72e054.jpg"
+        },
+        {
+          "nome": "Borboleta e especiais",
+          "link": "/porcas-especiais",
+          "foto": "https://cdn.awsli.com.br/1845/1845490/produto/1949633745c19865cf8.jpg"
+        }
+      ]
+    },
+    {
+      "nome": "Arruelas",
+      "link": "/arruelas",
+      "foto": "https://cdn.awsli.com.br/1845/1845490/produto/15250695943fb50c03e.jpg",
+      "modelos": [
+        {
+          "nome": "Lisa",
+          "link": "/arruela-lisa"
+        },
+        {
+          "nome": "Pressão",
+          "link": "/arruela-de-pressao"
+        },
+        {
+          "nome": "Dentada e ondulada",
+          "link": "/arruela-ondulada"
+        },
+        {
+          "nome": "Vedação (cobre, alumínio e fibra)",
+          "link": "/arruela-de-cobre"
+        },
+        {
+          "nome": "Encosto e ajuste",
+          "link": "/arruela-de-encosto"
+        },
+        {
+          "nome": "Inox",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "nome": "Rebites",
+      "link": "/rebites",
+      "foto": "https://cdn.awsli.com.br/1845/1845490/produto/206100245e71f8f1705.jpg",
+      "modelos": [
+        {
+          "nome": "Repuxo",
+          "link": "/repuxo-pop"
+        },
+        {
+          "nome": "Rebater",
+          "link": "/rebater"
+        }
+      ]
+    },
+    {
+      "nome": "Abraçadeiras",
+      "link": "/abracadeiras",
+      "foto": "https://cdn.awsli.com.br/1845/1845490/produto/15130903680cc89daca.jpg",
+      "modelos": []
+    },
+    {
+      "nome": "Pinos e anéis",
+      "link": "/travas-e-pinos",
+      "foto": "https://cdn.awsli.com.br/1845/1845490/produto/1549570318cb11f0188.jpg",
+      "modelos": []
+    },
+    {
+      "nome": "Prisioneiros",
+      "link": "/prisioneiro",
+      "foto": "https://cdn.awsli.com.br/1845/1845490/produto/196769646a0fb857df5.jpg",
+      "modelos": []
+    }
+  ]
+}

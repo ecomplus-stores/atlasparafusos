@@ -71,6 +71,9 @@ if (mainCategories) {
       </div>
     </div>
   </div>
+  <% if (_.cms('previa-menu').barra) { %>
+    <%- await include('@/layout/inc/previa-menu-celular', { _ }) %>
+  <% } else { %>
   <nav class="accordion" id="accordion-menu">
     
     <% for (const slug in categoryParents) { %>
@@ -165,6 +168,7 @@ if (mainCategories) {
       <% } %>
     <% } %>
   </nav>
+  <% } %>
 
   <footer class="menu__footer d-none">
     <% if (menu.phone_wpp) { %>

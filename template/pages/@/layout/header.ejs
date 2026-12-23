@@ -279,7 +279,9 @@ const hasAllDepartments = header.menu_all_departments
         <% } %>
       <% } %>
 
-      <% if (categories && categories.length) { %>
+      <% if (_.cms('previa-menu').barra) { %>
+        <%- await include('@/layout/inc/previa-barra', { _ }) %>
+      <% } else if (categories && categories.length) { %>
         <div class="d-none d-lg-block <%= isCategoriesNavFull ? 'col-12 order-lg-last' : 'col' %> header__nav-block">
           <nav class="header__nav<%= isCategoriesNavFull ? ' header__nav--full' : '' %>">
             <% if (hasAllDepartments) { %>

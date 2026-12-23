@@ -1,0 +1,13 @@
+<%
+const previa = _.cms('previa-menu')
+const seta = '<svg width="18" height="19" viewBox="0 0 18 19" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.75 14L11.25 9.5L6.75 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+const ligacao = ({ nome, titulo, link }, classe = '') => `<a class="${classe}${link ? '' : ' pm-sem-link'}" ${link ? `href="${link}"` : ''}>${nome || titulo}</a>`
+const grupo = ({ nome, titulo, link, itens, colunas }) => itens || colunas
+  ? `<details><summary>${nome || titulo}${seta}</summary><div>${link ? `<a class="pm-ver" href="${link}">Ver todos</a>` : ''}${colunas
+    ? colunas.map(c => ligacao(c, 'pm-titulo') + c.itens.map(i => ligacao(i)).join('')).join('')
+    : itens.map(i => ligacao(i)).join('')}</div></details>`
+  : ligacao({ nome, link }, 'pm-unico')
+%>
+<nav class="pm-celular" aria-label="Categorias">
+  <% previa.barra.concat(previa.outros).forEach(item => { %><%- grupo(item) %><% }) %>
+</nav>

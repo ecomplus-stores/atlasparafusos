@@ -1,0 +1,46 @@
+<%
+const { tipos } = _.cms('previa-menu')
+const foto = (url, nome) => url ? `<img src="${url}" alt="${nome}" width="160" height="120" loading="lazy">` : ''
+%>
+<% if (tipos) { %>
+<section class="container my-4 pm-tipos" id="escolha-tipo">
+  <h2><%= opt.title %></h2>
+  <div class="pm-tipos__grade">
+    <% tipos.forEach(({ nome, foto: url }, i) => { %>
+      <button type="button" aria-expanded="false" aria-controls="pm-modelos-<%= i %>"><%- foto(url, '') %><span><%= nome %></span></button>
+    <% }) %>
+  </div>
+  <% tipos.forEach(({ nome, link, modelos }, i) => { %>
+    <div class="pm-modelos" id="pm-modelos-<%= i %>" hidden>
+      <div class="pm-modelos__topo">
+        <h3><%= modelos.length ? nome + ': escolha o modelo' : nome %></h3>
+        <% if (link) { %><a href="<%= link %>">Ver todos</a><% } %>
+      </div>
+      <% if (modelos.length) { %>
+        <div class="pm-modelos__grade">
+          <% modelos.forEach(modelo => { %>
+            <a <%- modelo.link ? `href="${modelo.link}"` : 'class="pm-sem-link" title="Exemplo: ainda sem destino"' %>><%- foto(modelo.foto, '') %><span><%= modelo.nome %></span></a>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  <% }) %>
+</section>
+<script>
+  (function () {
+    var secao = document.getElementById('escolha-tipo')
+    var botoes = [].slice.call(secao.querySelectorAll('.pm-tipos__grade button'))
+    botoes.forEach(function (botao) {
+      botao.addEventListener('click', function () {
+        var abrir = botao.getAttribute('aria-expanded') !== 'true'
+        botoes.forEach(function (b) {
+          var este = b === botao && abrir
+          b.setAttribute('aria-expanded', este)
+          document.getElementById(b.getAttribute('aria-controls')).hidden = !este
+        })
+        if (abrir) document.getElementById(botao.getAttribute('aria-controls')).scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+      })
+    })
+  })()
+</script>
+<% } %>
