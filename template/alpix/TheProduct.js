@@ -45,7 +45,11 @@ import lozad from 'lozad'
 import sortApps from '@ecomplus/storefront-components/src/js/helpers/sort-apps'
 import addIdleCallback from '@ecomplus/storefront-components/src/js/helpers/add-idle-callback'
 import scrollToElement from '@ecomplus/storefront-components/src/js/helpers/scroll-to-element'
-import { getProgressiveDiscount } from './helpers/parseProgressiveDiscount'
+import {
+  getProgressiveDiscount,
+  getProgressiveTiers,
+  getProgressiveTotal
+} from './helpers/parseProgressiveDiscount'
 import { comFaixasDePrevia } from './helpers/previaFaixas' // SÓ PRÉVIA
 import { Portal } from '@linusborg/vue-simple-portal'
 import ALink from '@ecomplus/storefront-components/src/ALink.vue'
@@ -341,6 +345,29 @@ export default {
       
       if (!flags || !this.qntToBuy) return null
       return getProgressiveDiscount(flags, this.qntToBuy)
+    },
+
+    stockLimit () {
+      // Saldo da variação escolhida (o do produto é a soma de todas as variações)
+      const { quantity } = this.selectedVariation
+      return typeof quantity === 'number' ? quantity : this.body.quantity
+    },
+
+    progressiveTiers () {
+      const { flags } = this.ghostProductForPrices
+      const tiers = getProgressiveTiers(getPrice(this.ghostProductForPrices), flags, this.body.min_quantity || 1)
+      return tiers.map(tier => ({
+        ...tier,
+        isActive: this.qntToBuy >= tier.quantity &&
+          (!tier.maxQuantity || this.qntToBuy <= tier.maxQuantity),
+        isOutOfStock: typeof this.stockLimit === 'number' && tier.quantity > this.stockLimit
+      }))
+    },
+
+    amountToBuy () {
+      if (!(this.qntToBuy > 0) || (this.hasVariations && !this.selectedVariationId)) return 0
+      const { flags } = this.ghostProductForPrices
+      return getProgressiveTotal(getPrice(this.ghostProductForPrices), flags, this.qntToBuy)
     }
   },
 
@@ -404,28 +431,6 @@ export default {
       return ''
     },
 
-    getParsedFlags (flags) {
-      if (!flags || !Array.isArray(flags)) return []
-      const basePrice = (this.selectedVariationId && this.selectedVariation.price) || this.body.price || 0
-      return flags.map(flag => {
-        const [quantity, type, value] = flag.split('|')
-        const floatValue = parseFloat(value)
-        let price = basePrice
-        if (type === '%') {
-          price = basePrice * (1 - floatValue / 100)
-        } else if (type === '$') {
-          price = Math.max(0, basePrice - floatValue)
-        }
-        return {
-          quantity: parseInt(quantity, 10),
-          type,
-          value: floatValue,
-          price: parseFloat(price.toFixed(2)),
-          display: `A partir de ${quantity} unidades: ${type === '%' ? value + '% de desconto' : 'R$ ' + floatValue.toFixed(2) + ' de desconto'}`
-        }
-      })
-    },
-
     setCustomizationOption (customization, text) {
       const index = this.customizations.findIndex(({ _id }) => _id === customization._id)
       if (text) {
@@ -462,6 +467,14 @@ export default {
           this.showVariationPicture(variation)
         }
       }
+    },
+
+    setQuantity (quantity) {
+      const { quantitySelector } = this.$refs
+      if (!quantitySelector || !quantitySelector.changeQnt || quantity === this.qntToBuy) return
+      const [item] = quantitySelector.items
+      quantitySelector.hasMaxAlert = false
+      quantitySelector.changeQnt(item, quantity - quantitySelector.selectedQnts[item._id])
     },
 
     toggleFavorite () {
@@ -534,6 +547,9 @@ export default {
           params: searchParams.toString()
         }, '', `${pathname}?${searchParams.toString()}`)
         this.showVariationPicture(this.selectedVariation)
+        if (this.stockLimit > 0 && this.qntToBuy > this.stockLimit) {
+          this.$nextTick(() => this.setQuantity(this.stockLimit))
+        }
       }
     },
 

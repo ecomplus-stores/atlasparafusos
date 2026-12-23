@@ -131,26 +131,37 @@
                     <strong>{{ discount }}%</strong>
                   </span>
                 </slot>
-                <div 
-                  v-if="(selectedVariationId && selectedVariation.flags && selectedVariation.flags.length > 0) || (body.flags && body.flags.length > 0 && !selectedVariationId)" 
+                <div
+                  v-if="progressiveTiers.length"
                   class="progressive-discount-table"
+                  role="group"
+                  aria-label="Preço por quantidade"
                 >
                   <p class="progressive-discount-table__title">Descontos progressivos:</p>
                   <div class="progressive-discount-table__grid">
-                    <div
-                      v-for="parsedFlag in getParsedFlags(selectedVariationId ? selectedVariation.flags : body.flags)"
-                      :key="parsedFlag.quantity"
+                    <button
+                      v-for="tier in progressiveTiers"
+                      :key="tier.quantity"
+                      type="button"
                       class="progressive-discount-table__block"
-                      :class="{ 'is-active': qntToBuy >= parsedFlag.quantity }"
+                      :class="{ 'is-active': tier.isActive }"
+                      :aria-pressed="tier.isActive ? 'true' : 'false'"
+                      :disabled="tier.isOutOfStock"
+                      @click="setQuantity(tier.quantity)"
                     >
                       <span class="progressive-discount-table__qty">
-                        {{ parsedFlag.quantity }}+ un.
+                        {{ tier.quantity }}+ un.
                       </span>
                       <strong class="progressive-discount-table__value">
-                        {{ formatMoney(parsedFlag.price) }}
+                        {{ formatMoney(tier.price) }}
                       </strong>
-                      
-                    </div>
+                      <span
+                        v-if="tier.isOutOfStock"
+                        class="progressive-discount-table__qty"
+                      >
+                        estoque insuficiente
+                      </span>
+                    </button>
                   </div>
                 </div>
                 
@@ -274,8 +285,9 @@
                 <component
                   :is="localHasQuantitySelector ? 'quantity-selector' : 'div'"
                   :items="localHasQuantitySelector ? [{ _id: body._id, quantity: body.min_quantity || 1 }] : null"
+                  ref="quantitySelector"
                   :min="body.min_quantity"
-                  :max="body.quantity"
+                  :max="stockLimit"
                   :has-buy-button="false"
                   @set-quantity="({ quantity }) => qntToBuy = quantity"
                 >
@@ -297,6 +309,13 @@
                     </slot>
                   </span>
                 </component>
+                <p
+                  v-if="amountToBuy > 0"
+                  class="product__amount-to-buy"
+                  aria-live="polite"
+                >
+                  {{ qntToBuy }} un. = <strong>{{ formatMoney(amountToBuy) }}</strong>
+                </p>
               </div>
 
               <p

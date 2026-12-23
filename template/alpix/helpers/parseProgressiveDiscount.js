@@ -45,6 +45,38 @@ export const getDiscountedPrice = (price, flags, quantity) => {
 }
 
 /**
+ * Total do item com desconto progressivo, na mesma conta do carrinho (CartItem / CartQuickview)
+ */
+export const getProgressiveTotal = (price, flags, quantity) => {
+  const discount = getProgressiveDiscount(flags, quantity)
+  const subtotal = price * quantity
+  if (!discount) return subtotal
+  if (discount.type === '%') {
+    return subtotal - price * (discount.value / 100) * quantity
+  }
+  return discount.type === '$' ? subtotal - discount.value * quantity : subtotal
+}
+
+/**
+ * Lista as faixas de quantidade em ordem, começando pela de preço cheio
+ * @returns {Array} [{ quantity, maxQuantity, price }] ou [] se não houver faixas válidas
+ */
+export const getProgressiveTiers = (price, flags, minQuantity = 1) => {
+  if (!Array.isArray(flags) || !(price > 0)) return []
+  const starts = flags
+    .filter(flag => /^\d+\|[%$]\|\d*\.?\d+$/.test(flag))
+    .map(flag => parseInt(flag, 10))
+    .filter(quantity => quantity > minQuantity)
+  if (!starts.length) return []
+  const quantities = [...new Set([minQuantity, ...starts])].sort((a, b) => a - b)
+  return quantities.map((quantity, i) => ({
+    quantity,
+    maxQuantity: i < quantities.length - 1 ? quantities[i + 1] - 1 : null,
+    price: getDiscountedPrice(price, flags, quantity)
+  }))
+}
+
+/**
  * Retorna a porcentagem de desconto para exibição
  * @param {Array} flags - Array de flags de desconto progressivo
  * @param {Number} quantity - Quantidade de itens
