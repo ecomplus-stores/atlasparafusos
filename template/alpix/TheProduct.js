@@ -69,6 +69,10 @@ import PaymentOption from '@ecomplus/storefront-components/src/PaymentOption.vue
 import ecomPassport from '@ecomplus/passport-client'
 import { toggleFavorite, checkFavorite } from '@ecomplus/storefront-components/src/js/helpers/favorite-products'
 
+// Quadro neutro para a opção que ainda não tem foto própria na loja
+const FOTO_EM_BREVE = { url: '/img/foto-em-breve.svg', alt: 'Foto desta opção em breve' }
+const SEM_FOTO = { _id: 'sem-foto', normal: FOTO_EM_BREVE, big: FOTO_EM_BREVE }
+
 const storefront = (typeof window === 'object' && window.storefront) || {}
 const getContextBody = () => (storefront.context && storefront.context.body) || {}
 const getContextId = () => getContextBody()._id
@@ -168,7 +172,6 @@ export default {
       autoGrids: [],
       isAutoSelecting: false,
       currentGalleyImg: 1,
-      chosenPictureId: null,
       isOnCart: false,
       qntToBuy: 1,
       isStickyBuyVisible: false,
@@ -192,13 +195,17 @@ export default {
       if (!pictures || !pictures.length || !(variations || []).some(item => item.picture_id)) {
         return undefined
       }
-      return [pictures.find(({ _id }) => _id === this.chosenPictureId) || pictures[0]]
+      if (!this.selectedVariationId && !Object.keys(this.chosenOptions).length) {
+        return [pictures[0]]
+      }
+      const options = this.selectedVariationId ? [this.selectedVariation] : this.candidateVariations
+      return [pictures.find(({ _id }) => options.some(item => item.picture_id === _id)) || SEM_FOTO]
     },
 
     // Muda junto com a foto única, para a galeria recomeçar com ela
     galleryKey () {
       const picture = this.linkedPictures && this.linkedPictures[0]
-      return picture && picture !== this.body.pictures[0] ? picture._id : ''
+      return picture && picture._id !== this.htmlPictureId ? picture._id : ''
     },
 
     galleryGlideOptions () {
@@ -236,6 +243,10 @@ export default {
 
     name () {
       return this.selectedVariation.name || getName(this.body)
+    },
+
+    selectedSku () {
+      return this.selectedVariation.sku || this.body.sku
     },
 
     isInStock () {
@@ -537,18 +548,6 @@ export default {
       }
     },
 
-    showVariationPicture (variation) {
-      if (variation.picture_id) {
-        const pictureIndex = this.body.pictures.findIndex(({ _id }) => {
-          return _id === variation.picture_id
-        })
-        if (pictureIndex > -1) {
-          // a galeria com foto única tem sempre um slide só
-          this.chosenPictureId = variation.picture_id
-        }
-      }
-    },
-
     handleGridOption ({ gridId, gridIndex }) {
       if (this.isAutoSelecting) return
       // clique do cliente: vale também para as próximas escolhas
@@ -591,15 +590,6 @@ export default {
       const chosen = {}
       orderedGrids.filter(isValid).forEach(grid => { chosen[grid] = selectedOptions[grid] })
       this.chosenOptions = chosen
-      this.showChosenPicture()
-    },
-
-    // Troca a foto quando tudo o que ainda cabe na escolha usa a mesma foto; senão, mantém
-    showChosenPicture () {
-      const [variation] = this.candidateVariations
-      if (variation && this.candidateVariations.every(item => item.picture_id === variation.picture_id)) {
-        this.showVariationPicture(variation)
-      }
     },
 
     getTierDiscountLabel (flags, quantity) {
@@ -729,8 +719,26 @@ export default {
           pathname,
           params: searchParams.toString()
         }, '', `${pathname}?${searchParams.toString()}`)
-        this.showVariationPicture(this.selectedVariation)
         this.setQuantity(this.stockLimit > 0 ? Math.min(this.qntToBuy, this.stockLimit) : this.qntToBuy)
+      }
+    },
+
+    // Outra foto no lugar da que veio no HTML: tira a do HTML, senão ficam as duas
+    galleryKey: {
+      handler (key) {
+        const $picture = key && this.isSSR && document.querySelector('#product-gallery > .product__picture')
+        if ($picture) {
+          $picture.remove()
+        }
+      },
+      immediate: true
+    },
+
+    // Na página do produto o código fica no HTML pronto, fora do componente
+    selectedSku (sku) {
+      const $sku = this.isSSR && document.querySelector('#product .product__sku')
+      if ($sku && sku) {
+        $sku.textContent = `COD: ${sku}`
       }
     },
 
@@ -822,6 +830,9 @@ export default {
   },
 
   created () {
+    // a foto que já veio no HTML da página
+    const [htmlPicture] = getContextBody().pictures || []
+    this.htmlPictureId = htmlPicture && htmlPicture._id
     const presetQntToBuy = () => {
       // mantém a quantidade já escolhida se o produto terminar de carregar depois
       this.qntToBuy = Math.max(this.qntToBuy, this.minQuantity)

@@ -5043,6 +5043,12 @@ body.has-buy-bar .whatsapp-float{z-index: 890}
     img{width: 100%; height: 100%; max-height: none; object-fit: contain}
   }
 }
+// produto ainda sem nenhuma foto
+.product__no-picture{
+  text-align: center;
+  img{width: 100%; max-width: 380px; height: auto}
+}
+.product__shipping-hint{margin: 16px 0; font-size: 14px}
 // só a foto da opção escolhida: sem miniaturas nem pontinhos, com a altura reservada
 .gallery--unica{
   .gallery__thumbs{display: none}
@@ -5053,6 +5059,8 @@ body.has-buy-bar .whatsapp-float{z-index: 890}
     aspect-ratio: 1;
   }
   .gallery__big-image{width: 100%}
+  // quadro "em breve": não há o que ampliar
+  &.gallery--sem-foto .glide__slide{pointer-events: none}
   // cabe inteira na primeira tela de um notebook (1366 x 600)
   @media(min-width: 768px){
     .glide__slide > div{height: 380px; aspect-ratio: auto}

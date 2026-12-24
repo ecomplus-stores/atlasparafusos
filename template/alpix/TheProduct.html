@@ -32,7 +32,7 @@
             <slot name="stamps"/>
             <product-gallery
               :key="galleryKey"
-              :class="{ 'gallery--unica': linkedPictures }"
+              :class="{ 'gallery--unica': linkedPictures, 'gallery--sem-foto': linkedPictures && linkedPictures[0]._id === 'sem-foto' }"
               :product="body"
               :pictures="linkedPictures"
               :glide-options="galleryGlideOptions"
@@ -62,7 +62,7 @@
             {{ name }}
           </component>
           <p class="product__sku">
-            COD: {{ body.sku }}
+            COD: {{ selectedSku }}
           </p>
         </slot>
 
@@ -530,7 +530,15 @@
               v-if="!isQuickview && (!isKit || kitItems.length)"
               name="shipping"
             >
+              <p
+                v-if="isFromPrice"
+                class="product__shipping-hint"
+              >
+                <strong>Calcular frete:</strong>
+                {{ pendingChoiceText.toLowerCase() }} primeiro
+              </p>
               <shipping-calculator
+                v-else
                 :shippedItems="isKit ? kitItems : [{
                   ...body,
                   ...selectedVariation,
