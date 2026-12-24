@@ -43,13 +43,13 @@ export const ehPaginaDeExemplo = id => typeof window === 'object' &&
 
 export const comEstoqueDePrevia = body => {
   const ehLocal = typeof window === 'object' && window.location.hostname === 'localhost'
-  if (!ehLocal || !body || !/^P(SX|RC)-/.test(body.sku) || body.visible || !Array.isArray(body.variations)) {
+  if (!ehLocal || !body || !/^P(SX|RC|AL)-/.test(body.sku) || body.visible || !Array.isArray(body.variations)) {
     return body
   }
-  // A loja ainda não tem as grades "acabamento" e "chave": sem elas o título sai com o código
+  // A loja ainda não tem as grades "acabamento", "chave", "bitola" e "comprimento": sem elas o título sai com o código
   const { grids } = (window.storefront && window.storefront.data) || {}
   if (Array.isArray(grids)) {
-    [['acabamento', 'Acabamento'], ['chave', 'Chave']].forEach(([gridId, title]) => {
+    [['acabamento', 'Acabamento'], ['chave', 'Chave'], ['bitola', 'Bitola'], ['comprimento', 'Comprimento']].forEach(([gridId, title]) => {
       if (!grids.some(({ grid_id: id }) => id === gridId)) grids.push({ grid_id: gridId, title })
     })
   }
