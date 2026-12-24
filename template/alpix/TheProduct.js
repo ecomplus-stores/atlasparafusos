@@ -268,7 +268,7 @@ export default {
     pendingChoiceText () {
       const grids = Object.keys(getVariationsGrids(this.body))
       const index = grids.findIndex(grid => !this.chosenOptions[grid])
-      const label = { bitola: 'a bitola', comprimento: 'o comprimento', acabamento: 'o acabamento' }[grids[index]]
+      const label = { bitola: 'a bitola', comprimento: 'o comprimento', acabamento: 'o acabamento', chave: 'a chave' }[grids[index]]
       return `Escolha ${label || (index > 0 ? 'as outras opções' : 'a medida')}`
     },
 
