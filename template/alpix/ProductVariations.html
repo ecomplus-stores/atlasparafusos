@@ -32,7 +32,7 @@
     <template v-if="grid === 'comprimento' && !selectedOptions.bitola"></template>
     <template v-else-if="options.length <= maxOptionsBtns || (['measure', 'bitola', 'comprimento'].includes(grid) && options.length <= 45 && options.every(text => text.length <= 20))">
       <button
-        v-for="optionText in (['bitola', 'comprimento'].includes(grid) ? options.slice().sort((a, b) => parseFloat(a.replace(',', '.')) - parseFloat(b.replace(',', '.'))) : options)"
+        v-for="optionText in options"
         class="variations__option btn btn-light"
         :class="[
           selectedOptions[grid] === optionText ? 'variations__option--selected' : null,

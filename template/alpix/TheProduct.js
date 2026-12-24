@@ -52,6 +52,7 @@ import {
 } from './helpers/parseProgressiveDiscount'
 import getNextTierNotice from './helpers/getNextTierNotice'
 import medidaPrimeiro from './helpers/medidaPrimeiro'
+import ordemMedidas from './helpers/ordemMedidas'
 import { comEstoqueDePrevia, comFaixasDePrevia, ehPaginaDeExemplo, ehVisualTabela } from './helpers/previaFaixas' // SÓ PRÉVIA
 import VariationsTable from './VariationsTable.vue'
 import { Portal } from '@linusborg/vue-simple-portal'
@@ -60,7 +61,7 @@ import AAlert from '@ecomplus/storefront-components/src/AAlert.vue'
 import APicture from '@ecomplus/storefront-components/src/APicture.vue'
 import APrices from '@ecomplus/storefront-components/src/APrices.vue'
 import AShare from '@ecomplus/storefront-components/src/AShare.vue'
-import ProductVariations from '@ecomplus/storefront-components/src/ProductVariations.vue'
+import ProductVariationsBase from '@ecomplus/storefront-components/src/ProductVariations.vue'
 import KitProductVariations from '@ecomplus/storefront-components/src/KitProductVariations.vue'
 import ProductGallery from '@ecomplus/storefront-components/src/ProductGallery.vue'
 import QuantitySelector from '@ecomplus/storefront-components/src/QuantitySelector.vue'
@@ -85,6 +86,17 @@ const sanitizeProductBody = body => {
   delete product.inventory_records
   delete product.price_change_records
   return product
+}
+
+// As opções de medida aparecem em ordem de tamanho
+const ProductVariations = {
+  ...ProductVariationsBase,
+  computed: {
+    ...ProductVariationsBase.computed,
+    variationsGrids () {
+      return ordemMedidas(getVariationsGrids(this.product))
+    }
+  }
 }
 
 export default {
