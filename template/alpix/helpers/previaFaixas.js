@@ -43,7 +43,7 @@ export const ehPaginaDeExemplo = id => typeof window === 'object' &&
 
 export const comEstoqueDePrevia = body => {
   const ehLocal = typeof window === 'object' && window.location.hostname === 'localhost'
-  if (!ehLocal || !body || !/^P(SX|RC|AL|FL|FR|MQ|MD|AT|BR|SB)-/.test(body.sku) || body.visible || !Array.isArray(body.variations)) {
+  if (!ehLocal || !body || !/^P(SX|RC|AL|FL|FR|MQ|MD|AT|BR|SB|BA|AG|OU)-/.test(body.sku) || body.visible || !Array.isArray(body.variations)) {
     return body
   }
   // A loja ainda não tem as grades "acabamento", "chave", "bitola" e "comprimento": sem elas o título sai com o código
