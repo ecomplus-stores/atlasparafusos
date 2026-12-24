@@ -88,7 +88,7 @@
           </div>
 
           <div
-            v-else-if="!isInStock"
+            v-else-if="!isInStock && !hasVariations"
             class="product__out-of-stock"
           >
             <slot name="out-of-stock">
@@ -126,7 +126,7 @@
             >
               <product-variations
                 ref="variations"
-                :product="body"
+                :product="productForVariations"
                 :selected-id.sync="selectedVariationId"
                 :max-options-btns="maxVariationOptionsBtns"
                 @select-option="handleGridOption"
@@ -303,7 +303,17 @@
                 class="product__out-of-stock"
               >
                 <slot name="out-of-stock">
-                  {{ i19outOfStock }}
+                  <button
+                    v-if="hasVariations"
+                    type="button"
+                    class="btn btn-lg btn-secondary btn-block"
+                    disabled
+                  >
+                    {{ i19outOfStock }}
+                  </button>
+                  <template v-else>
+                    {{ i19outOfStock }}
+                  </template>
                 </slot>
               </div>
 

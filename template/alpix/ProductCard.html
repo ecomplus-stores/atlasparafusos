@@ -94,6 +94,13 @@
         name="out-of-stock"
         v-else-if="!isInStock"
       >
+        <a-prices
+          v-if="body.variations"
+          class="product-card__prices"
+          :product="cardProductForPrices"
+          :installments-option="installmentsOption"
+          :discount-option="discountOption"
+        />
         <p class="badge badge-dark mt-auto">
           {{ i19outOfStock }}
         </p>

@@ -265,6 +265,16 @@ export default {
       return checkInStock(this.body)
     },
 
+    // Página toda sem estoque: as medidas continuam à vista, para o cliente
+    // conferir medida e preço; quem avisa "Sem estoque" é só o botão
+    productForVariations () {
+      if (this.isInStock || !this.hasVariations) return this.body
+      return {
+        ...this.body,
+        variations: this.body.variations.map(({ quantity, ...variation }) => variation)
+      }
+    },
+
     isWithoutPrice () {
       return !getPrice(this.body)
     },
