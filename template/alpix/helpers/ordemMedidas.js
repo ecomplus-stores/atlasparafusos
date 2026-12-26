@@ -1,6 +1,6 @@
 /**
  * Põe as medidas em ordem de tamanho, e não de texto: 1/4" antes de 5/16", 1.1/2" antes de 2".
- * Vale para medida, bitola, comprimento e chave; as outras escolhas ficam como vieram.
+ * Vale para medida, bitola, comprimento e chave. O grão da lixa vai do mais grosso ao mais fino (40, 50/60, 80); as outras escolhas ficam como vieram.
  */
 const GRIDS = ['measure', 'bitola', 'comprimento', 'chave']
 
@@ -23,7 +23,12 @@ export const ordenarMedidas = options => {
   }).map(({ text }) => text)
 }
 
+const ordenarGraos = options => {
+  const grao = text => { const n = text.match(/\d+/); return n ? Number(n[0]) : Infinity }
+  return [...options].sort((x, y) => grao(x) - grao(y) || x.length - y.length)
+}
+
 export default grids => Object.keys(grids).reduce((sorted, grid) => {
-  sorted[grid] = GRIDS.includes(grid) ? ordenarMedidas(grids[grid]) : grids[grid]
+  sorted[grid] = GRIDS.includes(grid) ? ordenarMedidas(grids[grid]) : grid === 'grao' ? ordenarGraos(grids[grid]) : grids[grid]
   return sorted
 }, {})

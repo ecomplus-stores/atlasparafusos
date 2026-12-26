@@ -1,0 +1,327 @@
+{
+  "_id": "e000000000000000000000c3",
+  "store_id": 51629,
+  "sku": "EXEMPLO-TINTA-SPRAY-CHEMICOLOR",
+  "name": "Tinta Spray Chemicolor",
+  "slug": "exemplo-tinta-spray-chemicolor",
+  "visible": true,
+  "available": true,
+  "manage_stock": true,
+  "quantity": 508,
+  "commodity_type": "physical",
+  "condition": "new",
+  "currency_id": "BRL",
+  "currency_symbol": "R$",
+  "mpn": [
+    "3208.20.11"
+  ],
+  "categories": [],
+  "body_html": "<p>Tinta Spray Chemicolor. Escolha a cor.</p><p>Tipo: Tinta em aerossol<br>Superfícies: Metal, madeira, cerâmica, gesso e vime<br>Condição de aplicação: Acima de 18 °C, sem umidade alta<br>Aplicação: Pintura e retoque de metal, madeira, cerâmica e alvenaria</p>",
+  "keywords": [
+    "tinta",
+    "tinta spray",
+    "químicos / tintas",
+    "chemicolor"
+  ],
+  "metafields": [
+    {
+      "_id": "4cc51f88dfcd70bd11e1b0f1",
+      "namespace": "atlas",
+      "field": "unidade_venda",
+      "value": "UN"
+    }
+  ],
+  "pictures": [
+    {
+      "_id": "843b343a3e85f26642383bad",
+      "normal": {
+        "url": "/img/previa/tinta-spray-chemicolor-1.jpg",
+        "alt": "Tinta Spray Chemicolor Dourado"
+      },
+      "big": {
+        "url": "/img/previa/tinta-spray-chemicolor-1.jpg",
+        "alt": "Tinta Spray Chemicolor Dourado"
+      },
+      "zoom": {
+        "url": "/img/previa/tinta-spray-chemicolor-1.jpg",
+        "alt": "Tinta Spray Chemicolor Dourado"
+      }
+    }
+  ],
+  "variations": [
+    {
+      "_id": "d3996b5a2edcf4465c37f2e1",
+      "sku": "3540",
+      "name": "Tinta Spray Chemicolor Alumínio",
+      "price": 16.9942,
+      "quantity": 0,
+      "gtin": "7898436140550",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Alumínio",
+            "value": "aluminio"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "65c9ba04f24a99dc86b67cc0",
+      "sku": "6002",
+      "name": "Tinta Spray Chemicolor Amarelo",
+      "price": 17.8355,
+      "quantity": 18,
+      "gtin": "7898436140567",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Amarelo",
+            "value": "amarelo"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "0b5572b7a23c78cd147be14e",
+      "sku": "12522",
+      "name": "Tinta Spray Chemicolor Azul claro",
+      "price": 16.9956,
+      "quantity": 1,
+      "gtin": "7898436140574",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Azul claro",
+            "value": "azul_claro"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "3bcb3759ad6e3d090c4f56f2",
+      "sku": "6998",
+      "name": "Tinta Spray Chemicolor Azul escuro",
+      "price": 16.8944,
+      "quantity": 8,
+      "gtin": "7898436141618",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Azul escuro",
+            "value": "azul_escuro"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "24b01e32b229627c61a7c582",
+      "sku": "8070",
+      "name": "Tinta Spray Chemicolor Branco brilhante",
+      "price": 17.8345,
+      "quantity": 29,
+      "gtin": "7898436140581",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Branco brilhante",
+            "value": "branco_brilhante"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "c3838ac55dee35906d88bf0b",
+      "sku": "6597",
+      "name": "Tinta Spray Chemicolor Branco fosco",
+      "price": 21.0073,
+      "quantity": 9,
+      "gtin": "7898436141540",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Branco fosco",
+            "value": "branco_fosco"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "f9a5218290046c8ff71033c0",
+      "sku": "8594",
+      "name": "Tinta Spray Chemicolor Cinza claro",
+      "price": 17.9091,
+      "quantity": 21,
+      "gtin": "7898436146125",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Cinza claro",
+            "value": "cinza_claro"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "31822fd3e143f9020cb23aad",
+      "sku": "12723",
+      "name": "Tinta Spray Chemicolor Cinza escuro",
+      "price": 17.834,
+      "quantity": 1,
+      "gtin": "7898436146132",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Cinza escuro",
+            "value": "cinza_escuro"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "76139f620a06551c282b3eef",
+      "sku": "11205",
+      "name": "Tinta Spray Chemicolor Dourado",
+      "price": 35.2688,
+      "quantity": 17,
+      "gtin": "7898436140598",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Dourado",
+            "value": "dourado"
+          }
+        ]
+      },
+      "picture_id": "843b343a3e85f26642383bad"
+    },
+    {
+      "_id": "9a045b368f292569a5065b04",
+      "sku": "9925",
+      "name": "Tinta Spray Chemicolor Grafite",
+      "price": 17.951,
+      "quantity": 9,
+      "gtin": "7898436140604",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Grafite",
+            "value": "grafite"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "21ef3b790c00f3cc8ac83aa8",
+      "sku": "12523",
+      "name": "Tinta Spray Chemicolor Laranja",
+      "price": 25.2677,
+      "quantity": 12,
+      "gtin": "7898436141557",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Laranja",
+            "value": "laranja"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "6f42ba9fda49034fa83c6256",
+      "sku": "6937",
+      "name": "Tinta Spray Chemicolor Preto brilhante",
+      "price": 17.3099,
+      "quantity": 58,
+      "gtin": "7898436140611",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Preto brilhante",
+            "value": "preto_brilhante"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "236fe1ef242e962207a852e8",
+      "sku": "3504",
+      "name": "Tinta Spray Chemicolor Preto fosco",
+      "price": 17.3099,
+      "quantity": 287,
+      "gtin": "7898436140628",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Preto fosco",
+            "value": "preto_fosco"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "edb9bb26ed03e3e3f98ce388",
+      "sku": "5906",
+      "name": "Tinta Spray Chemicolor Preto semi brilho",
+      "price": 18.6797,
+      "quantity": 1,
+      "gtin": "7899674002433",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Preto semi brilho",
+            "value": "preto_semi_brilho"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "2457865162e70ac831652c44",
+      "sku": "8069",
+      "name": "Tinta Spray Chemicolor Verde escuro",
+      "price": 20.4659,
+      "quantity": 7,
+      "gtin": "7898436140635",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Verde escuro",
+            "value": "verde_escuro"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "4563d97948b461dc22bc565b",
+      "sku": "6999",
+      "name": "Tinta Spray Chemicolor Vermelho",
+      "price": 16.8948,
+      "quantity": 25,
+      "gtin": "7898436140642",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Vermelho",
+            "value": "vermelho"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "79fec09a3b7429c31ac8a9e3",
+      "sku": "16943",
+      "name": "Tinta Spray Chemicolor Violeta claro",
+      "price": 17.9539,
+      "quantity": 5,
+      "gtin": "7898436147832",
+      "specifications": {
+        "colors": [
+          {
+            "text": "Violeta claro",
+            "value": "violeta_claro"
+          }
+        ]
+      }
+    }
+  ],
+  "price": 16.8944
+}
