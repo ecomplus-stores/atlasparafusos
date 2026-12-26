@@ -5051,7 +5051,7 @@ body.has-buy-bar .whatsapp-float{z-index: 890}
 .product__shipping-hint{margin: 16px 0; font-size: 14px}
 // só a foto da opção escolhida: sem miniaturas nem pontinhos, com a altura reservada
 .gallery--unica{
-  .gallery__thumbs{display: none}
+  &:not(.gallery--varias) .gallery__thumbs{display: none}
   .glide__slide > div{
     display: flex;
     align-items: center;

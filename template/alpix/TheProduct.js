@@ -201,17 +201,25 @@ export default {
   },
 
   computed: {
-    // Com fotos ligadas às variações, a galeria mostra só a da opção escolhida (antes, a primeira)
+    // Com fotos ligadas às variações, a galeria mostra só as da opção escolhida (antes, as da primeira):
+    // a foto ligada e as outras do mesmo acabamento, que têm o mesmo texto alternativo
     linkedPictures () {
       const { pictures, variations } = this.body
       if (!pictures || !pictures.length || !(variations || []).some(item => item.picture_id)) {
         return undefined
       }
+      const alt = ({ normal }) => normal && normal.alt
+      const doMesmoAcabamento = picture => [
+        picture,
+        ...pictures.filter(item => item !== picture && alt(item) && alt(item) === alt(picture) &&
+          !variations.some(variation => variation.picture_id === item._id))
+      ]
       if (!this.selectedVariationId && !Object.keys(this.chosenOptions).length) {
-        return [pictures[0]]
+        return doMesmoAcabamento(pictures[0])
       }
       const options = this.selectedVariationId ? [this.selectedVariation] : this.candidateVariations
-      return [pictures.find(({ _id }) => options.some(item => item.picture_id === _id)) || SEM_FOTO]
+      const picture = pictures.find(({ _id }) => options.some(item => item.picture_id === _id))
+      return picture ? doMesmoAcabamento(picture) : [SEM_FOTO]
     },
 
     // Muda junto com a foto única, para a galeria recomeçar com ela
@@ -222,7 +230,7 @@ export default {
 
     galleryGlideOptions () {
       const options = { type: 'slider', autoplay: false, rewind: false }
-      return this.linkedPictures ? { ...options, swipeThreshold: false, dragThreshold: false } : options
+      return this.linkedPictures && this.linkedPictures.length === 1 ? { ...options, swipeThreshold: false, dragThreshold: false } : options
     },
 
     i19addToFavorites: () => i18n(i19addToFavorites),

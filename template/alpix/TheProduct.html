@@ -32,7 +32,7 @@
             <slot name="stamps"/>
             <product-gallery
               :key="galleryKey"
-              :class="{ 'gallery--unica': linkedPictures, 'gallery--sem-foto': linkedPictures && linkedPictures[0]._id === 'sem-foto' }"
+              :class="{ 'gallery--unica': linkedPictures, 'gallery--varias': linkedPictures && linkedPictures.length > 1, 'gallery--sem-foto': linkedPictures && linkedPictures[0]._id === 'sem-foto' }"
               :product="body"
               :pictures="linkedPictures"
               :glide-options="galleryGlideOptions"
