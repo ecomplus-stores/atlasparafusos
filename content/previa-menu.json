@@ -593,50 +593,135 @@
     {
       "nome": "Ferramentas",
       "link": "/ferramentas",
-      "itens": [
+      "denso": true,
+      "colunas": [
         {
-          "nome": "Chaves",
-          "link": "/chaves"
+          "titulo": "Manuais",
+          "link": "/ferramentas-manuais",
+          "coluna": 1,
+          "itens": [
+            {
+              "nome": "Chaves",
+              "link": "/chaves"
+            },
+            {
+              "nome": "Soquetes e catracas",
+              "link": "/soquetes"
+            },
+            {
+              "nome": "Alicates",
+              "link": "/alicates"
+            },
+            {
+              "nome": "Martelos e marretas",
+              "link": "/martelos"
+            },
+            {
+              "nome": "Saca-polias e extratores",
+              "link": "/saca-polias-e-extratores"
+            },
+            {
+              "nome": "Chaves de filtro e de roda",
+              "link": "/chaves-de-filtro-e-de-roda"
+            }
+          ]
         },
         {
-          "nome": "Soquetes e catracas",
-          "link": "/soquetes"
+          "titulo": "Elétricas e a bateria",
+          "link": "/ferramentas-eletricas",
+          "coluna": 2,
+          "itens": [
+            {
+              "nome": "Furadeiras",
+              "link": "/furadeira"
+            },
+            {
+              "nome": "Parafusadeiras",
+              "link": "/parafusadeiras"
+            },
+            {
+              "nome": "Esmerilhadeiras",
+              "link": "/esmerilhadeira"
+            },
+            {
+              "nome": "Máquinas de solda",
+              "link": "/maquina-de-solda"
+            },
+            {
+              "nome": "Acessórios",
+              "link": "/acessorios-para-maquinas-eletricas"
+            }
+          ]
         },
         {
-          "nome": "Alicates",
-          "link": "/alicates"
+          "titulo": "Pneumáticas",
+          "link": "/ferramentas-pneumaticas",
+          "coluna": 3,
+          "itens": [
+            {
+              "nome": "Pistola de pintura",
+              "link": "/pistola-de-pintura-pneumatica"
+            },
+            {
+              "nome": "Chave de impacto",
+              "link": "/chave-de-impacto-pneumatica"
+            },
+            {
+              "nome": "Mangueiras e engates",
+              "link": "/acessorios-pneumatico"
+            },
+            {
+              "nome": "Compressores",
+              "link": "/compressores"
+            },
+            {
+              "nome": "Bicos de limpeza",
+              "link": "/bico-limpeza-pulverizador"
+            }
+          ]
         },
         {
-          "nome": "Manuais em geral",
-          "link": "/ferramentas-manuais"
+          "titulo": "Hidráulicas",
+          "link": "/ferramentas-hidraulicas",
+          "coluna": 4,
+          "itens": [
+            {
+              "nome": "Macacos",
+              "link": "/macacos-hidraulicos"
+            },
+            {
+              "nome": "Prensas",
+              "link": "/prensas-hidraulicas"
+            },
+            {
+              "nome": "Guinchos",
+              "link": "/guinchos-hidraulicos"
+            }
+          ]
         },
         {
-          "nome": "Elétricas",
-          "link": "/ferramentas-eletricas"
+          "titulo": "Elevação de carga",
+          "link": "/elevacao-e-carga",
+          "coluna": 4,
+          "itens": []
         },
         {
-          "nome": "Pneumáticas",
-          "link": "/ferramentas-pneumaticas"
+          "titulo": "Medição",
+          "link": "/medicao",
+          "coluna": 5,
+          "itens": []
         },
         {
-          "nome": "Medição",
-          "link": "/medicao"
+          "titulo": "Lubrificação e abastecimento",
+          "link": "/lubrificacao-e-abastecimento",
+          "coluna": 5,
+          "itens": []
         },
         {
-          "nome": "Organização",
-          "link": "/organizadores"
-        },
-        {
-          "nome": "Oficina mecânica",
-          "link": "/oficina-mecanica"
-        },
-        {
-          "nome": "Lubrificação e abastecimento",
-          "link": "/lubrificacao-e-abastecimento"
-        },
-        {
-          "nome": "Macacos e elevação",
-          "link": "/elevacao"
+          "titulo": "Organização",
+          "link": "/organizadores",
+          "coluna": 5,
+          "itens": []
         }
       ]
     }
