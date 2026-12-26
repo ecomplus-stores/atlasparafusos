@@ -1,0 +1,290 @@
+{
+  "_id": "e000000000000000000000d3",
+  "store_id": 51629,
+  "sku": "EXEMPLO-MACACO-GARRAFA-SATA",
+  "name": "Macaco Garrafa Sata",
+  "slug": "exemplo-macaco-garrafa-sata",
+  "visible": true,
+  "available": true,
+  "manage_stock": true,
+  "quantity": 36,
+  "commodity_type": "physical",
+  "condition": "new",
+  "currency_id": "BRL",
+  "currency_symbol": "R$",
+  "mpn": [
+    "8425.42.00"
+  ],
+  "categories": [],
+  "body_html": "<p>Macaco Garrafa Sata. Escolha a capacidade.</p>",
+  "keywords": [
+    "macaco",
+    "macacos e elevação",
+    "ferramentas",
+    "ferramentas automotivas",
+    "elevação",
+    "sata"
+  ],
+  "metafields": [
+    {
+      "_id": "b1e5da44ecfee78815d28471",
+      "namespace": "atlas",
+      "field": "unidade_venda",
+      "value": "UN"
+    }
+  ],
+  "pictures": [
+    {
+      "_id": "1041e1a5c51adf4e4ec30184",
+      "normal": {
+        "url": "/img/previa/macaco-garrafa-sata-1.jpg",
+        "alt": "Macaco Garrafa Sata 2 t"
+      },
+      "big": {
+        "url": "/img/previa/macaco-garrafa-sata-1.jpg",
+        "alt": "Macaco Garrafa Sata 2 t"
+      },
+      "zoom": {
+        "url": "/img/previa/macaco-garrafa-sata-1.jpg",
+        "alt": "Macaco Garrafa Sata 2 t"
+      }
+    },
+    {
+      "_id": "41054f8b1b90e05a4e48ee5f",
+      "normal": {
+        "url": "/img/previa/macaco-garrafa-sata-2.jpg",
+        "alt": "Macaco Garrafa Sata"
+      },
+      "big": {
+        "url": "/img/previa/macaco-garrafa-sata-2.jpg",
+        "alt": "Macaco Garrafa Sata"
+      },
+      "zoom": {
+        "url": "/img/previa/macaco-garrafa-sata-2.jpg",
+        "alt": "Macaco Garrafa Sata"
+      }
+    },
+    {
+      "_id": "367514ca70277287c1c6428c",
+      "normal": {
+        "url": "/img/previa/macaco-garrafa-sata-3.jpg",
+        "alt": "Macaco Garrafa Sata"
+      },
+      "big": {
+        "url": "/img/previa/macaco-garrafa-sata-3.jpg",
+        "alt": "Macaco Garrafa Sata"
+      },
+      "zoom": {
+        "url": "/img/previa/macaco-garrafa-sata-3.jpg",
+        "alt": "Macaco Garrafa Sata"
+      }
+    },
+    {
+      "_id": "4c9aa14576f0579d2a17c92c",
+      "normal": {
+        "url": "/img/previa/macaco-garrafa-sata-4.jpg",
+        "alt": "Macaco Garrafa Sata"
+      },
+      "big": {
+        "url": "/img/previa/macaco-garrafa-sata-4.jpg",
+        "alt": "Macaco Garrafa Sata"
+      },
+      "zoom": {
+        "url": "/img/previa/macaco-garrafa-sata-4.jpg",
+        "alt": "Macaco Garrafa Sata"
+      }
+    }
+  ],
+  "variations": [
+    {
+      "_id": "49a5ce705e93ace46bb2a310",
+      "sku": "14948",
+      "name": "Macaco Garrafa Sata 2 t",
+      "price": 188.1681,
+      "quantity": 3,
+      "gtin": "7891645124069",
+      "weight": {
+        "value": 2.4,
+        "unit": "g"
+      },
+      "specifications": {
+        "capacidade": [
+          {
+            "text": "2 t",
+            "value": "2_t"
+          }
+        ]
+      },
+      "picture_id": "1041e1a5c51adf4e4ec30184"
+    },
+    {
+      "_id": "95361e73324c73e859b7e80e",
+      "sku": "14762",
+      "name": "Macaco Garrafa Sata 4 t",
+      "price": 236.19,
+      "quantity": 1,
+      "gtin": "7891645124076",
+      "weight": {
+        "value": 3.2,
+        "unit": "g"
+      },
+      "specifications": {
+        "capacidade": [
+          {
+            "text": "4 t",
+            "value": "4_t"
+          }
+        ]
+      },
+      "picture_id": "41054f8b1b90e05a4e48ee5f"
+    },
+    {
+      "_id": "121bb6a860319fefadeef981",
+      "sku": "14458",
+      "name": "Macaco Garrafa Sata 6 t",
+      "price": 281.3039,
+      "quantity": 9,
+      "gtin": "7891645124083",
+      "weight": {
+        "value": 3.9,
+        "unit": "g"
+      },
+      "specifications": {
+        "capacidade": [
+          {
+            "text": "6 t",
+            "value": "6_t"
+          }
+        ]
+      },
+      "picture_id": "41054f8b1b90e05a4e48ee5f"
+    },
+    {
+      "_id": "defd8370374cb7d6a1411b25",
+      "sku": "15580",
+      "name": "Macaco Garrafa Sata 8 t",
+      "price": 343.1529,
+      "quantity": 7,
+      "gtin": "7891645124090",
+      "weight": {
+        "value": 5,
+        "unit": "g"
+      },
+      "specifications": {
+        "capacidade": [
+          {
+            "text": "8 t",
+            "value": "8_t"
+          }
+        ]
+      },
+      "picture_id": "41054f8b1b90e05a4e48ee5f"
+    },
+    {
+      "_id": "19f4c0ed44315da716966ef7",
+      "sku": "19210",
+      "name": "Macaco Garrafa Sata 10 t",
+      "price": 391.2032,
+      "quantity": 2,
+      "gtin": "7891645124021",
+      "weight": {
+        "value": 5.6,
+        "unit": "g"
+      },
+      "specifications": {
+        "capacidade": [
+          {
+            "text": "10 t",
+            "value": "10_t"
+          }
+        ]
+      },
+      "picture_id": "41054f8b1b90e05a4e48ee5f"
+    },
+    {
+      "_id": "8d82b6cdd1aca7d639efa732",
+      "sku": "19211",
+      "name": "Macaco Garrafa Sata 16 t",
+      "price": 502.4185,
+      "quantity": 5,
+      "gtin": "7891645124038",
+      "weight": {
+        "value": 5.6,
+        "unit": "g"
+      },
+      "specifications": {
+        "capacidade": [
+          {
+            "text": "16 t",
+            "value": "16_t"
+          }
+        ]
+      },
+      "picture_id": "41054f8b1b90e05a4e48ee5f"
+    },
+    {
+      "_id": "25940add1769fb968fab6f23",
+      "sku": "19212",
+      "name": "Macaco Garrafa Sata 20 t",
+      "price": 556.5849,
+      "quantity": 4,
+      "gtin": "7891645124106",
+      "weight": {
+        "value": 9.34,
+        "unit": "g"
+      },
+      "specifications": {
+        "capacidade": [
+          {
+            "text": "20 t",
+            "value": "20_t"
+          }
+        ]
+      },
+      "picture_id": "41054f8b1b90e05a4e48ee5f"
+    },
+    {
+      "_id": "099ad4661dbac806f62fb0ff",
+      "sku": "21432",
+      "name": "Macaco Garrafa Sata 32 t",
+      "price": 971.7118,
+      "quantity": 4,
+      "gtin": "7891645124113",
+      "weight": {
+        "value": 12,
+        "unit": "g"
+      },
+      "specifications": {
+        "capacidade": [
+          {
+            "text": "32 t",
+            "value": "32_t"
+          }
+        ]
+      },
+      "picture_id": "41054f8b1b90e05a4e48ee5f"
+    },
+    {
+      "_id": "4c66f49f6b7ac2440767e011",
+      "sku": "21433",
+      "name": "Macaco Garrafa Sata 50 t",
+      "price": 1657.978,
+      "quantity": 1,
+      "gtin": "7891645124120",
+      "weight": {
+        "value": 25.3,
+        "unit": "g"
+      },
+      "specifications": {
+        "capacidade": [
+          {
+            "text": "50 t",
+            "value": "50_t"
+          }
+        ]
+      },
+      "picture_id": "41054f8b1b90e05a4e48ee5f"
+    }
+  ],
+  "price": 188.1681
+}

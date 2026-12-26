@@ -31,32 +31,17 @@
   ],
   "pictures": [
     {
-      "_id": "b4a9e0da14a750d7769e6c2a",
-      "normal": {
-        "url": "/img/previa/disco-flap-px-1.jpg",
-        "alt": "Disco Flap PX"
-      },
-      "big": {
-        "url": "/img/previa/disco-flap-px-1.jpg",
-        "alt": "Disco Flap PX"
-      },
-      "zoom": {
-        "url": "/img/previa/disco-flap-px-1.jpg",
-        "alt": "Disco Flap PX"
-      }
-    },
-    {
       "_id": "920406dca8506350676cdc5f",
       "normal": {
-        "url": "/img/previa/disco-flap-px-2.jpg",
+        "url": "/img/previa/disco-flap-px-1.jpg",
         "alt": "Disco Flap PX"
       },
       "big": {
-        "url": "/img/previa/disco-flap-px-2.jpg",
+        "url": "/img/previa/disco-flap-px-1.jpg",
         "alt": "Disco Flap PX"
       },
       "zoom": {
-        "url": "/img/previa/disco-flap-px-2.jpg",
+        "url": "/img/previa/disco-flap-px-1.jpg",
         "alt": "Disco Flap PX"
       }
     }

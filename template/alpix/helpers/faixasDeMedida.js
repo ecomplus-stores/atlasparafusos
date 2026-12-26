@@ -11,11 +11,21 @@ const rotulo = (primeira, ultima) => {
   return `${unidade && ultima.endsWith(unidade) ? primeira.slice(0, -unidade.length) : primeira} a ${ultima}`
 }
 
+// polegada e milímetro não ficam na mesma faixa
+const porUnidade = options => {
+  const polegada = options.filter(text => /"$/.test(text))
+  const outras = options.filter(text => !/"$/.test(text))
+  return [polegada, outras].filter(lista => lista.length)
+}
+
 export default options => {
   if (options.length <= MAXIMO_JUNTAS) return []
-  const total = Math.ceil(options.length / POR_FAIXA)
-  return Array.from({ length: total }, (_, i) => {
-    const parte = options.slice(Math.round(i * options.length / total), Math.round((i + 1) * options.length / total))
-    return { label: rotulo(parte[0], parte[parte.length - 1]), options: parte }
-  })
+  return porUnidade(options).reduce((faixas, lista) => {
+    const total = Math.ceil(lista.length / POR_FAIXA)
+    for (let i = 0; i < total; i++) {
+      const parte = lista.slice(Math.round(i * lista.length / total), Math.round((i + 1) * lista.length / total))
+      faixas.push({ label: rotulo(parte[0], parte[parte.length - 1]), options: parte })
+    }
+    return faixas
+  }, [])
 }
