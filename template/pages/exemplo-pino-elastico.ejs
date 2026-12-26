@@ -1,0 +1,12 @@
+<%
+// SÓ PRÉVIA - página de exemplo com dados de content/previa-pino-elastico.json; não publicar
+const body = process.env.NODE_ENV === 'production' ? null : _.cms('previa-pino-elastico')
+if (body) {
+  _.route.resource = 'products'
+  const novas = [['bitola', 'Bitola'], ['comprimento', 'Comprimento']].map(([grid_id, title]) => ({ grid_id, title }))
+  _.grids = [..._.grids.filter(g => !novas.some(n => n.grid_id === g.grid_id)), ...novas]
+  _.resolveRoute = async () => ({ resource: 'products', body })
+  _.breadcrumbs = [{ name: 'FIXADORES', link: '#' }, { name: body.name, link: `/${body.slug}` }]
+}
+%>
+<% if (body) { %><%- await include('@/view') %><% } %>

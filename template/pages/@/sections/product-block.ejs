@@ -25,7 +25,7 @@ if (stamps && Array.isArray(stamps.stamps_list) && stamps.stamps_list.length) {
       <div class="row">
         <div class="col-12 col-md-7 mb-4">
           <!-- Picture(s) gallery will be inserted dynamically within `TheProduct` -->
-          <% if (_.state.pictures) { %>
+          <% if (_.state.pictures && _.state.pictures.length) { %>
             <% const imgObj = _.ecomUtils.img(_.state, null, 'big') %>
             <% if (imgObj) { %>
               <% const [width, height] = (imgObj.size || '').split('x').map(px => parseInt(px, 10)) %>
@@ -83,7 +83,8 @@ if (stamps && Array.isArray(stamps.stamps_list) && stamps.stamps_list.length) {
             <% } %>
           <% } else { %>
             <div class="product__no-picture">
-              <img src="/img/foto-em-breve.svg" alt="Foto em breve" width="600" height="600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l1.6-2.5h6.8L17 7h4v12H3z"/><circle cx="12" cy="13" r="3.6"/></svg>
+              Foto em breve
             </div>
           <% } %>
           <!-- Custom additional code on bottom of images gallery -->

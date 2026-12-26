@@ -1,0 +1,2064 @@
+{
+  "_id": "e000000000000000000000a2",
+  "store_id": 51629,
+  "sku": "EXEMPLO-REBITE-POR-QUILO",
+  "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo)",
+  "slug": "exemplo-rebite-por-quilo",
+  "available": true,
+  "visible": true,
+  "manage_stock": true,
+  "quantity": 569,
+  "price": 37.8,
+  "currency_id": "BRL",
+  "currency_symbol": "R$",
+  "condition": "new",
+  "categories": [],
+  "metafields": [
+    {
+      "_id": "72ad9ec8e09522b47ecfa6c7",
+      "namespace": "atlas",
+      "field": "unidade_venda",
+      "value": "KG"
+    }
+  ],
+  "body_html": "<p>Rebite Maciço de Ferro Cabeça Redonda (por quilo). Escolha a bitola e o comprimento. Vendido por quilo: o preço e a quantidade são em quilos.</p><p>Aplicação: União permanente de chapas, ferragens e estruturas (cravação por impacto)<br>Tipo: Rebite maciço de ferro<br>Cabeça: Redonda (abaulada, saliente)<br>Material: Aço de baixo carbono<br>Acabamento: Natural</p>",
+  "pictures": [
+    {
+      "_id": "72c48f28257ea71588d48ccc",
+      "normal": {
+        "url": "/img/previa/rebite-por-quilo-1.jpg",
+        "alt": "Rebite Maciço de Ferro Cabeça Redonda (por quilo)"
+      },
+      "big": {
+        "url": "/img/previa/rebite-por-quilo-1.jpg",
+        "alt": "Rebite Maciço de Ferro Cabeça Redonda (por quilo)"
+      },
+      "zoom": {
+        "url": "/img/previa/rebite-por-quilo-1.jpg",
+        "alt": "Rebite Maciço de Ferro Cabeça Redonda (por quilo)"
+      }
+    },
+    {
+      "_id": "575364e8af7bd601b36511c9",
+      "normal": {
+        "url": "/img/previa/rebite-por-quilo-2.jpg",
+        "alt": "Rebite Maciço de Ferro Cabeça Redonda (por quilo)"
+      },
+      "big": {
+        "url": "/img/previa/rebite-por-quilo-2.jpg",
+        "alt": "Rebite Maciço de Ferro Cabeça Redonda (por quilo)"
+      },
+      "zoom": {
+        "url": "/img/previa/rebite-por-quilo-2.jpg",
+        "alt": "Rebite Maciço de Ferro Cabeça Redonda (por quilo)"
+      }
+    },
+    {
+      "_id": "9672f791016b45d779d7c1d0",
+      "normal": {
+        "url": "/img/previa/rebite-por-quilo-3.jpg",
+        "alt": "Rebite Maciço de Ferro Cabeça Redonda (por quilo)"
+      },
+      "big": {
+        "url": "/img/previa/rebite-por-quilo-3.jpg",
+        "alt": "Rebite Maciço de Ferro Cabeça Redonda (por quilo)"
+      },
+      "zoom": {
+        "url": "/img/previa/rebite-por-quilo-3.jpg",
+        "alt": "Rebite Maciço de Ferro Cabeça Redonda (por quilo)"
+      }
+    },
+    {
+      "_id": "eaac046bd5402d0cd77fca5d",
+      "normal": {
+        "url": "/img/previa/rebite-por-quilo-4.jpg",
+        "alt": "Rebite Maciço de Ferro Cabeça Redonda (por quilo)"
+      },
+      "big": {
+        "url": "/img/previa/rebite-por-quilo-4.jpg",
+        "alt": "Rebite Maciço de Ferro Cabeça Redonda (por quilo)"
+      },
+      "zoom": {
+        "url": "/img/previa/rebite-por-quilo-4.jpg",
+        "alt": "Rebite Maciço de Ferro Cabeça Redonda (por quilo)"
+      }
+    }
+  ],
+  "variations": [
+    {
+      "_id": "d0ac2bbc8b301fc4e333a725",
+      "sku": "3684",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/2\" x 1\"",
+      "price": 40.9199,
+      "quantity": 0,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/2\"",
+            "value": "1_2"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1\"",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "3b7ae5c4162204aa15b194b1",
+      "sku": "3688",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/2\" x 1.1/2\"",
+      "price": 47.0225,
+      "quantity": 3,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/2\"",
+            "value": "1_2"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.1/2\"",
+            "value": "1_1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "4285071fd9b76ce18eadcef1",
+      "sku": "3686",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/2\" x 1.1/4\"",
+      "price": 40.9199,
+      "quantity": 0,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/2\"",
+            "value": "1_2"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.1/4\"",
+            "value": "1_1_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "312c97110193c9e59db06bf3",
+      "sku": "3682",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/2\" x 3/4\"",
+      "price": 43.9275,
+      "quantity": 2,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/2\"",
+            "value": "1_2"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "3/4\"",
+            "value": "3_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "e03202d8e870fb6e2566fb1d",
+      "sku": "3681",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/2\" x 5/8\"",
+      "price": 43.9265,
+      "quantity": 2,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/2\"",
+            "value": "1_2"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "5/8\"",
+            "value": "5_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "7756d11d28ba51ad926e3dca",
+      "sku": "3613",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/4\" x 1\"",
+      "price": 47.021,
+      "quantity": 2,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/4\"",
+            "value": "1_4"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1\"",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "d55bf70fb9764955b555148f",
+      "sku": "3617",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/4\" x 1.1/2\"",
+      "price": 38.85,
+      "quantity": 3,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/4\"",
+            "value": "1_4"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.1/2\"",
+            "value": "1_1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "1b9d5976741c34fb2c5be5dc",
+      "sku": "3615",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/4\" x 1.1/4\"",
+      "price": 42.1396,
+      "quantity": 3,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/4\"",
+            "value": "1_4"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.1/4\"",
+            "value": "1_1_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "4213038891b578edd14c5074",
+      "sku": "3619",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/4\" x 1.3/4\"",
+      "price": 37.8,
+      "quantity": 3,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/4\"",
+            "value": "1_4"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.3/4\"",
+            "value": "1_3_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "8fab05b336481843859fcd5e",
+      "sku": "3609",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/4\" x 1/2\"",
+      "price": 43.9295,
+      "quantity": 5,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/4\"",
+            "value": "1_4"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1/2\"",
+            "value": "1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "5b506dbf424c1fcde0713d89",
+      "sku": "3621",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/4\" x 2\"",
+      "price": 42.1386,
+      "quantity": 16,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/4\"",
+            "value": "1_4"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2\"",
+            "value": "2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "adbafaa89f1b1df6fbb8bcbf",
+      "sku": "3625",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/4\" x 2.1/2\"",
+      "price": 38.85,
+      "quantity": 3,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/4\"",
+            "value": "1_4"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2.1/2\"",
+            "value": "2_1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "2f0d9e41ef9f900d4a675547",
+      "sku": "3623",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/4\" x 2.1/4\"",
+      "price": 38.85,
+      "quantity": 3,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/4\"",
+            "value": "1_4"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2.1/4\"",
+            "value": "2_1_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "e36dca48f91302277dc0dd30",
+      "sku": "3611",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/4\" x 3/4\"",
+      "price": 43.9295,
+      "quantity": 14,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/4\"",
+            "value": "1_4"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "3/4\"",
+            "value": "3_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "2130926749ed48531f1a6a1d",
+      "sku": "6155",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/4\" x 3/8\"",
+      "price": 47.248,
+      "quantity": 3,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/4\"",
+            "value": "1_4"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "4730cf6ca3a3090d61f93cb8",
+      "sku": "3610",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/4\" x 5/8\"",
+      "price": 47.0215,
+      "quantity": 30,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/4\"",
+            "value": "1_4"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "5/8\"",
+            "value": "5_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "16a510b5e7199bb9c0b46c7a",
+      "sku": "3612",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/4\" x 7/8\"",
+      "price": 45.0624,
+      "quantity": 5,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/4\"",
+            "value": "1_4"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "7/8\"",
+            "value": "7_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "be2e70e7eeb31f5b632f422b",
+      "sku": "3576",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/8\" x 1\"",
+      "price": 38.85,
+      "quantity": 4,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/8\"",
+            "value": "1_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1\"",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "6c973f30a6a5c297b2cca859",
+      "sku": "3570",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/8\" x 1/2\"",
+      "price": 47.0242,
+      "quantity": 0,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/8\"",
+            "value": "1_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1/2\"",
+            "value": "1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "62768eebbae51a9e4a7e3279",
+      "sku": "3567",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/8\" x 1/4\"",
+      "price": 37.8,
+      "quantity": 2,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/8\"",
+            "value": "1_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1/4\"",
+            "value": "1_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "d973e1055e86c075f45a6e3e",
+      "sku": "3574",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/8\" x 3/4\"",
+      "price": 37.8,
+      "quantity": 6,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/8\"",
+            "value": "1_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "3/4\"",
+            "value": "3_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "bbc1f3981529a5178b5c2017",
+      "sku": "3569",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/8\" x 3/8\"",
+      "price": 45.0581,
+      "quantity": 4,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/8\"",
+            "value": "1_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "76c6db95439f9031b861a2cf",
+      "sku": "3568",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/8\" x 5/16\"",
+      "price": 37.8,
+      "quantity": 1,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/8\"",
+            "value": "1_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "5/16\"",
+            "value": "5_16"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "6e250b11acbea88da3b0448c",
+      "sku": "3573",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/8\" x 5/8\"",
+      "price": 37.8,
+      "quantity": 2,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/8\"",
+            "value": "1_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "5/8\"",
+            "value": "5_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "d6bcdc91a3a2cbab6eaa3d3b",
+      "sku": "3575",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 1/8\" x 7/8\"",
+      "price": 38.85,
+      "quantity": 5,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "1/8\"",
+            "value": "1_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "7/8\"",
+            "value": "7_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "85140e65a37294d751872665",
+      "sku": "3596",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/16\" x 1\"",
+      "price": 47.0199,
+      "quantity": 4,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/16\"",
+            "value": "3_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1\"",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "a01063569dc9610a50522cb6",
+      "sku": "3600",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/16\" x 1.1/2\"",
+      "price": 47.0207,
+      "quantity": 5,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/16\"",
+            "value": "3_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.1/2\"",
+            "value": "1_1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "4df323cc145749f467134702",
+      "sku": "3598",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/16\" x 1.1/4\"",
+      "price": 47.0242,
+      "quantity": 1,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/16\"",
+            "value": "3_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.1/4\"",
+            "value": "1_1_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "32d647542610fbf5f5641de2",
+      "sku": "3602",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/16\" x 1.3/4\"",
+      "price": 38.85,
+      "quantity": 6,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/16\"",
+            "value": "3_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.3/4\"",
+            "value": "1_3_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "18db8fd040fb9f3ae9b4a247",
+      "sku": "3592",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/16\" x 1/2\"",
+      "price": 45.0626,
+      "quantity": 57,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/16\"",
+            "value": "3_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1/2\"",
+            "value": "1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "5f717b5703205a00a0ca18dd",
+      "sku": "3604",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/16\" x 2\"",
+      "price": 47.0156,
+      "quantity": 2,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/16\"",
+            "value": "3_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2\"",
+            "value": "2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "c15b1e70ededb3f6020137d3",
+      "sku": "3606",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/16\" x 2.1/4\"",
+      "price": 37.8,
+      "quantity": 4,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/16\"",
+            "value": "3_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2.1/4\"",
+            "value": "2_1_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "63fdf8dfab41a208300ddfb4",
+      "sku": "3594",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/16\" x 3/4\"",
+      "price": 43.9291,
+      "quantity": 37,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/16\"",
+            "value": "3_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "3/4\"",
+            "value": "3_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "3200d189f5552cc0557fea10",
+      "sku": "3591",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/16\" x 3/8\"",
+      "price": 38.85,
+      "quantity": 5,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/16\"",
+            "value": "3_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "5ab9dc738810b35bc19cecca",
+      "sku": "3593",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/16\" x 5/8\"",
+      "price": 45.0633,
+      "quantity": 40,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/16\"",
+            "value": "3_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "5/8\"",
+            "value": "5_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "74fa8646fdec4f5611fcd88d",
+      "sku": "3595",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/16\" x 7/8\"",
+      "price": 42.1384,
+      "quantity": 16,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/16\"",
+            "value": "3_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "7/8\"",
+            "value": "7_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "2ffa03f23502ec1bb166bb0d",
+      "sku": "3648",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/8\" x 1\"",
+      "price": 47.0205,
+      "quantity": 7,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1\"",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "8a2ef331626a3361df5198ef",
+      "sku": "3652",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/8\" x 1.1/2\"",
+      "price": 45.0633,
+      "quantity": 11,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.1/2\"",
+            "value": "1_1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "cd7cd6fe24c9ac36e1372b22",
+      "sku": "3650",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/8\" x 1.1/4\"",
+      "price": 45.0622,
+      "quantity": 5,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.1/4\"",
+            "value": "1_1_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "de96efcef9968ac7f534ffc3",
+      "sku": "3654",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/8\" x 1.3/4\"",
+      "price": 38.85,
+      "quantity": 4,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.3/4\"",
+            "value": "1_3_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "26b791e7a56c3f189b4392cc",
+      "sku": "3644",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/8\" x 1/2\"",
+      "price": 45.0633,
+      "quantity": 15,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1/2\"",
+            "value": "1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "c39bcb54674f2d4fc470fa23",
+      "sku": "3658",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/8\" x 2\"",
+      "price": 37.8,
+      "quantity": 4,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2\"",
+            "value": "2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "55b11edd3127bfd2e187b4fc",
+      "sku": "3662",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/8\" x 2.1/2\"",
+      "price": 38.85,
+      "quantity": 1,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2.1/2\"",
+            "value": "2_1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "14d9bf616196b6cc75547b06",
+      "sku": "3660",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/8\" x 2.1/4\"",
+      "price": 47.0191,
+      "quantity": 10,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2.1/4\"",
+            "value": "2_1_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "811ca4355b70b9aea48a4464",
+      "sku": "3646",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/8\" x 3/4\"",
+      "price": 45.064,
+      "quantity": 13,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "3/4\"",
+            "value": "3_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "b08ea1e9c2764b40d1f5bdee",
+      "sku": "3645",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/8\" x 5/8\"",
+      "price": 47.0215,
+      "quantity": 6,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "5/8\"",
+            "value": "5_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "e82518014328630708ab4cc7",
+      "sku": "3647",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 3/8\" x 7/8\"",
+      "price": 45.0622,
+      "quantity": 2,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "7/8\"",
+            "value": "7_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "39aa202dfffd816e9a163b8c",
+      "sku": "3631",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/16\" x 1\"",
+      "price": 45.0666,
+      "quantity": 3,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/16\"",
+            "value": "5_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1\"",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "fe23fe0750b9e796df8bcda3",
+      "sku": "3635",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/16\" x 1.1/2\"",
+      "price": 47.0199,
+      "quantity": 21,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/16\"",
+            "value": "5_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.1/2\"",
+            "value": "1_1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "127143a1d2de9ff5fdcb7a94",
+      "sku": "3633",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/16\" x 1.1/4\"",
+      "price": 47.0207,
+      "quantity": 15,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/16\"",
+            "value": "5_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.1/4\"",
+            "value": "1_1_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "fc34b279716f6ef0b49e451c",
+      "sku": "3637",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/16\" x 1.3/4\"",
+      "price": 47.0154,
+      "quantity": 5,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/16\"",
+            "value": "5_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.3/4\"",
+            "value": "1_3_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "463fbc9d5b988a112f9f7bdb",
+      "sku": "3627",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/16\" x 1/2\"",
+      "price": 42,
+      "quantity": 9,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/16\"",
+            "value": "5_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1/2\"",
+            "value": "1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "98232d73e4e0606e52350715",
+      "sku": "3639",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/16\" x 2\"",
+      "price": 45.171,
+      "quantity": 4,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/16\"",
+            "value": "5_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2\"",
+            "value": "2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "85057ed94142064e71844f1c",
+      "sku": "3643",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/16\" x 2.1/2\"",
+      "price": 37.8,
+      "quantity": 5,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/16\"",
+            "value": "5_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2.1/2\"",
+            "value": "2_1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "839b56115abe49a6d418d5e4",
+      "sku": "3641",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/16\" x 2.1/4\"",
+      "price": 42.1384,
+      "quantity": 14,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/16\"",
+            "value": "5_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2.1/4\"",
+            "value": "2_1_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "49e9d69d501293fe640da9d2",
+      "sku": "3629",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/16\" x 3/4\"",
+      "price": 38,
+      "quantity": 0,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/16\"",
+            "value": "5_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "3/4\"",
+            "value": "3_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "b884a7b9156b2c1cf93ae64e",
+      "sku": "3626",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/16\" x 3/8\"",
+      "price": 47.0181,
+      "quantity": 1,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/16\"",
+            "value": "5_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "d3cdd76677d82b59161d1901",
+      "sku": "3628",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/16\" x 5/8\"",
+      "price": 47.2445,
+      "quantity": 1,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/16\"",
+            "value": "5_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "5/8\"",
+            "value": "5_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "e5ad129bf01fbc1a70d4c8d8",
+      "sku": "3630",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/16\" x 7/8\"",
+      "price": 45.0581,
+      "quantity": 2,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/16\"",
+            "value": "5_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "7/8\"",
+            "value": "7_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "1e40b728790714e34d2ec5f4",
+      "sku": "3584",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/32\" x 1\"",
+      "price": 38.85,
+      "quantity": 7,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/32\"",
+            "value": "5_32"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1\"",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "2aea6b3a8eec8bf76cbc4fe5",
+      "sku": "3588",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/32\" x 1.1/2\"",
+      "price": 37.8,
+      "quantity": 4,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/32\"",
+            "value": "5_32"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.1/2\"",
+            "value": "1_1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "cda6fd4629266e14ef98bfd1",
+      "sku": "3586",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/32\" x 1.1/4\"",
+      "price": 37.8,
+      "quantity": 5,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/32\"",
+            "value": "5_32"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.1/4\"",
+            "value": "1_1_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "1f0c8749362d5e57a3eaa6a3",
+      "sku": "3580",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/32\" x 1/2\"",
+      "price": 37.8,
+      "quantity": 4,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/32\"",
+            "value": "5_32"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1/2\"",
+            "value": "1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "c5a4c349f0198fdaedd42e67",
+      "sku": "3577",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/32\" x 1/4\"",
+      "price": 37.8,
+      "quantity": 5,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/32\"",
+            "value": "5_32"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1/4\"",
+            "value": "1_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "f29fb027ee7f1f9a65f2cf41",
+      "sku": "16846",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/32\" x 2\"",
+      "price": 37.8,
+      "quantity": 2,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/32\"",
+            "value": "5_32"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2\"",
+            "value": "2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "b6a2c1a02583d94b5cd71005",
+      "sku": "3579",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/32\" x 3/8\"",
+      "price": 37.8,
+      "quantity": 2,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/32\"",
+            "value": "5_32"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "3/8\"",
+            "value": "3_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "4a1cf74a9ef41f68b71f9b29",
+      "sku": "3578",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/32\" x 5/16\"",
+      "price": 37.8,
+      "quantity": 4,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/32\"",
+            "value": "5_32"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "5/16\"",
+            "value": "5_16"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "a0a99a61ad5c55285136888e",
+      "sku": "3581",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/32\" x 5/8\"",
+      "price": 37.8,
+      "quantity": 3,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/32\"",
+            "value": "5_32"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "5/8\"",
+            "value": "5_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "993c0a89d6a8327a204c31c7",
+      "sku": "3583",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 5/32\" x 7/8\"",
+      "price": 38.85,
+      "quantity": 3,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "5/32\"",
+            "value": "5_32"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "7/8\"",
+            "value": "7_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "94e92ecd82ff707c75266049",
+      "sku": "3667",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 7/16\" x 1\"",
+      "price": 47.0199,
+      "quantity": 5,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "7/16\"",
+            "value": "7_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1\"",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "5ccaefa0f8a0c0c101ae50b0",
+      "sku": "3671",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 7/16\" x 1.1/2\"",
+      "price": 45.0839,
+      "quantity": 0,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "7/16\"",
+            "value": "7_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.1/2\"",
+            "value": "1_1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "b0e3716829d233fa7ff71b7f",
+      "sku": "3669",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 7/16\" x 1.1/4\"",
+      "price": 43.927,
+      "quantity": 12,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "7/16\"",
+            "value": "7_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.1/4\"",
+            "value": "1_1_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "ccbbfeba82d4604734fb52a5",
+      "sku": "3673",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 7/16\" x 1.3/4\"",
+      "price": 38.85,
+      "quantity": 0,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "7/16\"",
+            "value": "7_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "1.3/4\"",
+            "value": "1_3_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "f0a863699858e263bb15a2cf",
+      "sku": "3675",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 7/16\" x 2\"",
+      "price": 45.0839,
+      "quantity": 2,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "7/16\"",
+            "value": "7_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2\"",
+            "value": "2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "d892ebacafaff6810f84cd50",
+      "sku": "3679",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 7/16\" x 2.1/2\"",
+      "price": 37.8,
+      "quantity": 5,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "7/16\"",
+            "value": "7_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2.1/2\"",
+            "value": "2_1_2"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "b199c974d800cb1604ed291f",
+      "sku": "3677",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 7/16\" x 2.1/4\"",
+      "price": 37.8,
+      "quantity": 5,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "7/16\"",
+            "value": "7_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "2.1/4\"",
+            "value": "2_1_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "6782a88365a337debc8239f9",
+      "sku": "3665",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 7/16\" x 3/4\"",
+      "price": 45.0624,
+      "quantity": 34,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "7/16\"",
+            "value": "7_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "3/4\"",
+            "value": "3_4"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "cf97241f72a9922da4183668",
+      "sku": "3664",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 7/16\" x 5/8\"",
+      "price": 37.8,
+      "quantity": 4,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "7/16\"",
+            "value": "7_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "5/8\"",
+            "value": "5_8"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "9adca712b354fa91b879680c",
+      "sku": "3666",
+      "name": "Rebite Maciço de Ferro Cabeça Redonda (por quilo) 7/16\" x 7/8\"",
+      "price": 47.0185,
+      "quantity": 7,
+      "weight": {
+        "value": 1000,
+        "unit": "g"
+      },
+      "specifications": {
+        "bitola": [
+          {
+            "text": "7/16\"",
+            "value": "7_16"
+          }
+        ],
+        "comprimento": [
+          {
+            "text": "7/8\"",
+            "value": "7_8"
+          }
+        ]
+      }
+    }
+  ]
+}

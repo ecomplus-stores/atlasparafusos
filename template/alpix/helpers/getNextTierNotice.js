@@ -1,8 +1,8 @@
 import { formatMoney } from '@ecomplus/utils'
+import unidadeDeVenda, { contar } from './unidadeDeVenda'
 import { getProgressiveDiscount, getProgressiveTiers, getProgressiveTotal } from './parseProgressiveDiscount'
 
 const toCents = value => Math.round(value * 100)
-const countPieces = n => `${n} ${n === 1 ? 'peça' : 'peças'}`
 
 /**
  * Aviso para levar a próxima faixa de quantidade
@@ -11,7 +11,8 @@ const countPieces = n => `${n} ${n === 1 ? 'peça' : 'peças'}`
  * Compara os totais em centavos, como aparecem na tela
  * @returns {Object|null} { quantity, text, isCheaper }
  */
-export default ({ price, flags, quantity, minQuantity = 1, stock }) => {
+export default ({ price, flags, quantity, minQuantity = 1, stock, unidade = unidadeDeVenda() }) => {
+  const countPieces = n => contar(n, unidade)
   if (!(quantity >= minQuantity)) return null
   const next = getProgressiveTiers(price, flags, minQuantity).find(tier => tier.quantity > quantity)
   if (!next || (typeof stock === 'number' && next.quantity > stock)) return null
@@ -22,13 +23,13 @@ export default ({ price, flags, quantity, minQuantity = 1, stock }) => {
   if (saving >= 0) {
     const text = saving > 0
       ? `Leve ${next.quantity} e pague ${formatMoney(nextTotal)}. Você economiza ${formatMoney(saving / 100)} e leva ${countPieces(missing)} a mais.`
-      : `Leve ${next.quantity} pelos mesmos ${formatMoney(nextTotal)}. São ${countPieces(missing)} a mais.`
+      : `Leve ${next.quantity} pelos mesmos ${formatMoney(nextTotal)}. ${missing === 1 ? 'É' : 'São'} ${countPieces(missing)} a mais.`
     return { quantity: next.quantity, text, isCheaper: true }
   }
 
   if (missing * 5 > next.quantity) return null
   const { type, value } = getProgressiveDiscount(flags, next.quantity)
-  const label = type === '%' ? `${value}% OFF` : `${formatMoney(value)} OFF por peça`
+  const label = type === '%' ? `${value}% OFF` : `${formatMoney(value)} OFF por ${unidade.um}`
   return {
     quantity: next.quantity,
     text: `${missing === 1 ? 'Falta' : 'Faltam'} ${countPieces(missing)} para ${label}`,

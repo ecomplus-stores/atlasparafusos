@@ -26,7 +26,7 @@ if (document.getElementById('page-products')) {
   window.addEventListener('load', function () {
     if(window.innerWidth > 990){
       var description = document.getElementById('product-description')
-      var gallery = document.getElementById('product-gallery')
+      var gallery = document.getElementById('product-gallery') || document.querySelector('.product__no-picture')
       if (description && gallery) {
         gallery.after(description)
       }

@@ -33,7 +33,7 @@
     <strong class="prices__unit">
       <small v-if="isLowestVariationPrice" class="prices__unit-from">{{ i19asOf }}</small>
       {{ formatMoney(finalPrice) }}
-      <small class="prices__unit-label">por peça</small>
+      <small class="prices__unit-label">por {{ unidade.um }}</small>
     </strong>
     <slot name="after-unit"/>
     <span

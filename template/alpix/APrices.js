@@ -17,6 +17,7 @@ import {
 
 import waitStorefrontInfo from '@ecomplus/storefront-components/src/js/helpers/wait-storefront-info'
 import { getProgressiveDiscount } from './helpers/parseProgressiveDiscount'
+import unidadeDeVenda from './helpers/unidadeDeVenda'
 
 const getPriceWithDiscount = (price, discount) => {
   const { type, value } = discount
@@ -78,6 +79,10 @@ export default {
   },
 
   computed: {
+    unidade () {
+      return unidadeDeVenda(this.product)
+    },
+
     i19asOf: () => i18n(i19asOf),
     i19from: () => i18n(i19from),
     i19interestFree: () => i18n(i19interestFree),

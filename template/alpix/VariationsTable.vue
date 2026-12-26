@@ -9,7 +9,7 @@
         <tr>
           <th scope="col">Código</th>
           <th scope="col">Medida</th>
-          <th scope="colgroup" :colspan="maxTiers">Preço da peça na compra de</th>
+          <th scope="colgroup" :colspan="maxTiers">Preço por {{ unidade.um }} na compra de</th>
           <th scope="col">Quantidade</th>
           <th scope="col">Total</th>
           <th scope="col"><span class="sr-only">Comprar</span></th>
@@ -99,6 +99,7 @@ import { formatMoney, price as getPrice, inStock as checkInStock } from '@ecompl
 import ecomCart from '@ecomplus/shopping-cart'
 import waitStorefrontInfo from '@ecomplus/storefront-components/src/js/helpers/wait-storefront-info'
 import { getDiscountedPrice, getProgressiveTiers, getProgressiveTotal } from './helpers/parseProgressiveDiscount'
+import unidadeDeVenda from './helpers/unidadeDeVenda'
 import getNextTierNotice from './helpers/getNextTierNotice'
 
 export default {
@@ -114,6 +115,10 @@ export default {
   },
 
   computed: {
+    unidade () {
+      return unidadeDeVenda(this.product)
+    },
+
     rows () {
       return this.product.variations.map(variation => {
         const id = variation._id

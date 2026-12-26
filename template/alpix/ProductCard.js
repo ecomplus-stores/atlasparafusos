@@ -24,6 +24,7 @@ import APrices from '@ecomplus/storefront-components/src/APrices.vue'
 import ecomPassport from '@ecomplus/passport-client'
 import { toggleFavorite, checkFavorite } from '@ecomplus/storefront-components/src/js/helpers/favorite-products'
 import { getProgressiveDiscount } from './helpers/parseProgressiveDiscount'
+import unidadeDeVenda from './helpers/unidadeDeVenda'
 import { comFaixasDePrevia } from './helpers/previaFaixas' // SÓ PRÉVIA
 
 const getExternalHtml = (varName, product) => {
@@ -112,6 +113,10 @@ export default {
   },
 
   computed: {
+    unidade () {
+      return unidadeDeVenda(this.body)
+    },
+
     i19addToFavorites: () => i18n(i19addToFavorites),
     i19outOfStock: () => i18n(i19outOfStock),
     i19unavailable: () => i18n(i19unavailable),

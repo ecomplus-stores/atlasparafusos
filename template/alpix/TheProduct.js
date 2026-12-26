@@ -51,6 +51,8 @@ import {
   getProgressiveTotal
 } from './helpers/parseProgressiveDiscount'
 import getNextTierNotice from './helpers/getNextTierNotice'
+import faixasDeMedida from './helpers/faixasDeMedida'
+import unidadeDeVenda, { contar, contarCurto } from './helpers/unidadeDeVenda'
 import medidaPrimeiro from './helpers/medidaPrimeiro'
 import ordemMedidas from './helpers/ordemMedidas'
 import { comEstoqueDePrevia, comFaixasDePrevia, ehPaginaDeExemplo, ehVisualTabela } from './helpers/previaFaixas' // SÓ PRÉVIA
@@ -91,6 +93,26 @@ const sanitizeProductBody = body => {
 // As opções de medida aparecem em ordem de tamanho
 const ProductVariations = {
   ...ProductVariationsBase,
+  data () {
+    return {
+      ...ProductVariationsBase.data.call(this),
+      faixas: {}
+    }
+  },
+  methods: {
+    ...ProductVariationsBase.methods,
+    faixasDe: faixasDeMedida,
+    // a faixa clicada; sem clique, a da medida escolhida; no começo, a primeira
+    faixaAberta (grid, options) {
+      if (this.faixas[grid] !== undefined) return this.faixas[grid]
+      const escolhida = this.selectedOptions[grid]
+      return Math.max(0, faixasDeMedida(options).findIndex(faixa => faixa.options.includes(escolhida)))
+    },
+    opcoesVisiveis (grid, options) {
+      const faixas = faixasDeMedida(options)
+      return faixas.length ? faixas[this.faixaAberta(grid, options)].options : options
+    }
+  },
   computed: {
     ...ProductVariationsBase.computed,
     variationsGrids () {
@@ -201,6 +223,10 @@ export default {
   },
 
   computed: {
+    unidade () {
+      return unidadeDeVenda(this.body)
+    },
+
     // Com fotos ligadas às variações, a galeria mostra só as da opção escolhida (antes, as da primeira):
     // a foto ligada e as outras do mesmo acabamento, que têm o mesmo texto alternativo
     linkedPictures () {
@@ -485,7 +511,8 @@ export default {
         flags: this.ghostProductForPrices.flags,
         quantity: this.qntToBuy,
         minQuantity: this.minQuantity,
-        stock: this.stockLimit
+        stock: this.stockLimit,
+        unidade: this.unidade
       })
     },
 
@@ -497,6 +524,8 @@ export default {
   },
 
   methods: {
+    contar,
+    contarCurto,
     getVariationsGrids,
     getSpecValueByText,
     formatMoney,

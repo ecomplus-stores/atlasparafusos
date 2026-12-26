@@ -37,9 +37,9 @@ const comFotosCorrigidas = body => {
   }
 }
 
-// Página /exemplo-autoatarraxante-panela: os dados vêm na própria página, não da loja
+// Páginas /exemplo-...: os dados vêm na própria página, não da loja
 export const ehPaginaDeExemplo = id => typeof window === 'object' &&
-  window.location.hostname === 'localhost' && id === 'e0000000000000000000000f'
+  window.location.hostname === 'localhost' && /^e0{20}/.test(id)
 
 export const comEstoqueDePrevia = body => {
   const ehLocal = typeof window === 'object' && window.location.hostname === 'localhost'

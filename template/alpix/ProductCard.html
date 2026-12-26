@@ -247,7 +247,7 @@
                 :class="{ 'is-active': tableQty >= tier.quantity }"
               >
                 <span class="progressive-discount-table__qty">
-                  {{ tier.quantity === 1 ? 'Peça Avulsa' : tier.quantity + '+ un.' }}
+                  {{ tier.quantity === 1 ? (unidade.ehPeca ? 'Peça Avulsa' : `1 ${unidade.um}`) : `${tier.quantity}+ ${unidade.curta}` }}
                 </span>
                 <strong class="progressive-discount-table__value">
                   {{ formatMoney(tier.price) }}
@@ -271,7 +271,7 @@
               <div class="product-card__price-display">
                 <div class="product-card__unit-price">
                   <small v-if="isFromTablePrice" class="product-card__from-label">a partir de</small>
-                  {{ formatMoney(currentTablePrice) }} /un.
+                  {{ formatMoney(currentTablePrice) }} /{{ unidade.ehPeca ? 'un.' : unidade.um }}
                 </div>
                 <div class="product-card__total-price">
                   Total: {{ formatMoney(currentTableTotal) }}
