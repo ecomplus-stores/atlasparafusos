@@ -42,11 +42,11 @@
             },
             {
               "nome": "Chata",
-              "link": ""
+              "link": "/parafuso-allen-cabeca-chata"
             },
             {
               "nome": "Abaulada",
-              "link": ""
+              "link": "/parafuso-allen-cabeca-abaulada"
             },
             {
               "nome": "Sem cabeça",
@@ -64,19 +64,19 @@
           "itens": [
             {
               "nome": "Rosca máquina",
-              "link": ""
+              "link": "/parafuso-rosca-maquina"
             },
             {
               "nome": "Autoatarraxante",
-              "link": ""
+              "link": "/parafuso-autoatarraxante"
             },
             {
               "nome": "Chipboard",
-              "link": ""
+              "link": "/parafuso-chipboard"
             },
             {
               "nome": "Inox",
-              "link": ""
+              "link": "/parafuso-fenda-phillips-inox"
             }
           ]
         },
@@ -91,7 +91,7 @@
             },
             {
               "nome": "Telha",
-              "link": ""
+              "link": "/parafuso-para-telha"
             },
             {
               "nome": "Rosca soberba",
@@ -172,7 +172,7 @@
         },
         {
           "nome": "Vedação (cobre, alumínio e fibra)",
-          "link": "/arruela-de-cobre"
+          "link": "/arruela-de-vedacao"
         },
         {
           "nome": "Encosto e ajuste",
@@ -180,7 +180,7 @@
         },
         {
           "nome": "Inox",
-          "link": ""
+          "link": "/arruela-inox"
         }
       ]
     },
@@ -211,10 +211,6 @@
         {
           "nome": "Rosca postiça",
           "link": "/rosca-postica-suplemento"
-        },
-        {
-          "nome": "Molas",
-          "link": ""
         },
         {
           "nome": "Graxeiras",
@@ -248,7 +244,7 @@
         },
         {
           "nome": "Mola",
-          "link": ""
+          "link": "/abracadeira-tipo-mola"
         },
         {
           "nome": "Borracha",
@@ -272,7 +268,7 @@
         },
         {
           "nome": "Bico injetor",
-          "link": ""
+          "link": "/abracadeira-bico-injetor"
         }
       ]
     },
@@ -286,7 +282,7 @@
         },
         {
           "nome": "Cabeçote e motor",
-          "link": "/parafusos-de-cabecote"
+          "link": "/cabecote-e-motor"
         },
         {
           "nome": "Prisioneiros",
@@ -298,15 +294,31 @@
         },
         {
           "nome": "Cardan e suspensão",
-          "link": "/parafuso-cardan"
+          "link": "/cardan-e-suspensao"
         },
         {
           "nome": "Freio e sangria",
-          "link": "/sangrias"
+          "link": "/freio-e-sangria"
         },
         {
           "nome": "Presilhas e terminais",
           "link": "/terminais-articulados"
+        },
+        {
+          "nome": "Bateria e partida",
+          "link": "/bateria-e-partida"
+        },
+        {
+          "nome": "Carroceria e engate",
+          "link": "/carroceria-e-engate"
+        },
+        {
+          "nome": "Mangueiras e combustível",
+          "link": "/mangueiras-e-combustivel"
+        },
+        {
+          "nome": "Limpeza e cuidados",
+          "link": "/cuidados-automotivos"
         }
       ]
     },
@@ -337,7 +349,7 @@
             },
             {
               "nome": "Discos diamantados",
-              "link": ""
+              "link": "/discos-diamantados"
             },
             {
               "nome": "Discos de serra",
@@ -349,7 +361,7 @@
             },
             {
               "nome": "Rebolos e pontas montadas",
-              "link": "/ponta-montada"
+              "link": "/rebolos-e-pontas-montadas"
             },
             {
               "nome": "Escovas de aço",
@@ -372,11 +384,11 @@
             },
             {
               "nome": "Autocentrantes",
-              "link": ""
+              "link": "/brocas-autocentrantes"
             },
             {
               "nome": "Escalonadas",
-              "link": ""
+              "link": "/brocas-escalonadas"
             },
             {
               "nome": "Concreto e vídea",
@@ -403,11 +415,11 @@
           "itens": [
             {
               "nome": "Isolante",
-              "link": ""
+              "link": "/fita-isolante"
             },
             {
               "nome": "Crepe",
-              "link": ""
+              "link": "/fita-crepe"
             },
             {
               "nome": "Dupla face",
@@ -415,15 +427,15 @@
             },
             {
               "nome": "Veda rosca",
-              "link": ""
+              "link": "/fita-veda-rosca"
             },
             {
               "nome": "Embalagem",
-              "link": ""
+              "link": "/fita-de-embalagem"
             },
             {
               "nome": "Manta e tapa goteira",
-              "link": ""
+              "link": "/manta-e-tapa-goteira"
             }
           ]
         },
@@ -438,7 +450,7 @@
             },
             {
               "nome": "Cossinetes",
-              "link": ""
+              "link": "/cossinetes"
             },
             {
               "nome": "Fresas",
@@ -446,7 +458,7 @@
             },
             {
               "nome": "Limas rotativas",
-              "link": ""
+              "link": "/limas-rotativas"
             },
             {
               "nome": "Insertos e pastilhas",
@@ -458,7 +470,7 @@
             },
             {
               "nome": "Pinças e mandris",
-              "link": ""
+              "link": "/pincas-e-mandris"
             },
             {
               "nome": "Reparo de rosca",
@@ -477,11 +489,11 @@
             },
             {
               "nome": "Arame e varetas",
-              "link": "/mig"
+              "link": "/arame-e-varetas-de-solda"
             },
             {
               "nome": "Tochas, bicos e bocais",
-              "link": ""
+              "link": "/tochas-bicos-e-bocais"
             },
             {
               "nome": "Maçaricos e reguladores",
@@ -489,15 +501,15 @@
             },
             {
               "nome": "Porta-eletrodos e garras",
-              "link": "/porta-eletrodo"
+              "link": "/acessorios"
             },
             {
               "nome": "Estanho",
-              "link": ""
+              "link": "/estanho-para-solda"
             },
             {
               "nome": "Tungstênio",
-              "link": "/tig"
+              "link": "/eletrodo-de-tungstenio"
             },
             {
               "nome": "Antirrespingo e pastas",
@@ -516,27 +528,27 @@
             },
             {
               "nome": "Tintas, primer e catalisador",
-              "link": ""
+              "link": "/tintas-primer-e-catalisador"
             },
             {
               "nome": "Thinner e solventes",
-              "link": ""
+              "link": "/thinner-e-solventes"
             },
             {
               "nome": "Marcadores",
-              "link": ""
+              "link": "/marcadores"
             },
             {
               "nome": "Graxas e vaselina",
-              "link": "/graxas"
+              "link": "/graxas-e-vaselina"
             },
             {
               "nome": "Óleos e aditivos",
-              "link": "/oleo-automotivo"
+              "link": "/oleos-e-aditivos"
             },
             {
               "nome": "Desengripantes",
-              "link": ""
+              "link": "/desengripantes"
             },
             {
               "nome": "Limpeza e ferrugem",
@@ -551,7 +563,7 @@
           "itens": [
             {
               "nome": "Trava rosca",
-              "link": ""
+              "link": "/trava-rosca"
             },
             {
               "nome": "Silicones",
@@ -559,11 +571,11 @@
             },
             {
               "nome": "PU e espuma",
-              "link": ""
+              "link": "/pu-e-espuma"
             },
             {
               "nome": "Epóxi e massas",
-              "link": ""
+              "link": "/epoxi-e-massas"
             },
             {
               "nome": "Colas e adesivos",
@@ -571,7 +583,7 @@
             },
             {
               "nome": "Veda juntas e calhas",
-              "link": ""
+              "link": "/veda-juntas-e-calhas"
             }
           ]
         }
@@ -584,7 +596,7 @@
       "itens": [
         {
           "nome": "Chaves",
-          "link": ""
+          "link": "/chaves"
         },
         {
           "nome": "Soquetes e catracas",
@@ -613,12 +625,20 @@
         {
           "nome": "Organização",
           "link": "/organizadores"
+        },
+        {
+          "nome": "Oficina mecânica",
+          "link": "/oficina-mecanica"
+        },
+        {
+          "nome": "Lubrificação e abastecimento",
+          "link": "/lubrificacao-e-abastecimento"
+        },
+        {
+          "nome": "Macacos e elevação",
+          "link": "/elevacao"
         }
       ]
-    },
-    {
-      "nome": "Promoções",
-      "link": "/promocao"
     }
   ],
   "outros": [
@@ -686,12 +706,12 @@
         },
         {
           "nome": "Chata",
-          "link": "",
+          "link": "/parafuso-allen-cabeca-chata",
           "foto": "https://cdn.awsli.com.br/1845/1845490/produto/222572991f512ba1420.jpg"
         },
         {
           "nome": "Abaulada",
-          "link": "",
+          "link": "/parafuso-allen-cabeca-abaulada",
           "foto": "https://cdn.awsli.com.br/1845/1845490/produto/222574071345661eec4.jpg"
         },
         {
@@ -713,19 +733,19 @@
       "modelos": [
         {
           "nome": "Rosca máquina",
-          "link": ""
+          "link": "/parafuso-rosca-maquina"
         },
         {
           "nome": "Autoatarraxante",
-          "link": ""
+          "link": "/parafuso-autoatarraxante"
         },
         {
           "nome": "Chipboard",
-          "link": ""
+          "link": "/parafuso-chipboard"
         },
         {
           "nome": "Inox",
-          "link": ""
+          "link": "/parafuso-fenda-phillips-inox"
         }
       ]
     },
@@ -808,7 +828,7 @@
         },
         {
           "nome": "Vedação (cobre, alumínio e fibra)",
-          "link": "/arruela-de-cobre"
+          "link": "/arruela-de-vedacao"
         },
         {
           "nome": "Encosto e ajuste",
@@ -816,7 +836,7 @@
         },
         {
           "nome": "Inox",
-          "link": ""
+          "link": "/arruela-inox"
         }
       ]
     },
@@ -847,7 +867,7 @@
         },
         {
           "nome": "Mola",
-          "link": ""
+          "link": "/abracadeira-tipo-mola"
         },
         {
           "nome": "Borracha",
@@ -875,7 +895,7 @@
         },
         {
           "nome": "Bico injetor",
-          "link": ""
+          "link": "/abracadeira-bico-injetor"
         }
       ]
     },
