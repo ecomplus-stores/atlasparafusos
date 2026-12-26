@@ -113,16 +113,9 @@
           </div>
 
           <template v-else>
-            <variations-table
-              v-if="hasVariationsTable"
-              :product="body"
-              :selected-id="selectedVariationId"
-              @select="selectTableRow"
-              @buy="buyTableRow"
-            />
             <slot
               name="variations"
-              v-if="hasVariations && !hasVariationsTable"
+              v-if="hasVariations"
             >
               <product-variations
                 ref="variations"
@@ -169,7 +162,7 @@
             </slot>
 
             <div
-              v-if="!hasVariationsTable && (progressiveTiers.length || isWaitingVariationForTiers)"
+              v-if="progressiveTiers.length || isWaitingVariationForTiers"
               class="product__tiers"
               role="group"
               aria-label="Preço por quantidade"
@@ -217,7 +210,6 @@
             </div>
 
             <slot
-              v-if="!hasVariationsTable"
               name="prices"
             >
               <div class="product__prices">
@@ -297,7 +289,7 @@
               </slot>
             </div>
 
-            <template v-else-if="!hasVariationsTable">
+            <template v-else>
               <div
                 v-if="!isVariationInStock"
                 class="product__out-of-stock"

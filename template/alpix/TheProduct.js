@@ -55,8 +55,6 @@ import faixasDeMedida from './helpers/faixasDeMedida'
 import unidadeDeVenda, { contar, contarCurto } from './helpers/unidadeDeVenda'
 import medidaPrimeiro from './helpers/medidaPrimeiro'
 import ordemMedidas from './helpers/ordemMedidas'
-import { comEstoqueDePrevia, comFaixasDePrevia, ehPaginaDeExemplo, ehVisualTabela } from './helpers/previaFaixas' // SÓ PRÉVIA
-import VariationsTable from './VariationsTable.vue'
 import { Portal } from '@linusborg/vue-simple-portal'
 import ALink from '@ecomplus/storefront-components/src/ALink.vue'
 import AAlert from '@ecomplus/storefront-components/src/AAlert.vue'
@@ -133,7 +131,6 @@ export default {
     AShare,
     KitProductVariations,
     ProductVariations,
-    VariationsTable,
     ProductGallery,
     QuantitySelector,
     ShippingCalculator,
@@ -217,8 +214,7 @@ export default {
       kitItems: [],
       localHasQuantitySelector: false,
       currentTimer: null,
-      hasMaxQuantityAlert: false,
-      isTableView: ehVisualTabela() // SÓ PRÉVIA
+      hasMaxQuantityAlert: false
     }
   },
 
@@ -461,20 +457,12 @@ export default {
       return getProgressiveDiscount(flags, this.qntToBuy)
     },
 
-    hasVariationsTable () {
-      return this.isTableView && !this.isQuickview && !this.isKit && !!this.hasVariations &&
-        !this.body.customizations &&
-        this.body.variations.some(variation => {
-          return getProgressiveTiers(getPrice(variation), variation.flags || this.body.flags).length
-        })
-    },
-
     minQuantity () {
       return this.body.min_quantity || 1
     },
 
     hasBuyBar () {
-      return !this.isQuickview && !this.isKit && !this.hasVariationsTable && this.hasBuyButton &&
+      return !this.isQuickview && !this.isKit && this.hasBuyButton &&
         !!this.body.available && this.isInStock && this.isVariationInStock &&
         !(this.isWithoutPrice && !this.hasVariations)
     },
@@ -531,7 +519,7 @@ export default {
     formatMoney,
 
     setBody (data) {
-      data = medidaPrimeiro(comEstoqueDePrevia(comFaixasDePrevia(data))) // SÓ PRÉVIA: os dois de dentro
+      data = medidaPrimeiro(data)
       this.body = {
         ...data,
         
@@ -543,10 +531,6 @@ export default {
 
     fetchProduct (isRetry = false) {
       const { productId } = this
-      if (ehPaginaDeExemplo(productId)) { // SÓ PRÉVIA
-        this.setBody(getContextBody())
-        return Promise.resolve()
-      }
       return store({
         url: `/products/${productId}.json`,
         axiosConfig: {
@@ -740,22 +724,6 @@ export default {
       this.isOnCart = true
     },
 
-    selectTableRow ({ variationId, quantity, price }) {
-      this.selectedVariationId = variationId
-      this.qntToBuy = quantity
-      this.fixedPrice = price
-    },
-
-    buyTableRow ({ variationId, quantity }) {
-      const product = sanitizeProductBody(this.body)
-      this.$emit('buy', { product, variationId, customizations: [] })
-      if (this.canAddToCart) {
-        // o preço cheio vai para o carrinho, que aplica a faixa pelas flags da variação
-        ecomCart.addProduct(product, variationId, quantity)
-      }
-      this.isOnCart = true
-    },
-
     buyOrScroll () {
       if (this.hasVariations || this.isKit) {
         scrollToElement(this.$refs.actions)
@@ -897,7 +865,7 @@ export default {
       this.qntToBuy = Math.max(this.qntToBuy, this.minQuantity)
     }
     if (this.product) {
-      this.body = medidaPrimeiro(comEstoqueDePrevia(comFaixasDePrevia(this.product))) // SÓ PRÉVIA: os dois de dentro
+      this.body = medidaPrimeiro(this.product)
       if (this.isSSR) {
         this.fetchProduct().then(presetQntToBuy)
       } else {

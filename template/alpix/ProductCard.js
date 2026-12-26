@@ -25,7 +25,6 @@ import ecomPassport from '@ecomplus/passport-client'
 import { toggleFavorite, checkFavorite } from '@ecomplus/storefront-components/src/js/helpers/favorite-products'
 import { getProgressiveDiscount } from './helpers/parseProgressiveDiscount'
 import unidadeDeVenda from './helpers/unidadeDeVenda'
-import { comFaixasDePrevia } from './helpers/previaFaixas' // SÓ PRÉVIA
 
 const getExternalHtml = (varName, product) => {
   if (typeof window === 'object') {
@@ -305,7 +304,7 @@ export default {
 
   methods: {
     setBody (data) {
-      this.body = Object.assign({}, comFaixasDePrevia(data)) // SÓ PRÉVIA
+      this.body = Object.assign({}, data)
       delete this.body.body_html
       delete this.body.body_text
       delete this.body.inventory_records
