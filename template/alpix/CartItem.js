@@ -1,12 +1,19 @@
 import CartItemMixin from '@ecomplus/storefront-components/src/js/CartItem.js'
 import { gridTitle as getGridTitle } from '@ecomplus/utils'
 import { getProgressiveDiscount } from './helpers/parseProgressiveDiscount'
+import unidadeDeVenda from './helpers/unidadeDeVenda'
 
 export default {
   ...CartItemMixin,
 
   computed: {
     ...CartItemMixin.computed,
+
+    // só o texto depois do preço: "/un", "/kg", "/par"
+    siglaUnidade () {
+      const { um, varios, curta, ehPeca } = unidadeDeVenda(this.item)
+      return ehPeca ? 'un' : curta === varios ? um : curta
+    },
 
     progressiveDiscount () {
       const flags = this.item.flags

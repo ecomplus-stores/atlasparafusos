@@ -137,7 +137,7 @@
               <strong class="cart-item__price-un--discounted">{{ formatMoney(discountedUnitPrice) }}</strong>
             </template>
             <template v-else>{{ formatMoney(price) }}</template>
-            <small>/un</small>
+            <small>/{{ siglaUnidade }}</small>
           </div>
 
           <div class="d-flex align-items-center">
@@ -152,9 +152,9 @@
             class="cart-item__discount-block"
             :class="{ 'is-active': quantity >= flag.quantity }"
           >
-            <span class="cart-item__discount-block__qty">+{{ flag.quantity }}/un</span>
+            <span class="cart-item__discount-block__qty">+{{ flag.quantity }}/{{ siglaUnidade }}</span>
             <strong class="cart-item__discount-block__value">
-              {{ formatMoney(flag.price) }}/un
+              {{ formatMoney(flag.price) }}/{{ siglaUnidade }}
             </strong>
             
           </div>
