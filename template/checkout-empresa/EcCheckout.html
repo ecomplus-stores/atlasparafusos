@@ -141,9 +141,11 @@
                   :class="shownCheckoutStep !== 2 ? 'd-none d-md-block' : null"
                 >
                   <div
-                    v-if="mustAcceptCompanyTerms"
-                    class="checkout__company-aware alert alert-warning"
+                    v-if="canAcceptCompanyTerms"
+                    class="checkout__company-aware"
+                    :class="{ 'checkout__company-aware--accepted': isCompanyAware }"
                   >
+                    <strong>Desconto de 7% para empresa</strong>
                     <div class="custom-control custom-checkbox">
                       <input
                         type="checkbox"
@@ -155,15 +157,16 @@
                         {{ companyAwareText }}
                       </label>
                     </div>
-                    <small v-if="!isCompanyAware" class="d-block mt-2">
-                      Marque a caixa para ver as formas de pagamento.
+                    <small v-if="!isCompanyAware" class="d-block">
+                      Sem marcar, a compra segue pelo preço normal, sem os 7%.
                     </small>
                   </div>
                   <div
                     v-else-if="isCompany"
-                    class="checkout__company-inscription alert alert-info"
+                    class="checkout__company-inscription"
                   >
-                    Para comprar com preço de empresa, informe a inscrição estadual no cadastro.
+                    <strong>Desconto de 7% para empresa</strong>
+                    Para receber o desconto, informe a inscrição estadual no cadastro.
                     <button
                       type="button"
                       class="btn btn-sm btn-secondary d-block mt-2"
@@ -174,7 +177,6 @@
                   </div>
 
                   <payment-methods
-                    v-if="canPay"
                     :key="paymentsListKey"
                     :amount="paymentAmount"
                     :customer="localCustomer"
@@ -195,6 +197,8 @@
           </div>
 
           <discount-applier
+            :key="`discount-${isCompanyAware}`"
+            :has-coupon-input="!isCompanyAware"
             v-if="canHideSummary && enabledCheckoutStep > 1"
             class="checkout__discount mt-4"
             :amount="amount"
@@ -247,6 +251,8 @@
 
               <template v-if="enabledCheckoutStep > 1">
                 <discount-applier
+                  :key="`discount-${isCompanyAware}`"
+                  :has-coupon-input="!isCompanyAware"
                   class="checkout__discount"
                   :amount="amount"
                   :coupon-code.sync="localDiscountCoupon"

@@ -1,7 +1,11 @@
 // Regras da compra com CNPJ na tela de fechamento.
 // O desconto em si é decidido no servidor; aqui é só o aviso e a ciência do cliente.
 
-const TEXTO_CIENTE = 'Estou ciente de que, se o CNPJ ou a inscrição estadual não forem válidos e ativos, a compra será cancelada e o valor pago será devolvido.'
+// Vai no campo de cupom do pedido: é o único caminho para o aceite chegar ao servidor que faz a conta.
+// Tem de ser igual a "codigo_ciente" na configuração do aplicativo de desconto.
+const CODIGO_CIENTE = 'CIENTE-EMPRESA'
+
+const TEXTO_CIENTE = 'Quero o desconto e estou ciente de que, se o CNPJ ou a inscrição estadual não forem válidos e ativos, a compra será cancelada e o valor pago será devolvido.'
 
 const MARCA = '[Ciente CNPJ/IE'
 const LIMITE_OBSERVACAO = 255
@@ -42,6 +46,7 @@ const comCiencia = (observacao, data = new Date()) => {
 }
 
 export {
+  CODIGO_CIENTE,
   TEXTO_CIENTE,
   ehEmpresa,
   temInscricaoEstadual,
