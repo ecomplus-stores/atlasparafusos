@@ -23,6 +23,8 @@ module.exports = () => ({
         './html/ProductVariations.html': path.resolve(__dirname, 'template/alpix/ProductVariations.html'),
          './html/InstantSearch.html': path.resolve(__dirname, 'template/alpix/InstantSearch.html'),
         './js/InstantSearch.js': path.resolve(__dirname, 'template/alpix/InstantSearch.js'),
+        './html/EcCheckout.html': path.resolve(__dirname, 'template/checkout-empresa/EcCheckout.html'),
+        './js/EcCheckout.js': path.resolve(__dirname, 'template/checkout-empresa/EcCheckout.js'),
         './html/EcSummary.html': path.resolve(__dirname, 'template/alpix/EcSummary.html'),
         // './js/EcSummary.js': path.resolve(__dirname, 'template/alpix/EcSummary.js'),
         // './html/EcCheckout.html': path.resolve(__dirname, 'template/alpix/EcCheckout.html'),   
