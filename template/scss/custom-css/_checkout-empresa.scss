@@ -1,6 +1,191 @@
-// Caixa de ciente da compra com CNPJ, no fechamento.
-// Mesmas cores da faixa de desconto escolhida na página do produto.
-.checkout__company-aware,
+// Preço de empresa no fechamento. Vermelho da marca no título e verde do site na economia.
+.company-offer {
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid #d41217;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .122);
+  color: #333;
+
+  &__loading {
+    margin: 0;
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+
+  &__header {
+    padding: .75rem 1rem;
+    background: #d41217;
+    color: #fff;
+
+    strong {
+      display: block;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    span {
+      font-size: .875rem;
+    }
+  }
+
+  &__prices {
+    padding: 1rem 1rem .75rem;
+  }
+
+  &__normal {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    color: #666;
+
+    s {
+      font-size: 1.125rem;
+    }
+  }
+
+  &__company {
+    margin-top: .5rem;
+
+    > span {
+      display: block;
+      font-weight: 700;
+    }
+
+    > strong {
+      display: inline-block;
+      color: #1a1a1a;
+      font-size: 2.5rem;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      white-space: nowrap;
+    }
+
+    > small {
+      display: block;
+      color: #333;
+      font-size: 1rem;
+    }
+  }
+
+  &__saving {
+    margin-top: .75rem;
+    padding: .5rem .75rem;
+    background: #00803e;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 1rem;
+    text-align: center;
+
+    strong {
+      font-size: 1.25rem;
+      white-space: nowrap;
+    }
+  }
+
+  &__accept {
+    margin: 0 1rem;
+    padding: .75rem 0 .75rem 2.25rem;
+    border-top: 1px solid #e0e0e0;
+
+    .custom-control-label {
+      cursor: pointer;
+
+      &::before,
+      &::after {
+        top: 0;
+        left: -2.25rem;
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+
+      strong {
+        display: block;
+        color: #1a1a1a;
+        font-size: 1.0625rem;
+      }
+
+      span {
+        display: block;
+        margin-top: .25rem;
+        font-size: .8125rem;
+        line-height: 1.4;
+      }
+    }
+
+    .custom-control-input:checked ~ .custom-control-label::before {
+      background-color: #00803e;
+      border-color: #00803e;
+    }
+
+    .custom-control-input:focus ~ .custom-control-label::before {
+      border-color: #00803e;
+      box-shadow: 0 0 0 .2rem rgba(0, 128, 62, .3);
+    }
+  }
+
+  &__skip {
+    margin: 0;
+    padding: 0 1rem .75rem 3.25rem;
+    color: #666;
+    font-size: .8125rem;
+  }
+
+  &--accepted {
+    border-color: #00803e;
+
+    .company-offer__header {
+      background: #00803e;
+    }
+  }
+
+  @media (min-width: 768px) {
+    &--wide {
+      .company-offer__header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+
+      .company-offer__prices {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .company-offer__normal {
+        display: block;
+
+        s {
+          display: block;
+          font-size: 1.5rem;
+        }
+      }
+
+      .company-offer__company {
+        margin-top: 0;
+
+        > strong {
+          font-size: 3rem;
+        }
+      }
+
+      .company-offer__saving {
+        margin-top: 0;
+        padding: .75rem 1.25rem;
+
+        strong {
+          display: block;
+          font-size: 1.75rem;
+          line-height: 1.2;
+        }
+      }
+    }
+  }
+}
+
 .checkout__company-inscription {
   margin-bottom: 1rem;
   padding: 1rem;
@@ -8,40 +193,20 @@
   border: 1px solid #e0e0e0;
   border-radius: 6px;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .122);
-  color: #333;
 
   strong {
     display: block;
     margin-bottom: .5rem;
-    color: #1a1a1a;
-  }
-
-  small {
-    margin-top: .5rem;
-    color: #666;
   }
 }
 
-.checkout__company-aware {
-  transition: background-color .2s, border-color .2s;
+// O desconto no resumo da compra aparecia do mesmo tamanho do frete.
+.checkout .summary__amount__row[data-discount] {
+  color: #00803e;
+  font-size: 1.125rem;
+  font-weight: 700;
 
-  &--accepted {
-    background: #fff5f5;
-    border-color: #d41217;
-  }
-
-  .custom-control-label {
-    font-size: .875rem;
-    cursor: pointer;
-  }
-
-  .custom-control-input:checked ~ .custom-control-label::before {
-    background-color: #d41217;
-    border-color: #d41217;
-  }
-
-  .custom-control-input:focus ~ .custom-control-label::before {
-    border-color: #d41217;
-    box-shadow: 0 0 0 .2rem rgba(212, 18, 23, .25);
+  > div::before {
+    content: '- ';
   }
 }

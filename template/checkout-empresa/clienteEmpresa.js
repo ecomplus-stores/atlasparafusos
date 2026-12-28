@@ -5,7 +5,7 @@
 // Tem de ser igual a "codigo_ciente" na configuração do aplicativo de desconto.
 const CODIGO_CIENTE = 'CIENTE-EMPRESA'
 
-const TEXTO_CIENTE = 'Quero o desconto e estou ciente de que, se o CNPJ ou a inscrição estadual não forem válidos e ativos, a compra será cancelada e o valor pago será devolvido.'
+const TEXTO_CIENTE = 'Estou ciente de que, se o CNPJ ou a inscrição estadual não forem válidos e ativos, a compra será cancelada e o valor pago será devolvido.'
 
 const MARCA = '[Ciente CNPJ/IE'
 const LIMITE_OBSERVACAO = 255

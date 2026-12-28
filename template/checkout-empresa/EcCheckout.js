@@ -2,21 +2,24 @@
 import padrao from '@ecomplus/storefront-app/src/components/js/EcCheckout.js'
 import {
   CODIGO_CIENTE,
-  TEXTO_CIENTE,
   ehEmpresa,
   temInscricaoEstadual,
   chaveDaEmpresa,
   semCiencia,
   comCiencia
 } from './clienteEmpresa'
+import OfertaEmpresa from './OfertaEmpresa.vue'
 
 export default {
   ...padrao,
 
+  components: {
+    ...padrao.components,
+    OfertaEmpresa
+  },
+
   computed: {
     ...padrao.computed,
-
-    companyAwareText: () => TEXTO_CIENTE,
 
     isCompany () {
       return ehEmpresa(this.customer)
@@ -37,6 +40,11 @@ export default {
 
     companyKey () {
       return chaveDaEmpresa(this.customer)
+    },
+
+    paymentsListKey () {
+      // Sem isto, marcar a caixa desfaz a forma de pagamento já escolhida.
+      return padrao.computed.paymentsListKey.call(this).replace(`-${CODIGO_CIENTE}`, '')
     },
 
     localNotes: {
