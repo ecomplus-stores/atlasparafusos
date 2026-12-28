@@ -1,10 +1,16 @@
 import { i19discount } from '@ecomplus/i18n'
 import { i18n } from '@ecomplus/utils'
 import CartQuickviewMixin from '@ecomplus/storefront-components/src/js/CartQuickview.js'
+import CarrinhoEmpresa from '../checkout-empresa/CarrinhoEmpresa.vue'
 import { getProgressiveDiscount } from './helpers/parseProgressiveDiscount'
 
 export default {
   ...CartQuickviewMixin,
+
+  components: {
+    ...CartQuickviewMixin.components,
+    CarrinhoEmpresa
+  },
 
   computed: {
     ...CartQuickviewMixin.computed,

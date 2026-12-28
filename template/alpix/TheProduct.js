@@ -451,16 +451,6 @@ export default {
       return false
     },
 
-    progressiveDiscountData () {
-      // Retorna os dados brutos do desconto progressivo para uso no template
-      const flags = this.selectedVariationId 
-        ? (this.selectedVariation.flags || this.body.flags)
-        : this.body.flags
-      
-      if (!flags || !this.qntToBuy) return null
-      return getProgressiveDiscount(flags, this.qntToBuy)
-    },
-
     minQuantity () {
       return this.body.min_quantity || 1
     },

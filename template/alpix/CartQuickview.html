@@ -112,6 +112,12 @@
             </div>
           </div>
 
+          <carrinho-empresa
+            v-if="isVisible"
+            :items="cart.items"
+            :subtotal="cart.subtotal"
+          />
+
           <a-link
             class="minicart__btn-checkout btn btn-block btn-primary"
             role="button"

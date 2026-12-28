@@ -52,9 +52,8 @@
 
 <script>
 import { formatMoney } from '@ecomplus/utils'
-import { modules } from '@ecomplus/client'
 import { CODIGO_CIENTE, TEXTO_CIENTE } from './clienteEmpresa'
-import { descontoDaResposta, montarOferta } from './ofertaEmpresa'
+import { buscarDesconto, montarOferta } from './ofertaEmpresa'
 
 export default {
   name: 'OfertaEmpresa',
@@ -102,20 +101,8 @@ export default {
     formatMoney,
 
     fetchDiscount (coupon) {
-      const { _id, display_name: name, doc_number: doc } = this.customer
-      const customer = { doc_number: doc }
-      if (_id) customer._id = _id
-      if (name) customer.display_name = name
-      const { subtotal, freight } = this.amount
-      const data = {
-        ...this.modulesPayload,
-        amount: { subtotal, freight, total: subtotal + freight },
-        items: this.items,
-        customer
-      }
-      if (coupon) data.discount_coupon = coupon
-      return modules({ url: '/apply_discount.json', method: 'POST', data })
-        .then(({ data }) => descontoDaResposta(data.result))
+      const { customer, items, amount, modulesPayload } = this
+      return buscarDesconto({ coupon, customer, items, amount, modulesPayload })
     },
 
     async updateOffer () {

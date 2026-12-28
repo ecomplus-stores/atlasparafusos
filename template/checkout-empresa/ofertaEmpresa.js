@@ -1,3 +1,5 @@
+import { modules } from '@ecomplus/client'
+
 // Compara o total da compra com e sem o desconto de empresa.
 // Os dois descontos vêm do servidor; aqui só se repete a soma que a loja faz no fechamento.
 
@@ -8,6 +10,24 @@ const descontoDaResposta = (resultado = []) => resultado.reduce((maior, { valida
   const valor = regra && regra.extra_discount ? regra.extra_discount.value : 0
   return valor > maior ? valor : maior
 }, 0)
+
+// Com o código de aceite, o servidor soma o desconto de empresa; sem ele, só o de quantidade.
+const buscarDesconto = ({ coupon, customer, items, amount, modulesPayload }) => {
+  const { _id, display_name: name, doc_number: doc } = customer
+  const comprador = { doc_number: doc }
+  if (_id) comprador._id = _id
+  if (name) comprador.display_name = name
+  const { subtotal, freight } = amount
+  const data = {
+    ...modulesPayload,
+    amount: { subtotal, freight, total: subtotal + freight },
+    items,
+    customer: comprador
+  }
+  if (coupon) data.discount_coupon = coupon
+  return modules({ url: '/apply_discount.json', method: 'POST', data })
+    .then(({ data }) => descontoDaResposta(data.result))
+}
 
 const totalComDesconto = (amount, desconto, forma) => {
   const total = centavos((amount.subtotal || 0) + (amount.freight || 0) - desconto)
@@ -60,4 +80,4 @@ const montarOferta = ({ amount, descontoNormal, descontoEmpresa, formas = [], es
   }
 }
 
-export { descontoDaResposta, montarOferta }
+export { buscarDesconto, descontoDaResposta, montarOferta }

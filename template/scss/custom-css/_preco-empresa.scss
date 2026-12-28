@@ -73,3 +73,29 @@
     }
   }
 }
+
+// O mesmo preço no carrinho e no carrinho lateral.
+.company-cart {
+  margin: .75rem 0;
+  padding: .75rem .875rem;
+  background: #00803e;
+  border-radius: 6px;
+  color: #fff;
+  line-height: 1.35;
+
+  > span {
+    display: block;
+  }
+
+  > strong {
+    display: block;
+    font-size: 2rem;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+  }
+
+  > p {
+    margin: .375rem 0 0;
+    font-size: .875rem;
+  }
+}
