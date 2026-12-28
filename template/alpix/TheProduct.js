@@ -67,6 +67,7 @@ import ProductGallery from '@ecomplus/storefront-components/src/ProductGallery.v
 import QuantitySelector from '@ecomplus/storefront-components/src/QuantitySelector.vue'
 import ShippingCalculator from '@ecomplus/storefront-components/src/ShippingCalculator.vue'
 import PaymentOption from '@ecomplus/storefront-components/src/PaymentOption.vue'
+import PrecoEmpresa from '../checkout-empresa/PrecoEmpresa.vue'
 import ecomPassport from '@ecomplus/passport-client'
 import { toggleFavorite, checkFavorite } from '@ecomplus/storefront-components/src/js/helpers/favorite-products'
 
@@ -134,7 +135,8 @@ export default {
     ProductGallery,
     QuantitySelector,
     ShippingCalculator,
-    PaymentOption
+    PaymentOption,
+    PrecoEmpresa
   },
 
   props: {

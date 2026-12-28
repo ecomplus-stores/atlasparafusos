@@ -238,6 +238,17 @@
               </div>
             </slot>
 
+            <preco-empresa
+              v-if="!isKit"
+              :product="body"
+              :sku="selectedSku"
+              :amount="isVariationInStock ? amountToBuy : 0"
+              :quantity="qntToBuy"
+              :unidade="unidade"
+              :ecom-passport="ecomPassport"
+              :account-url="accountUrl"
+            />
+
             <div
               v-if="isKit"
               class="product__kit"

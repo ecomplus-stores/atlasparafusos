@@ -1,0 +1,70 @@
+// Preço de empresa na página do produto, no mesmo verde da tela de fechamento.
+.company-price {
+  margin-bottom: .75rem;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid #00803e;
+  border-radius: 6px;
+  color: #333;
+
+  &__value {
+    padding: .625rem .875rem .75rem;
+    background: #00803e;
+    color: #fff;
+
+    > strong {
+      display: block;
+      margin: .125rem 0;
+      font-size: 2.25rem;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      white-space: nowrap;
+
+      small {
+        font-size: 1rem;
+        letter-spacing: 0;
+      }
+    }
+  }
+
+  &__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .25rem;
+
+    em {
+      padding: .125rem .375rem;
+      background: #fff;
+      border-radius: 4px;
+      color: #00803e;
+      font-size: .875rem;
+      font-style: normal;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  }
+
+  &__total {
+    font-size: 1.0625rem;
+
+    b,
+    span {
+      white-space: nowrap;
+    }
+  }
+
+  &__how {
+    margin: 0;
+    padding: .5rem .875rem;
+    font-size: .875rem;
+    line-height: 1.4;
+
+    a {
+      color: #00622f;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+  }
+}
