@@ -43,7 +43,6 @@
           <oferta-empresa
             v-if="canAcceptCompanyTerms && enabledCheckoutStep >= 2"
             :is-aware.sync="isCompanyAware"
-            is-wide
             :amount="amount"
             :items="cart.items"
             :customer="customer"

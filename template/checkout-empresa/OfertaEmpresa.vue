@@ -2,7 +2,7 @@
   <section
     v-if="isLoading || offer"
     class="company-offer"
-    :class="{ 'company-offer--accepted': isAware, 'company-offer--wide': isWide }"
+    :class="{ 'company-offer--accepted': isAware }"
     aria-label="Preço para empresa"
   >
     <p v-if="!offer" class="company-offer__loading">
@@ -10,31 +10,25 @@
     </p>
 
     <template v-else>
-      <header class="company-offer__header">
-        <strong>{{ isAware ? 'Preço de empresa aplicado' : 'Sua empresa paga menos' }}</strong>
-        <span>7% de desconto em parafusos e fixadores</span>
-      </header>
-
-      <div class="company-offer__prices">
-        <div class="company-offer__normal">
-          <span>Preço normal</span>
-          <s>{{ formatMoney(offer.normal) }}</s>
-        </div>
-        <div class="company-offer__company">
-          <span>Preço de empresa</span>
-          <strong>{{ formatMoney(offer.empresa) }}</strong>
-          <small>
-            {{ offer.onde }}
-            <template v-if="offer.outra">
-              ou {{ formatMoney(offer.outra.valor) }} {{ offer.outra.onde }}
-            </template>
-          </small>
-        </div>
-        <div class="company-offer__saving">
-          {{ isAware ? 'Você está economizando' : 'Você economiza' }}
-          <strong>{{ formatMoney(offer.economia) }}</strong>
-        </div>
+      <div class="company-offer__company">
+        <span>Sua empresa paga</span>
+        <strong>{{ formatMoney(offer.empresa) }}</strong>
+        <span>
+          {{ offer.onde }}<template v-if="offer.outra">, ou {{ formatMoney(offer.outra.valor) }} {{ offer.outra.onde }}</template>
+        </span>
+        <em>{{ formatMoney(offer.descontoTotal) }} de desconto</em>
       </div>
+
+      <dl class="company-offer__steps">
+        <div
+          v-for="linha in offer.linhas"
+          :key="linha.tipo"
+          :class="`company-offer__step company-offer__step--${linha.tipo}`"
+        >
+          <dt>{{ linha.nome }}</dt>
+          <dd>{{ linha.valor < 0 ? '- ' : '' }}{{ formatMoney(Math.abs(linha.valor)) }}</dd>
+        </div>
+      </dl>
 
       <div class="company-offer__accept custom-control custom-checkbox">
         <input
@@ -45,18 +39,13 @@
           @change="$emit('update:is-aware', $event.target.checked)"
         >
         <label class="custom-control-label" for="checkout-company-aware">
-          <strong>
-            Quero o preço de empresa: {{ formatMoney(offer.empresa) }} {{ offer.onde }}
-            <template v-if="offer.outra">
-              ou {{ formatMoney(offer.outra.valor) }} {{ offer.outra.onde }}
-            </template>
-          </strong>
+          <strong>{{ isAware ? 'Preço de empresa aplicado' : 'Quero o preço de empresa' }}</strong>
           <span>{{ awareText }}</span>
+          <span v-if="!isAware" class="company-offer__skip">
+            Sem marcar, você paga <b>{{ formatMoney(offer.normal) }}</b> {{ offer.onde }}.
+          </span>
         </label>
       </div>
-      <p v-if="!isAware" class="company-offer__skip">
-        Sem marcar, você paga {{ formatMoney(offer.normal) }} {{ offer.onde }}.
-      </p>
     </template>
   </section>
 </template>
@@ -72,7 +61,6 @@ export default {
 
   props: {
     isAware: Boolean,
-    isWide: Boolean,
     amount: { type: Object, required: true },
     items: { type: Array, required: true },
     customer: { type: Object, required: true },

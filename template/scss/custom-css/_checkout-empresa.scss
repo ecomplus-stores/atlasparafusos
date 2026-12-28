@@ -1,9 +1,11 @@
-// Preço de empresa no fechamento. Vermelho da marca no título e verde do site na economia.
+// Preço de empresa no fechamento: o valor final em verde, o passo a passo ao lado e o aceite embaixo.
+$company-green: #00803e;
+
 .company-offer {
   margin-bottom: 1.25rem;
   overflow: hidden;
   background: #fff;
-  border: 2px solid #d41217;
+  border: 2px solid $company-green;
   border-radius: 6px;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .122);
   color: #333;
@@ -14,174 +16,152 @@
     text-align: center;
   }
 
-  &__header {
-    padding: .75rem 1rem;
-    background: #d41217;
-    color: #fff;
-
-    strong {
-      display: block;
-      font-size: 1.25rem;
-      line-height: 1.2;
-    }
-
-    span {
-      font-size: .875rem;
-    }
-  }
-
-  &__prices {
-    padding: 1rem 1rem .75rem;
-  }
-
-  &__normal {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    color: #666;
-
-    s {
-      font-size: 1.125rem;
-    }
-  }
-
   &__company {
-    margin-top: .5rem;
+    padding: 1.25rem;
+    background: $company-green;
+    color: #fff;
 
     > span {
       display: block;
-      font-weight: 700;
+      font-size: 1.0625rem;
     }
 
     > strong {
-      display: inline-block;
-      color: #1a1a1a;
-      font-size: 2.5rem;
-      line-height: 1.1;
-      letter-spacing: -.02em;
+      display: block;
+      margin: .125rem 0;
+      font-size: 3.25rem;
+      line-height: 1.05;
+      letter-spacing: -.03em;
       white-space: nowrap;
     }
 
-    > small {
-      display: block;
-      color: #333;
-      font-size: 1rem;
+    > em {
+      display: inline-block;
+      margin-top: .875rem;
+      padding: .375rem .75rem;
+      background: #fff;
+      border-radius: 4px;
+      color: $company-green;
+      font-size: 1.125rem;
+      font-style: normal;
+      font-weight: 700;
     }
   }
 
-  &__saving {
-    margin-top: .75rem;
-    padding: .5rem .75rem;
-    background: #00803e;
-    border-radius: 4px;
-    color: #fff;
-    font-size: 1rem;
-    text-align: center;
+  &__steps {
+    margin: 0;
+    padding: 1rem 1.25rem;
+  }
 
-    strong {
-      font-size: 1.25rem;
+  &__step {
+    display: flex;
+    justify-content: space-between;
+    padding: .3125rem 0;
+
+    dt {
+      padding-right: 1rem;
+      font-weight: 400;
+    }
+
+    dd {
+      margin: 0;
       white-space: nowrap;
+    }
+
+    &--empresa {
+      margin: .125rem -.625rem;
+      padding: .375rem .625rem;
+      background: #e3f4ea;
+      border-radius: 4px;
+      color: #00622f;
+      font-size: 1.125rem;
+
+      dt,
+      dd {
+        font-weight: 700;
+      }
     }
   }
 
   &__accept {
-    margin: 0 1rem;
-    padding: .75rem 0 .75rem 2.25rem;
-    border-top: 1px solid #e0e0e0;
+    padding: 0;
+    border-top: 1px solid #d5e6db;
 
     .custom-control-label {
+      display: block;
+      padding: 1rem 1.25rem 1rem 4rem;
       cursor: pointer;
+
+      &:hover {
+        background: #f2faf5;
+      }
 
       &::before,
       &::after {
-        top: 0;
-        left: -2.25rem;
-        width: 1.5rem;
-        height: 1.5rem;
+        top: 1rem;
+        left: 1.25rem;
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+
+      &::before {
+        border: 2px solid $company-green;
       }
 
       strong {
         display: block;
         color: #1a1a1a;
-        font-size: 1.0625rem;
+        font-size: 1.25rem;
+        line-height: 1.4;
       }
 
       span {
         display: block;
         margin-top: .25rem;
-        font-size: .8125rem;
-        line-height: 1.4;
+        font-size: .875rem;
+        line-height: 1.45;
       }
     }
 
     .custom-control-input:checked ~ .custom-control-label::before {
-      background-color: #00803e;
-      border-color: #00803e;
+      background-color: $company-green;
+      border-color: $company-green;
     }
 
     .custom-control-input:focus ~ .custom-control-label::before {
-      border-color: #00803e;
+      border-color: $company-green;
       box-shadow: 0 0 0 .2rem rgba(0, 128, 62, .3);
     }
   }
 
-  &__skip {
-    margin: 0;
-    padding: 0 1rem .75rem 3.25rem;
-    color: #666;
-    font-size: .8125rem;
-  }
+  &--accepted .company-offer__accept .custom-control-label {
+    background: #e3f4ea;
 
-  &--accepted {
-    border-color: #00803e;
-
-    .company-offer__header {
-      background: #00803e;
+    strong {
+      color: #00622f;
     }
   }
 
   @media (min-width: 768px) {
-    &--wide {
-      .company-offer__header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(20rem, 1fr) minmax(0, 1.25fr);
+
+    &__loading,
+    &__accept {
+      grid-column: 1 / -1;
+    }
+
+    &__company {
+      padding: 1.5rem;
+
+      > strong {
+        font-size: 4rem;
       }
+    }
 
-      .company-offer__prices {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .company-offer__normal {
-        display: block;
-
-        s {
-          display: block;
-          font-size: 1.5rem;
-        }
-      }
-
-      .company-offer__company {
-        margin-top: 0;
-
-        > strong {
-          font-size: 3rem;
-        }
-      }
-
-      .company-offer__saving {
-        margin-top: 0;
-        padding: .75rem 1.25rem;
-
-        strong {
-          display: block;
-          font-size: 1.75rem;
-          line-height: 1.2;
-        }
-      }
+    &__steps {
+      align-self: center;
+      padding: 1rem 1.75rem;
     }
   }
 }

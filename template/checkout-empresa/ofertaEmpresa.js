@@ -28,6 +28,20 @@ const nomeDaForma = forma => {
   return codigo === 'credit_card' ? 'no cartão' : `com ${forma.label}`
 }
 
+// Passo a passo do preço cheio até o preço de empresa. A soma das linhas é o total mostrado.
+const montarLinhas = ({ amount, descontoNormal, descontoEmpresa, forma, total }) => {
+  const { subtotal = 0, freight = 0 } = amount
+  const regra = forma && forma.discount
+  const percentual = regra && regra.type === 'percentage' ? ` (${String(regra.value).replace('.', ',')}%)` : ''
+  return [
+    { tipo: 'cheio', nome: 'Preço cheio', valor: subtotal },
+    { tipo: 'quantidade', nome: 'Desconto por quantidade', valor: -descontoNormal },
+    { tipo: 'empresa', nome: 'Desconto de empresa', valor: -centavos(descontoEmpresa - descontoNormal) },
+    { tipo: 'pagamento', nome: `Desconto ${nomeDaForma(forma)}${percentual}`, valor: -centavos(subtotal + freight - descontoEmpresa - total) },
+    { tipo: 'frete', nome: 'Frete', valor: freight }
+  ].filter(({ valor }) => valor)
+}
+
 // Com uma forma escolhida, mostra o preço dela. Sem escolha, mostra o menor preço e, ao lado, o do cartão.
 const montarOferta = ({ amount, descontoNormal, descontoEmpresa, formas = [], escolhida }) => {
   const daEmpresa = forma => totalComDesconto(amount, descontoEmpresa, forma)
@@ -39,6 +53,8 @@ const montarOferta = ({ amount, descontoNormal, descontoEmpresa, formas = [], es
     empresa,
     normal,
     economia: centavos(normal - empresa),
+    descontoTotal: centavos((amount.subtotal || 0) + (amount.freight || 0) - empresa),
+    linhas: montarLinhas({ amount, descontoNormal, descontoEmpresa, forma, total: empresa }),
     onde: nomeDaForma(forma),
     outra: outra ? { valor: daEmpresa(outra), onde: nomeDaForma(outra) } : null
   }
