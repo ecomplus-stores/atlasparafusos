@@ -1,6 +1,6 @@
 <%
 const previa = _.cms('previa-menu')
-const href = link => link ? `href="${link}"` : 'class="pm-sem-link" title="Exemplo: ainda sem destino"'
+const href = link => link ? `href="${link}"` : 'class="pm-sem-link"'
 // Todas as Categorias: tudo da barra (Parafusos e Consumiveis so com os titulos) e, no fim, os outros
 const todas = previa.barra.filter(({ itens, colunas }) => itens || colunas).map(({ nome, link, itens, colunas }) => ({
   titulo: nome, link, itens: itens || colunas.flatMap(({ titulo, link, itens, abrir }) => abrir ? itens : [{ nome: titulo, link }])

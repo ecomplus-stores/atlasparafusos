@@ -22,7 +22,7 @@ const foto = (url, nome) => url ? `<img src="${url}" alt="${nome}" width="160" h
       </div>
         <div class="pm-modelos__grade">
           <% modelos.forEach(modelo => { %>
-            <a <%- modelo.link ? `href="${modelo.link}"` : 'class="pm-sem-link" title="Exemplo: ainda sem destino"' %>><%- foto(modelo.foto, '') %><span><%= modelo.nome %></span></a>
+            <a <%- modelo.link ? `href="${modelo.link}"` : 'class="pm-sem-link"' %>><%- foto(modelo.foto, '') %><span><%= modelo.nome %></span></a>
           <% }) %>
         </div>
     </div>
