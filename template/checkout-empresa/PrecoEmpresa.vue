@@ -10,6 +10,9 @@
         <em>{{ percentual }}% a menos</em>
       </span>
       <template v-if="preco">
+        <span v-if="ehPrincipal" class="company-price__normal">
+          Preço normal: <s>{{ formatMoney(amount / quantity) }}</s>
+        </span>
         <strong>{{ formatMoney(preco.unidade) }} <small>por {{ unidade.um }}</small></strong>
         <span v-if="quantity > 1" class="company-price__total">
           {{ contarCurto(quantity, unidade) }} = <b>{{ formatMoney(preco.total) }}</b><template v-if="preco.pix">, ou <span><b>{{ formatMoney(preco.pix) }}</b> no Pix</span></template>
@@ -69,6 +72,24 @@ export default {
       return this.amount > 0
         ? montarPreco({ normal: this.amount, quantidade: this.quantity, descontoPix: this.descontoPix })
         : null
+    },
+
+    // Empresa já cadastrada: este vira o preço principal da página.
+    ehPrincipal () {
+      return this.isVisible && this.situacao === 'empresa' && Boolean(this.preco)
+    },
+
+    totalPrincipal () {
+      return this.ehPrincipal ? this.preco.total : 0
+    }
+  },
+
+  watch: {
+    totalPrincipal: {
+      handler (total) {
+        this.$emit('total-principal', total)
+      },
+      immediate: true
     }
   },
 

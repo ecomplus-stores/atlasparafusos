@@ -216,7 +216,9 @@ export default {
       kitItems: [],
       localHasQuantitySelector: false,
       currentTimer: null,
-      hasMaxQuantityAlert: false
+      hasMaxQuantityAlert: false,
+      // total com o preço de empresa, quando ele é o preço principal da página
+      companyTotal: 0
     }
   },
 

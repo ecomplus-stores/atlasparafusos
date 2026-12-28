@@ -212,7 +212,10 @@
             <slot
               name="prices"
             >
-              <div class="product__prices">
+              <div
+                v-show="!companyTotal"
+                class="product__prices"
+              >
                 <a-prices
                   :product="ghostProductForPrices"
                   :is-literal="true"
@@ -247,6 +250,7 @@
               :unidade="unidade"
               :ecom-passport="ecomPassport"
               :account-url="accountUrl"
+              @total-principal="total => companyTotal = total"
             />
 
             <div
@@ -367,7 +371,7 @@
                   aria-live="polite"
                 >
                   <template v-if="amountToBuy > 0">
-                    {{ unidade.ehPeca ? 'Total' : `Total de ${contarCurto(qntToBuy, unidade)}` }} <strong>{{ formatMoney(amountToBuy) }}</strong>
+                    {{ unidade.ehPeca ? 'Total' : `Total de ${contarCurto(qntToBuy, unidade)}` }} <strong>{{ formatMoney(companyTotal || amountToBuy) }}</strong>
                   </template>
                   <template v-else>{{ pendingChoiceText }}</template>
                 </span>
