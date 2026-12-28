@@ -696,30 +696,9 @@ export default {
       }
       const customizations = [...this.customizations]
       this.$emit('buy', { product, variationId, customizations })
-      // if (this.canAddToCart) {
-      //   ecomCart.addProduct({ ...product, customizations }, variationId, this.qntToBuy)
-      // }
-      // DEPOIS
       if (this.canAddToCart) {
-        const productToCart = { ...product, customizations }
-        const discount = this.progressiveDiscountData
-        if (discount) {
-          const basePrice = (variationId && this.selectedVariation.price) || product.price
-          if (basePrice) {
-            if (!productToCart.base_price) {
-              productToCart.base_price = basePrice
-            }
-            let finalPrice = basePrice
-            if (discount.type === '%') {
-              finalPrice = basePrice * (1 - discount.value / 100)
-            } else if (discount.type === '$') {
-              finalPrice = Math.max(0, basePrice - discount.value)
-            }
-            productToCart.price = parseFloat(finalPrice.toFixed(2))
-          }
-        }
-        console.log(`apx`,productToCart)
-        ecomCart.addProduct(productToCart, variationId, this.qntToBuy)
+        // Vai o preço cheio: quem dá o desconto por quantidade é o carrinho, pelas faixas do produto
+        ecomCart.addProduct({ ...product, customizations }, variationId, this.qntToBuy)
       }
       this.isOnCart = true
     },

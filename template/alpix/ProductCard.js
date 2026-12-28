@@ -362,24 +362,8 @@ export default {
         // Table layout: add directly without quickview
         if (this.isTableLayout) {
           const quantity = qty || this.tableQty
-          const productToCart = { ...product }
-          const discount = getProgressiveDiscount(this.currentFlags, quantity)
-          if (discount) {
-            const basePrice = (variationId && this.selectedVariation && this.selectedVariation.price) || product.price
-            if (basePrice) {
-              if (!productToCart.base_price) {
-                productToCart.base_price = basePrice
-              }
-              let finalPrice = basePrice
-              if (discount.type === '%') {
-                finalPrice = basePrice * (1 - discount.value / 100)
-              } else if (discount.type === '$') {
-                finalPrice = Math.max(0, basePrice - discount.value)
-              }
-              productToCart.price = parseFloat(finalPrice.toFixed(2))
-            }
-          }
-          ecomCart.addProduct(productToCart, variationId, quantity)
+          // Vai o preço cheio: quem dá o desconto por quantidade é o carrinho, pelas faixas do produto
+          ecomCart.addProduct(product, variationId, quantity)
           return
         }
 
