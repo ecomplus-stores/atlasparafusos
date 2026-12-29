@@ -23,10 +23,14 @@ const buscarRegras = () => {
 
 const centavos = valor => Math.round((valor + Number.EPSILON) * 100) / 100
 
-const temPrecoDeEmpresa = (produto, sku, regras) => Boolean(regras) && regras.ativo_empresa &&
-  regras.percentual_empresa > 0 &&
-  !regras.skus_fora.includes(String(sku)) &&
-  ((produto && produto.categories) || []).some(({ _id }) => regras.categorias.includes(_id))
+// Percentual de empresa deste código. O próprio dele, mudado no portal, vale mais que o geral e que a lista de fora.
+const percentualDeEmpresa = (produto, sku, regras, regraDoProduto) => {
+  if (!regras || !regras.ativo_empresa) return 0
+  if (regraDoProduto && regraDoProduto.cnpj !== undefined) return regraDoProduto.cnpj
+  const participa = !regras.skus_fora.includes(String(sku)) &&
+    ((produto && produto.categories) || []).some(({ _id }) => regras.categorias.includes(_id))
+  return participa ? regras.percentual_empresa : 0
+}
 
 // CPF não vê a oferta; sem identificação, ela convida a entrar com o CNPJ.
 const situacaoDoCliente = cliente => {
@@ -47,4 +51,4 @@ const montarPreco = ({ normal, quantidade, percentual, descontoPix }) => {
   }
 }
 
-export { buscarRegras, temPrecoDeEmpresa, situacaoDoCliente, montarPreco }
+export { buscarRegras, percentualDeEmpresa, situacaoDoCliente, montarPreco }

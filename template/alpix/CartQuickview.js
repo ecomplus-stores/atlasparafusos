@@ -3,6 +3,7 @@ import { i18n } from '@ecomplus/utils'
 import CartQuickviewMixin from '@ecomplus/storefront-components/src/js/CartQuickview.js'
 import CarrinhoEmpresa from '../checkout-empresa/CarrinhoEmpresa.vue'
 import { getProgressiveDiscount } from './helpers/parseProgressiveDiscount'
+import { buscarRegrasDeProdutos, faixasDoItem } from '../checkout-empresa/regrasDeProdutos'
 
 export default {
   ...CartQuickviewMixin,
@@ -12,8 +13,19 @@ export default {
     CarrinhoEmpresa
   },
 
+  data () {
+    return {
+      ...CartQuickviewMixin.data.call(this),
+      regras: {}
+    }
+  },
+
   computed: {
     ...CartQuickviewMixin.computed,
+
+    skusDoCarrinho () {
+      return (this.cart.items || []).map(({ sku }) => sku).join()
+    },
 
     i19discount: () => i18n(i19discount),
 
@@ -21,7 +33,7 @@ export default {
       const items = this.cart.items
       if (!items || !items.length) return 0
       return items.reduce((acc, item) => {
-        const flags = item.flags
+        const flags = faixasDoItem(item, this.regras)
         const quantity = item.quantity
         if (!flags || !quantity) return acc
         const price = item.final_price || item.price
@@ -38,6 +50,16 @@ export default {
 
     totalAfterDiscount () {
       return this.total - this.totalProgressiveDiscount
+    }
+  },
+
+  watch: {
+    ...CartQuickviewMixin.watch,
+    skusDoCarrinho: {
+      handler (skus) {
+        buscarRegrasDeProdutos(skus.split(',')).then(regras => { this.regras = regras })
+      },
+      immediate: true
     }
   }
 }

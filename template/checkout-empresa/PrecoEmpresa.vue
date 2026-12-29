@@ -7,7 +7,7 @@
     <div class="company-price__value">
       <span class="company-price__title">
         {{ situacao === 'empresa' ? 'Sua empresa paga' : 'Empresa com CNPJ paga' }}
-        <em>{{ percentual }}% a menos</em>
+        <em>{{ String(percentual).replace('.', ',') }}% a menos</em>
       </span>
       <template v-if="preco">
         <span v-if="ehPrincipal" class="company-price__normal">
@@ -38,7 +38,8 @@
 import { formatMoney } from '@ecomplus/utils'
 import waitStorefrontInfo from '@ecomplus/storefront-components/src/js/helpers/wait-storefront-info'
 import { contarCurto } from '../alpix/helpers/unidadeDeVenda'
-import { buscarRegras, temPrecoDeEmpresa, situacaoDoCliente, montarPreco } from './precoEmpresa'
+import { buscarRegras, percentualDeEmpresa, situacaoDoCliente, montarPreco } from './precoEmpresa'
+import { buscarRegrasDeProdutos } from './regrasDeProdutos'
 
 export default {
   name: 'PrecoEmpresa',
@@ -58,17 +59,21 @@ export default {
     return {
       situacao: 'visitante',
       regras: null,
+      // null enquanto não se sabe se o código tem regra própria
+      regrasDoCodigo: null,
       descontoPix: null
     }
   },
 
   computed: {
     percentual () {
-      return this.regras ? this.regras.percentual_empresa : 0
+      return this.regrasDoCodigo
+        ? percentualDeEmpresa(this.product, this.sku, this.regras, this.regrasDoCodigo[this.sku])
+        : 0
     },
 
     isVisible () {
-      return this.situacao !== 'cpf' && temPrecoDeEmpresa(this.product, this.sku, this.regras)
+      return this.situacao !== 'cpf' && this.percentual > 0
     },
 
     preco () {
@@ -88,6 +93,16 @@ export default {
   },
 
   watch: {
+    sku: {
+      handler (sku) {
+        this.regrasDoCodigo = null
+        buscarRegrasDeProdutos([sku]).then(regras => {
+          if (sku === this.sku) this.regrasDoCodigo = regras
+        })
+      },
+      immediate: true
+    },
+
     totalPrincipal: {
       handler (total) {
         this.$emit('total-principal', total)

@@ -2,12 +2,24 @@ import CartItemMixin from '@ecomplus/storefront-components/src/js/CartItem.js'
 import { gridTitle as getGridTitle } from '@ecomplus/utils'
 import { getProgressiveDiscount } from './helpers/parseProgressiveDiscount'
 import unidadeDeVenda from './helpers/unidadeDeVenda'
+import { buscarRegrasDeProdutos, faixasDoItem } from '../checkout-empresa/regrasDeProdutos'
 
 export default {
   ...CartItemMixin,
 
+  data () {
+    return {
+      ...CartItemMixin.data.call(this),
+      regras: {}
+    }
+  },
+
   computed: {
     ...CartItemMixin.computed,
+
+    faixas () {
+      return faixasDoItem(this.item, this.regras)
+    },
 
     // só o texto depois do preço: "/un", "/kg", "/par"
     siglaUnidade () {
@@ -16,7 +28,7 @@ export default {
     },
 
     progressiveDiscount () {
-      const flags = this.item.flags
+      const flags = this.faixas
       if (!flags || !this.quantity) return 0
       const discount = getProgressiveDiscount(flags, this.quantity)
       if (!discount) return 0
@@ -28,7 +40,7 @@ export default {
     },
 
     discountRule () {
-      const flags = this.item.flags
+      const flags = this.faixas
       if (!flags) return null
       const discount = getProgressiveDiscount(flags, this.quantity)
       if (!discount) return null
@@ -42,7 +54,7 @@ export default {
     },
 
     totalDiscount () {
-      const flags = this.item.flags
+      const flags = this.faixas
       if (!flags || !this.quantity) return 0
       const discount = getProgressiveDiscount(flags, this.quantity)
       if (!discount) return 0
@@ -66,7 +78,7 @@ export default {
     },
 
     parsedFlags () {
-      const flags = this.item.flags
+      const flags = this.faixas
       if (!flags || !Array.isArray(flags)) return []
       return flags
         .map(flag => {
@@ -86,6 +98,16 @@ export default {
         })
         .filter(Boolean)
         .sort((a, b) => a.quantity - b.quantity)
+    }
+  },
+
+  watch: {
+    ...CartItemMixin.watch,
+    'item.sku': {
+      handler (sku) {
+        buscarRegrasDeProdutos([sku]).then(regras => { this.regras = regras })
+      },
+      immediate: true
     }
   },
 

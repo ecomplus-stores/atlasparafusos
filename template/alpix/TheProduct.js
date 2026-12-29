@@ -68,6 +68,7 @@ import QuantitySelector from '@ecomplus/storefront-components/src/QuantitySelect
 import ShippingCalculator from '@ecomplus/storefront-components/src/ShippingCalculator.vue'
 import PaymentOption from '@ecomplus/storefront-components/src/PaymentOption.vue'
 import PrecoEmpresa from '../checkout-empresa/PrecoEmpresa.vue'
+import { buscarRegrasDeProdutos, aplicarRegras, skusDoProduto } from '../checkout-empresa/regrasDeProdutos'
 import ecomPassport from '@ecomplus/passport-client'
 import { toggleFavorite, checkFavorite } from '@ecomplus/storefront-components/src/js/helpers/favorite-products'
 
@@ -521,6 +522,15 @@ export default {
         inventory_records: []
       }
       this.$emit('update:product', data)
+      this.aplicarRegras()
+    },
+
+    // Desconto por quantidade mudado no portal, no lugar do gravado no produto
+    aplicarRegras () {
+      const { body } = this
+      buscarRegrasDeProdutos(skusDoProduto(body)).then(regras => {
+        if (this.body === body) this.body = aplicarRegras(body, regras)
+      })
     },
 
     fetchProduct (isRetry = false) {
@@ -839,6 +849,7 @@ export default {
     }
     if (this.product) {
       this.body = medidaPrimeiro(this.product)
+      this.aplicarRegras()
       if (this.isSSR) {
         this.fetchProduct().then(presetQntToBuy)
       } else {

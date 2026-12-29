@@ -25,6 +25,7 @@ import ecomPassport from '@ecomplus/passport-client'
 import { toggleFavorite, checkFavorite } from '@ecomplus/storefront-components/src/js/helpers/favorite-products'
 import { getProgressiveDiscount } from './helpers/parseProgressiveDiscount'
 import unidadeDeVenda from './helpers/unidadeDeVenda'
+import { buscarRegrasDeProdutos, aplicarRegras, skusDoProduto } from '../checkout-empresa/regrasDeProdutos'
 
 const getExternalHtml = (varName, product) => {
   if (typeof window === 'object') {
@@ -310,6 +311,13 @@ export default {
       delete this.body.inventory_records
       delete this.body.price_change_records
       this.isFavorite = checkFavorite(this.body._id, this.ecomPassport)
+      // só a lista em tabela mostra as faixas de quantidade
+      if (this.isTableLayout) {
+        const { body } = this
+        buscarRegrasDeProdutos(skusDoProduto(body)).then(regras => {
+          if (this.body === body) this.body = aplicarRegras(body, regras)
+        })
+      }
     },
 
     fetchItem () {
