@@ -1,24 +1,32 @@
 // Preço de empresa na página do produto. É só a apresentação: quem dá o desconto é o servidor, no fechamento.
 import { ehEmpresa, temInscricaoEstadual } from './clienteEmpresa'
 
-// Têm de ser iguais a "percentual_empresa", "categorias" e "skus_fora" na configuração do aplicativo de desconto.
-const PERCENTUAL_EMPRESA = 7
-const CATEGORIAS_EMPRESA = [
-  '6a10d425568e833125eaddd5', // parafusos
-  '6a10d428568e833125eadddc', // porcas
-  '6a10d429568e833125eaddde', // arruelas
-  '6a10d426568e833125eaddd8' // fixadores
-]
-const SKUS_FORA = [
-  '432', '729', '799', '1102', '1121', '1431', '1436', '1437', '1439',
-  '1440', '1441', '1448', '1757', '1946', '2135', '2559', '6300', '6331', '6779',
-  '10492', '16622', '20424', '20519', '20521', '20522', '20605', '20606'
-]
+const URL_REGRAS = 'https://descontos.atlasparafusos.com.br/regras'
+
+// Percentual, categorias e códigos fora vêm do aplicativo de descontos, que segue o portal de gestão.
+// Sem resposta não há oferta na página: com o aplicativo fora do ar, o desconto também não sairia no fechamento.
+let pedido
+const buscarRegras = () => {
+  if (!pedido) {
+    pedido = fetch(URL_REGRAS)
+      .then(resposta => {
+        if (!resposta.ok) throw new Error(`Regras de empresa: ${resposta.status}`)
+        return resposta.json()
+      })
+      .catch(err => {
+        pedido = null
+        throw err
+      })
+  }
+  return pedido
+}
 
 const centavos = valor => Math.round((valor + Number.EPSILON) * 100) / 100
 
-const temPrecoDeEmpresa = (produto, sku) => !SKUS_FORA.includes(String(sku)) &&
-  ((produto && produto.categories) || []).some(({ _id }) => CATEGORIAS_EMPRESA.includes(_id))
+const temPrecoDeEmpresa = (produto, sku, regras) => Boolean(regras) && regras.ativo_empresa &&
+  regras.percentual_empresa > 0 &&
+  !regras.skus_fora.includes(String(sku)) &&
+  ((produto && produto.categories) || []).some(({ _id }) => regras.categorias.includes(_id))
 
 // CPF não vê a oferta; sem identificação, ela convida a entrar com o CNPJ.
 const situacaoDoCliente = cliente => {
@@ -27,16 +35,16 @@ const situacaoDoCliente = cliente => {
 }
 
 // normal: total da quantidade escolhida, já com o desconto por quantidade.
-const montarPreco = ({ normal, quantidade, descontoPix }) => {
-  const total = centavos(normal * (1 - PERCENTUAL_EMPRESA / 100))
+const montarPreco = ({ normal, quantidade, percentual, descontoPix }) => {
+  const total = centavos(normal * (1 - percentual / 100))
   const { type, value, min_amount: minimo } = descontoPix || {}
   const temPix = value > 0 && type === 'percentage' && !(minimo > total)
   return {
-    unidade: normal * (1 - PERCENTUAL_EMPRESA / 100) / quantidade,
+    unidade: normal * (1 - percentual / 100) / quantidade,
     total,
     economia: centavos(centavos(normal) - total),
     pix: temPix ? centavos(total - centavos(total * value / 100)) : null
   }
 }
 
-export { PERCENTUAL_EMPRESA, temPrecoDeEmpresa, situacaoDoCliente, montarPreco }
+export { buscarRegras, temPrecoDeEmpresa, situacaoDoCliente, montarPreco }

@@ -38,7 +38,7 @@
 import { formatMoney } from '@ecomplus/utils'
 import waitStorefrontInfo from '@ecomplus/storefront-components/src/js/helpers/wait-storefront-info'
 import { contarCurto } from '../alpix/helpers/unidadeDeVenda'
-import { PERCENTUAL_EMPRESA, temPrecoDeEmpresa, situacaoDoCliente, montarPreco } from './precoEmpresa'
+import { buscarRegras, temPrecoDeEmpresa, situacaoDoCliente, montarPreco } from './precoEmpresa'
 
 export default {
   name: 'PrecoEmpresa',
@@ -57,20 +57,23 @@ export default {
   data () {
     return {
       situacao: 'visitante',
+      regras: null,
       descontoPix: null
     }
   },
 
   computed: {
-    percentual: () => PERCENTUAL_EMPRESA,
+    percentual () {
+      return this.regras ? this.regras.percentual_empresa : 0
+    },
 
     isVisible () {
-      return this.situacao !== 'cpf' && temPrecoDeEmpresa(this.product, this.sku)
+      return this.situacao !== 'cpf' && temPrecoDeEmpresa(this.product, this.sku, this.regras)
     },
 
     preco () {
-      return this.amount > 0
-        ? montarPreco({ normal: this.amount, quantidade: this.quantity, descontoPix: this.descontoPix })
+      return this.isVisible && this.amount > 0
+        ? montarPreco({ normal: this.amount, quantidade: this.quantity, percentual: this.percentual, descontoPix: this.descontoPix })
         : null
     },
 
@@ -105,6 +108,7 @@ export default {
   created () {
     this.updateCustomer()
     ;['login', 'logout', 'change'].forEach(event => this.ecomPassport.on(event, this.updateCustomer))
+    buscarRegras().then(regras => { this.regras = regras }).catch(console.error)
     waitStorefrontInfo('list_payments').then(info => { this.descontoPix = info.discount_option })
   },
 
