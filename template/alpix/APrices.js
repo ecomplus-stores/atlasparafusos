@@ -137,7 +137,13 @@ export default {
     },
 
     priceWithDiscount () {
-      return this.canShowPriceOptions && getPriceWithDiscount(this.finalPrice, this.discount)
+      if (!this.canShowPriceOptions) return false
+      const { type, value, apply_at: applyAt } = this.discount
+      if (value && type === 'percentage' && applyAt === 'subtotal') {
+        // a loja calcula sobre o preço cheio, sem o desconto por quantidade
+        return Math.max(0, this.finalPrice - getPrice(this.product) * value / 100)
+      }
+      return getPriceWithDiscount(this.finalPrice, this.discount)
     },
 
     installmentValue () {

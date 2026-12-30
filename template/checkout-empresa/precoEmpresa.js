@@ -38,16 +38,18 @@ const situacaoDoCliente = cliente => {
   return cliente && cliente.registry_type === 'p' ? 'cpf' : 'visitante'
 }
 
-// normal: total da quantidade escolhida, já com o desconto por quantidade.
-const montarPreco = ({ normal, quantidade, percentual, descontoPix }) => {
+// normal: total da quantidade escolhida, já com o desconto por quantidade. cheio: o mesmo total sem ele.
+const montarPreco = ({ normal, cheio, quantidade, percentual, descontoPix }) => {
   const total = centavos(normal * (1 - percentual / 100))
-  const { type, value, min_amount: minimo } = descontoPix || {}
+  const { type, value, min_amount: minimo, apply_at: aplicaEm } = descontoPix || {}
   const temPix = value > 0 && type === 'percentage' && !(minimo > total)
+  // no subtotal, a loja calcula o Pix sobre o preço cheio dos produtos, sem o frete
+  const basePix = aplicaEm === 'subtotal' ? cheio : total
   return {
     unidade: normal * (1 - percentual / 100) / quantidade,
     total,
     economia: centavos(centavos(normal) - total),
-    pix: temPix ? centavos(total - centavos(total * value / 100)) : null
+    pix: temPix ? centavos(total - centavos(basePix * value / 100)) : null
   }
 }
 
