@@ -83,6 +83,8 @@ const logo = _.settings.logo
 
   <%- await include('@/json', { _ }) %>
   <%- await include('@/scripts') %>
+  <!-- Identificação do aparelho para o antifraude do Mercado Pago -->
+  <script async src="https://www.mercadopago.com/v2/security.js" view="checkout"></script>
 </body>
 
 </html>
