@@ -9,7 +9,7 @@
   from = "/*"
   to = "/.netlify/functions/ssr?slug=:splat"
   status = 200
-  # A Netlify conta cada arquivo, não cada página: uma página usa de 18 a 28. 600 dá umas 20 a 30 páginas por minuto por endereço.
+  # Limite em arquivos (fotos, programas e estilos contam), por endereço de internet, por minuto. Abrir uma página usa de 18 a 28 arquivos.
   [redirects.rate_limit]
     window_limit = 600
     window_size = 60
