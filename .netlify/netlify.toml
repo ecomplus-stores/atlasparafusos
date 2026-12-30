@@ -9,9 +9,9 @@
   from = "/*"
   to = "/.netlify/functions/ssr?slug=:splat"
   status = 200
-  # Quem abre mais de 120 páginas por minuto do mesmo endereço espera (freia cópia do catálogo).
+  # A Netlify conta cada arquivo, não cada página: uma página usa de 18 a 28. 600 dá umas 20 a 30 páginas por minuto por endereço.
   [redirects.rate_limit]
-    window_limit = 120
+    window_limit = 600
     window_size = 60
     aggregate_by = ["ip", "domain"]
 
