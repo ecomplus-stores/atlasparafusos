@@ -361,21 +361,42 @@ if (stamps && Array.isArray(stamps.stamps_list) && stamps.stamps_list.length) {
   })()
 </script>
 <%
-const productJsonLd = {
-  '@context': 'http://schema.org',
-  '@type': 'Product',
-  sku: _.state.sku,
-  description: _.state.short_description || _.state.meta_description || _.ecomUtils.name(_.state),
-  name: _.ecomUtils.name(_.state),
-  offers: {
+// Dados do produto para o Google. Nas nossas páginas o preço, o saldo e o código de barras
+// ficam nas medidas: cada medida vai com a sua oferta (ProductGroup). Sem preço, não há oferta.
+const ldBody = _.state
+const ldUrl = `https://${_.settings.domain}/${ldBody.slug}`
+const ldImg = product => _.ecomUtils.img(product, null, 'zoom').url
+  .replace(/(\w+\.)?(ecoms\d)\.com/i, '$2-nyc3.nyc3.cdn.digitaloceanspaces.com')
+const ldImage = ldBody.pictures && ldBody.pictures.length ? ldImg(ldBody) : undefined
+const ldVariations = ldBody.variations || []
+
+const ldPrice = item => {
+  const price = _.ecomUtils.price(item) || _.ecomUtils.price(ldBody)
+  return price > 0 ? Math.max(Math.round((price + Number.EPSILON) * 100) / 100, 0.01).toFixed(2) : null
+}
+
+const ldGtin = item => {
+  const code = String((Array.isArray(item.gtin) ? item.gtin[0] : item.gtin) || '')
+  if (!/^(\d{8}|\d{12,14})$/.test(code)) return undefined
+  const sum = code.slice(0, -1).split('').reverse()
+    .reduce((total, digit, index) => total + digit * (index % 2 ? 1 : 3), 0)
+  return (10 - sum % 10) % 10 === Number(code.slice(-1)) ? code : undefined
+}
+
+const ldOffer = (item, url) => {
+  const { condition, available } = ldBody
+  const minQuantity = item.min_quantity || ldBody.min_quantity
+  const hasStock = available !== false &&
+    _.ecomUtils.inStock(minQuantity ? { ...item, min_quantity: minQuantity } : item)
+  return {
     '@type': 'Offer',
-    url: `https://${_.settings.domain}/${_.state.slug}`,
-    availability: `${(_.ecomUtils.inStock(_.state) ? 'In' : 'OutOf')}Stock`,
+    url,
+    availability: `https://schema.org/${(hasStock ? 'InStock' : 'OutOfStock')}`,
     priceCurrency: _.settings.currency,
-    price: _.ecomUtils.price(_.state),
-    itemCondition: `http://schema.org/${(_.state.condition === 'new' ? 'New' : 'Used')}Condition`,
-    priceValidUntil: _.ecomUtils.onPromotion(_.state) && _.state.price_effective_date && _.state.price_effective_date.end
-      ? _.state.price_effective_date.end.slice(0, 10)
+    price: ldPrice(item),
+    itemCondition: `https://schema.org/${(!condition || condition === 'new' ? 'New' : 'Used')}Condition`,
+    priceValidUntil: _.ecomUtils.onPromotion(ldBody) && ldBody.price_effective_date && ldBody.price_effective_date.end
+      ? ldBody.price_effective_date.end.slice(0, 10)
       : undefined,
     seller: {
       '@type': 'Organization',
@@ -383,40 +404,59 @@ const productJsonLd = {
     }
   }
 }
-if (_.state.brands && _.state.brands[0]) {
-  productJsonLd.brand = {
-    '@type': 'Brand',
-    name: _.state.brands[0].name
+
+const ldSpec = (variation, grids) => grids
+  .map(grid => ((variation.specifications || {})[grid] || []).map(({ text }) => text).join(' '))
+  .filter(Boolean).join(' ') || undefined
+
+const ldVariant = variation => {
+  const picture = variation.picture_id && ldBody.pictures &&
+    ldBody.pictures.find(({ _id }) => _id === variation.picture_id)
+  return {
+    '@type': 'Product',
+    sku: variation.sku,
+    gtin: ldGtin(variation),
+    name: variation.name || _.ecomUtils.name(ldBody),
+    image: picture ? ldImg({ pictures: [picture] }) : ldImage,
+    size: ldSpec(variation, ['measure', 'bitola', 'size', 'comprimento']),
+    color: ldSpec(variation, ['colors']),
+    offers: ldOffer(variation, `${ldUrl}?variation_id=${variation._id}`)
   }
 }
-if (_.state.pictures && _.state.pictures.length) {
-  productJsonLd.image = _.ecomUtils.img(_.state, null, 'zoom').url
-    .replace(/(\w+\.)?(ecoms\d)\.com/i, '$2-nyc3.nyc3.cdn.digitaloceanspaces.com')
+
+let productJsonLd = null
+const ldCommon = {
+  '@context': 'https://schema.org',
+  name: _.ecomUtils.name(ldBody),
+  description: ldBody.short_description || ldBody.meta_description || _.ecomUtils.name(ldBody),
+  image: ldImage,
+  brand: ldBody.brands && ldBody.brands[0]
+    ? { '@type': 'Brand', name: ldBody.brands[0].name }
+    : undefined
 }
-if (_.state.gtin && _.state.gtin[0]) {
-  productJsonLd.gtin = _.state.gtin[0]
-}
-%>
-<script id="product-block-jsonld" type="application/ld+json"><%-
-  JSON.stringify(productJsonLd)
-%></script>
-<script type="text/javascript">
-  // `window._context` só é definido no fim da página: espera o HTML terminar de carregar
-  document.addEventListener('DOMContentLoaded', () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const variationId = urlParams.get('variation_id');
-    const variations = window._context && window._context.body && window._context.body.variations;
-    if (Array.isArray(variations) && variationId) {
-      const selectedVariation = variations.find(variation => variation._id === variationId);
-      if (selectedVariation) {
-        const $jsonLd = document.querySelector('#product-block-jsonld');
-        const jsonLd = JSON.parse($jsonLd.innerText);
-        jsonLd.sku = selectedVariation.sku;
-        jsonLd.offers.price = selectedVariation.price;
-        jsonLd.name = (selectedVariation.name && selectedVariation.name.replace('"', '')) || jsonLd.name;
-        jsonLd.offers.url = `${jsonLd.offers.url}?variation_id=${variationId}`;
-        document.querySelector('#product-block-jsonld').innerText = JSON.stringify(jsonLd);
-      }
+if (ldVariations.length) {
+  const variants = ldVariations.filter(ldPrice).map(ldVariant)
+  if (variants.length === 1 && ldVariations.length === 1) {
+    // uma medida só: produto simples
+    const { sku, gtin, offers } = variants[0]
+    productJsonLd = { ...ldCommon, '@type': 'Product', sku, gtin, offers: { ...offers, url: ldUrl } }
+  } else if (variants.length) {
+    const variesBy = ['size', 'color'].filter(prop => variants.some(variant => variant[prop]))
+      .map(prop => `https://schema.org/${prop}`)
+    productJsonLd = {
+      ...ldCommon,
+      '@type': 'ProductGroup',
+      productGroupID: ldBody.sku,
+      url: ldUrl,
+      variesBy: variesBy.length ? variesBy : undefined,
+      hasVariant: variants
     }
-  });
-</script>
+  }
+} else if (ldPrice(ldBody)) {
+  productJsonLd = { ...ldCommon, '@type': 'Product', sku: ldBody.sku, gtin: ldGtin(ldBody), offers: ldOffer(ldBody, ldUrl) }
+}
+if (productJsonLd) { %>
+<script id="product-block-jsonld" type="application/ld+json"><%-
+  JSON.stringify(productJsonLd).replace(/</g, '\\u003c')
+%></script>
+<% } %>
