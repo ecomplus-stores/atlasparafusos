@@ -8,6 +8,7 @@ module.exports = () => ({
       './js/SearchEngine.js': path.resolve(__dirname, 'template/alpix/SearchEngine.js'), 
      './html/APrices.html': path.resolve(__dirname, 'template/alpix/APrices.html'),
       './js/APrices.js': path.resolve(__dirname, 'template/alpix/APrices.js'),
+      './html/LoginBlock.html': path.resolve(__dirname, 'template/alpix/LoginBlock.html'),
       './js/ShippingCalculator.js': path.resolve(__dirname, 'template/alpix/ShippingCalculator.js'),
       './html/TheProduct.html': path.resolve(__dirname, 'template/alpix/TheProduct.html'),
         './js/TheProduct.js': path.resolve(__dirname, 'template/alpix/TheProduct.js'),
