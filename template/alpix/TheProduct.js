@@ -503,10 +503,6 @@ export default {
       if (!(this.qntToBuy > 0) || (this.hasVariations && !this.selectedVariationId)) return 0
       const { flags } = this.ghostProductForPrices
       return getProgressiveTotal(getPrice(this.ghostProductForPrices), flags, this.qntToBuy)
-    },
-
-    fullAmountToBuy () {
-      return getPrice(this.ghostProductForPrices) * this.qntToBuy
     }
   },
 

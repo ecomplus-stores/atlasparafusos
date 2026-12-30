@@ -49,8 +49,6 @@ export default {
     sku: String,
     // total normal da quantidade escolhida; zero enquanto falta escolher a medida
     amount: { type: Number, default: 0 },
-    // o mesmo total sem o desconto por quantidade
-    fullAmount: { type: Number, default: 0 },
     quantity: { type: Number, default: 1 },
     unidade: { type: Object, required: true },
     ecomPassport: { type: Object, required: true },
@@ -80,7 +78,7 @@ export default {
 
     preco () {
       return this.isVisible && this.amount > 0
-        ? montarPreco({ normal: this.amount, cheio: this.fullAmount, quantidade: this.quantity, percentual: this.percentual, descontoPix: this.descontoPix })
+        ? montarPreco({ normal: this.amount, quantidade: this.quantity, percentual: this.percentual, descontoPix: this.descontoPix })
         : null
     },
 

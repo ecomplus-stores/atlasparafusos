@@ -30,13 +30,18 @@ const buscarDesconto = ({ coupon, customer, items, amount, modulesPayload }) => 
 }
 
 const totalComDesconto = (amount, desconto, forma) => {
-  const total = centavos((amount.subtotal || 0) + (amount.freight || 0) - desconto)
+  const { subtotal = 0, freight = 0 } = amount
   const regra = forma && forma.discount
-  if (!regra || !(regra.value > 0)) return Math.max(total, 0)
+  const cheio = centavos(subtotal + freight)
+  if (!regra || !(regra.value > 0)) return Math.max(centavos(cheio - desconto), 0)
   const aplicaEm = regra.apply_at || 'total'
-  const base = aplicaEm === 'total' ? total : (amount[aplicaEm] || 0)
-  const valor = regra.type === 'percentage' ? base * regra.value / 100 : Math.min(regra.value, base)
-  return Math.max(centavos(total - centavos(valor)), 0)
+  const base = aplicaEm === 'total' ? centavos(cheio - desconto) : (amount[aplicaEm] || 0)
+  const valor = centavos(regra.type === 'percentage' ? base * regra.value / 100 : Math.min(regra.value, base))
+  // O Pix sai do preço cheio dos produtos; o servidor reduz os outros descontos na mesma proporção.
+  // Assim embalagem, CNPJ e Pix ficam em sequência, e o frete entra inteiro no fim.
+  const emSequencia = aplicaEm === 'subtotal' && valor < subtotal
+  const outros = emSequencia ? centavos(desconto * (1 - valor / subtotal)) : desconto
+  return Math.max(centavos(cheio - outros - valor), 0)
 }
 
 const temDesconto = forma => Boolean(forma && forma.discount && forma.discount.value > 0)
