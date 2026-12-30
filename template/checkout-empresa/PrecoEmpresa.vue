@@ -37,7 +37,7 @@
 <script>
 import { formatMoney } from '@ecomplus/utils'
 import waitStorefrontInfo from '@ecomplus/storefront-components/src/js/helpers/wait-storefront-info'
-import { contarCurto } from '../alpix/helpers/unidadeDeVenda'
+import { contarCurto } from '../atlas/helpers/unidadeDeVenda'
 import { buscarRegras, percentualDeEmpresa, situacaoDoCliente, montarPreco } from './precoEmpresa'
 import { buscarRegrasDeProdutos } from './regrasDeProdutos'
 

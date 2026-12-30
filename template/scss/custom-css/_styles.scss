@@ -1872,10 +1872,6 @@ max-height: 70px;
           color: #ccc;
           font-size: var(--smallest);
       }
-      .ecom-credits{
-          background: transparent;
-          padding: 0;
-      }
       img{height: 16px;}
   }
   .footer__credits{padding: 1.5rem 0;border: 0;margin: 0;}
@@ -3062,7 +3058,6 @@ ul.app_contacts{
     }
   }
   .app__credits{
-    .ecom-credits{display: none!important;}
     text-align: center;
     justify-content: center;
   align-items: center;
